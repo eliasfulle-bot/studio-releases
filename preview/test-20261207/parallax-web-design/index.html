@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tiefsee-Expedition – Parallax Web Design</title>
+<style>
+:root { --bg:#0b1020; --fg:#f4f1ea; --accent:#e0a458; }
+body { margin:0; background:var(--bg); color:var(--fg); font:1rem/1.6 system-ui; }
+.layer { min-height:60vh; padding:clamp(1rem,5vw,4rem); will-change:transform; }
+@media (prefers-reduced-motion: reduce) { .layer { transform:none !important; } }
+</style></head>
+<body><header><h1>Tiefsee-Expedition – Parallax Web Design</h1></header>
+<main>
+<section class="layer" data-depth="0.1"><h2>Part 1</h2><p>Story beat 1.</p></section>
+<section class="layer" data-depth="0.2"><h2>Part 2</h2><p>Story beat 2.</p></section>
+</main><footer>fake build</footer>
+<script>
+let ticking = false;
+const layers = [...document.querySelectorAll('.layer')];
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    const y = scrollY;
+    layers.forEach(l => l.style.transform = `translateY(${y * l.dataset.depth * -0.1}px)`);
+    ticking = false;
+  });
+}, { passive: true });
+</script></body></html>
