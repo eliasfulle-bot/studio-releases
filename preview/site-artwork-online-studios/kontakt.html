@@ -3,395 +3,420 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kontakt – Artwork Online Studios · Designsystem</title>
-<meta name="description" content="Kontakt-Seite von Artwork Online Studios als dokumentiertes Designsystem: Tokens, Mail-Link, Kontaktkarte, Impressum-Tabelle, Platzhalter-Marke.">
+<meta name="color-scheme" content="light dark">
+<title>Kontakt – Artwork Online Studios</title>
+<meta name="description" content="Kontakt zu Artwork Online Studios: ein Mail-Link, kein Formular. Dokumentiert als kleines Designsystem mit Tokens, Komponenten und Gebrauchsregeln.">
 <link rel="stylesheet" href="assets/tokens.css">
 <style>
-/* Ergänzende Tokens (Rollen, keine Werte im Bauteil). Helle Fläche fehlt in tokens.css, daher hier. */
 :root{
-  --color-surface:#fbfaf7;
-  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
-  --size-hero:80vh;
-  --shift-near:-9%;
-  --shift-mid:-5%;
-  --shift-far:-2%;
+  --size-stage:20rem;
+  --size-stage-wide:15rem;
+  --size-swatch:11rem;
+  --size-bar:22rem;
 }
-@media (prefers-color-scheme:dark){
-  :root{--color-surface:#141a33}
-}
-
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:auto;scroll-padding-top:var(--space-6)}
 body{margin:0;background:var(--color-surface);color:var(--color-text);font-family:var(--font-text);font-size:var(--text-base);line-height:var(--leading)}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--font-display);line-height:var(--leading-tight);margin:0 0 var(--space-4);font-weight:600}
 h1{font-size:var(--text-4xl)}
 h2{font-size:var(--text-3xl)}
-h3{font-size:var(--text-xl);margin-top:var(--space-7)}
+h3{font-size:var(--text-xl);margin-top:var(--space-6)}
 p{margin:0 0 var(--space-4);max-width:var(--size-measure)}
-code,.mono{font-family:var(--font-mono);font-size:var(--text-sm)}
-img{max-width:100%}
-
-/* Fokus: nie entfernt, 3 px, Kontrast >= 3:1 */
-:focus-visible,.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:calc(var(--space-2) / 2)}
-.on-dark{--color-focus:var(--color-inverse-text)}
-
-.skip{position:absolute;left:var(--space-4);top:calc(var(--space-8) * -2);background:var(--color-accent);color:var(--color-on-accent);padding:var(--space-3) var(--space-5);border-radius:var(--radius-pill);z-index:10}
-.skip:focus{top:var(--space-4)}
-
-/* Kopf */
-.site-head{background:var(--color-inverse-bg);color:var(--color-inverse-text)}
+ul{margin:0;padding:0}
+code{font-family:var(--font-mono);font-size:var(--text-sm)}
+a{color:var(--color-accent-strong);text-decoration-thickness:var(--stroke-strong);text-underline-offset:var(--space-1)}
+a:hover{text-decoration-thickness:var(--space-1)}
+:focus-visible{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--space-1)}
 .wrap{max-width:var(--size-container);margin-inline:auto;padding-inline:var(--space-5)}
-.topnav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);align-items:center;justify-content:space-between;padding-block:var(--space-4)}
-.brand{font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;color:var(--color-inverse-text);text-decoration:none}
-.topnav ul,.subnav ul{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);list-style:none;margin:0;padding:0}
-.topnav a,.subnav a{color:var(--color-inverse-text);text-decoration:none;padding:var(--space-2) var(--space-3);border-radius:var(--radius-pill);border:var(--stroke-strong) solid transparent;display:inline-block;transition:transform var(--motion-base) var(--ease)}
-.topnav a:hover,.subnav a:hover{border-color:var(--color-inverse-muted);transform:translateY(calc(var(--space-2) / -4))}
-.topnav a[aria-current="page"]{background:var(--color-inverse-raised)}
-.intro{padding-block:var(--space-7) var(--space-6)}
-.intro p{color:var(--color-inverse-muted);font-size:var(--text-lg)}
-.subnav{padding-bottom:var(--space-5)}
-.subnav a{font-size:var(--text-sm);color:var(--color-inverse-muted);background:var(--color-inverse-raised)}
+.skip{position:absolute;left:var(--space-4);top:-20rem;z-index:10;background:var(--color-surface);color:var(--color-text);padding:var(--space-2) var(--space-4);border-radius:var(--radius-sm)}
+.skip:focus{top:var(--space-2)}
 
-/* Szene: scharfe Ebene unten, unscharfe darüber, nur opacity wird überblendet */
-.scene{position:relative;overflow:hidden;aspect-ratio:1920/1039;max-height:var(--size-hero);width:100%;background:var(--color-inverse-bg);margin:0}
-.scene::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--color-surface));pointer-events:none}
-.scene .bg,.scene .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pair{position:absolute;margin:0}
-.pair img{display:block;width:100%;height:auto}
-.pair .blur{position:absolute;inset:0;opacity:0}
-.p-easel{left:4%;bottom:0;width:24%;z-index:2}
-.p-pots{right:18%;bottom:-2%;width:34%;z-index:3;--shift:var(--shift-near)}
-.p-jar{right:3%;bottom:0;width:16%;z-index:2;--shift:var(--shift-mid)}
-.p-easel{--shift:var(--shift-far)}
-.bg .blur{position:absolute;inset:0;opacity:0}
-@supports (animation-timeline:scroll()){
-  @media (prefers-reduced-motion:no-preference){
-    .blur{opacity:1;animation:focus linear both;animation-timeline:scroll(root);animation-range:0 60vh}
-    .pair{animation:rise linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-    @keyframes focus{to{opacity:0}}
-    @keyframes rise{to{transform:translate3d(0,var(--shift),0)}}
+/* header / footer */
+header,footer{background:var(--color-inverse-bg);color:var(--color-inverse-text)}
+header .wrap,footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);padding-block:var(--space-4)}
+header a,footer a{color:var(--color-inverse-text)}
+header :focus-visible,footer :focus-visible,.scene :focus-visible{outline-color:var(--color-inverse-text)}
+.brand{font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;text-decoration:none}
+header ul,footer ul{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
+header nav a{display:inline-block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-pill);text-decoration:none}
+header nav a:hover{background:var(--color-inverse-raised);text-decoration:underline;text-decoration-thickness:var(--stroke-strong)}
+header nav a[aria-current="page"]{background:var(--color-inverse-raised);font-weight:600;box-shadow:inset 0 calc(var(--stroke-strong) * -1) 0 var(--color-inverse-muted)}
+footer p{margin:0;color:var(--color-inverse-muted);font-size:var(--text-sm)}
+footer a{font-size:var(--text-sm)}
+
+/* scene */
+.scene{position:relative;isolation:isolate;overflow:clip;background:var(--color-inverse-bg);color:var(--color-inverse-text);padding-block:var(--space-7) var(--size-stage)}
+.scene::after{content:"";position:absolute;inset:auto 0 0 0;height:var(--size-stage);background:linear-gradient(to bottom,transparent,var(--color-surface-alt));z-index:-2}
+.layer{position:absolute;margin:0;pointer-events:none}
+.layer img{position:absolute;inset:0;width:100%;height:100%}
+.l-bg{inset:calc(var(--space-7) * -1) 0 0 0;z-index:-3}
+.l-bg img{object-fit:cover}
+.l-staffelei{right:var(--space-3);bottom:0;height:calc(var(--size-stage) * 1.05);aspect-ratio:825/1099;z-index:-1}
+.l-toepfe{left:calc(var(--space-4) * -1);bottom:calc(var(--space-3) * -1);width:min(28rem,72vw);aspect-ratio:1200/678;z-index:0}
+.l-glas{right:calc(var(--space-4) * -1);bottom:calc(var(--space-4) * -1);height:calc(var(--size-stage) * .7);aspect-ratio:675/900;z-index:0}
+.scene .blur{opacity:0}
+.copy{position:relative;z-index:1;max-width:34rem;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--color-inverse-bg);background:color-mix(in srgb,var(--color-inverse-bg) 88%,transparent)}
+.copy .eyebrow{font-size:var(--text-sm);color:var(--color-inverse-muted);margin-bottom:var(--space-2);letter-spacing:.04em;text-transform:uppercase}
+.copy h1{color:var(--color-inverse-text)}
+.copy p{color:var(--color-inverse-muted)}
+.copy .jump{color:var(--color-inverse-text);font-weight:600}
+@media (min-width:56rem){
+  .scene{padding-block:var(--space-8) var(--size-stage-wide)}
+  .l-staffelei{right:12%;height:34rem}
+  .l-toepfe{left:34%;width:min(30rem,34vw)}
+  .l-glas{right:3%;height:19rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .l-bg{animation:drift-bg linear both;animation-timeline:scroll(root);animation-range:0vh 100vh}
+    .l-staffelei{animation:drift-mid linear both;animation-timeline:scroll(root);animation-range:0vh 100vh}
+    .l-toepfe,.l-glas{animation:drift-fg linear both;animation-timeline:scroll(root);animation-range:0vh 100vh}
+    .scene .blur{animation:unfocus linear both;animation-timeline:scroll(root)}
+    .l-staffelei .blur{animation-range:0vh 35vh}
+    .l-toepfe .blur{animation-range:5vh 55vh}
+    .l-glas .blur{animation-range:15vh 75vh}
+    .paint{animation:emerge linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
   }
 }
+@keyframes drift-bg{to{transform:translate3d(0,var(--space-7),0)}}
+@keyframes drift-mid{to{transform:translate3d(0,calc(var(--space-4) * -1),0)}}
+@keyframes drift-fg{to{transform:translate3d(0,calc(var(--space-6) * -1),0)}}
+@keyframes unfocus{from{opacity:1}to{opacity:0}}
+@keyframes emerge{from{opacity:0;transform:translate3d(0,var(--space-6),0) scale(.96)}to{opacity:1;transform:none}}
 
-/* Inhalt */
-main{max-width:var(--size-container);margin-inline:auto;padding:var(--space-7) var(--space-5)}
-section{margin-bottom:var(--space-8)}
-.lead{font-size:var(--text-lg);color:var(--color-text-muted)}
-.grid{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(var(--size-state),1fr))}
-.cell{display:flex;flex-direction:column;gap:var(--space-3);align-items:flex-start;padding:var(--space-4);background:var(--color-surface-alt);border-radius:var(--radius-md)}
-.cap{font-size:var(--text-sm);color:var(--color-text-muted);font-weight:600}
-.note{font-size:var(--text-sm);color:var(--color-text-muted);border-inline-start:var(--stroke-strong) solid var(--color-accent);padding-inline-start:var(--space-4)}
-.note strong{color:var(--color-text)}
+/* dawn band */
+.dawn{background:linear-gradient(to bottom,var(--color-surface-alt),var(--color-surface));padding-block:var(--space-6) var(--space-8)}
+.dawn .wrap{display:grid;gap:var(--space-6);align-items:center}
+@media (min-width:56rem){.dawn .wrap{grid-template-columns:1.1fr 1fr}}
+.paint{margin:0}
+.paint img{width:100%;border-radius:var(--radius-lg);box-shadow:var(--elev-3)}
+.paint figcaption{font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)}
+.layers{list-style:none;display:grid;gap:var(--space-3);margin-top:var(--space-5)}
+.layers li{padding:var(--space-3) var(--space-4);background:var(--color-surface);border:var(--stroke) solid var(--color-border);border-radius:var(--radius-md);font-size:var(--text-sm)}
+.layers li:nth-child(2){margin-inline-start:var(--space-4)}
+.layers li:nth-child(3){margin-inline-start:var(--space-6)}
+.layers a{font-weight:600}
 
-/* Swatches */
-.sw{border-radius:var(--radius-md);padding:var(--space-4);min-height:var(--size-state);display:flex;flex-direction:column;justify-content:flex-end;border:var(--stroke) solid var(--color-border);font-size:var(--text-sm)}
-.sw b{font-family:var(--font-mono);font-size:var(--text-sm)}
-.sw-surface{background:var(--color-surface);color:var(--color-text)}
-.sw-alt{background:var(--color-surface-alt);color:var(--color-text)}
-.sw-text{background:var(--color-text);color:var(--color-surface)}
-.sw-accent{background:var(--color-accent);color:var(--color-on-accent)}
-.sw-strong{background:var(--color-accent-strong);color:var(--color-on-accent)}
-.sw-error{background:var(--color-error);color:var(--color-on-accent)}
-.sw-inv{background:var(--color-inverse-bg);color:var(--color-inverse-text)}
-.sw-raised{background:var(--color-inverse-raised);color:var(--color-inverse-text)}
+/* page nav */
+.toc{padding-block:var(--space-4)}
+.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.toc a{display:inline-block;padding:var(--space-2) var(--space-4);border:var(--stroke-strong) solid var(--color-accent-strong);border-radius:var(--radius-pill);text-decoration:none;font-size:var(--text-sm);font-weight:600}
+.toc a:hover{background:var(--color-accent-strong);color:var(--color-on-accent)}
 
+/* sections */
+main section.doc{padding-block:var(--space-7);border-top:var(--stroke) solid var(--color-border)}
+.lede{color:var(--color-text-muted)}
+.uses{font-size:var(--text-sm);color:var(--color-text-muted)}
+.uses code{color:var(--color-text)}
+
+/* swatches */
+.swatches{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--size-swatch),1fr));gap:var(--space-4)}
+.sw{display:grid;gap:var(--space-1);font-size:var(--text-sm);align-content:start}
+.chip{display:grid;place-items:center;height:var(--space-8);border-radius:var(--radius-md);border:var(--stroke) solid var(--color-border);background:var(--bg);color:var(--fg);font-family:var(--font-display);font-size:var(--text-xl)}
+.sw b{font-family:var(--font-mono);font-weight:600;font-size:var(--text-sm);overflow-wrap:anywhere}
+.sw span{color:var(--color-text-muted)}
 table{border-collapse:collapse;width:100%;font-size:var(--text-sm)}
-caption{text-align:left;font-weight:600;padding-bottom:var(--space-3);color:var(--color-text-muted)}
-th,td{text-align:left;padding:var(--space-3) var(--space-4);border-bottom:var(--stroke) solid var(--color-border);vertical-align:top}
-thead th{border-bottom:var(--stroke-strong) solid var(--color-text)}
-.tablewrap{overflow-x:auto}
+th,td{text-align:left;padding:var(--space-2) var(--space-3);border-bottom:var(--stroke) solid var(--color-border)}
+thead th{background:var(--color-surface-alt)}
+.scroll{overflow-x:auto}
 
-/* Type + Space + Radius + Elevation */
-.type-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-5);padding-block:var(--space-3);border-bottom:var(--stroke) solid var(--color-border)}
-.type-row code{min-width:var(--size-state);color:var(--color-text-muted)}
-.type-row span{font-family:var(--font-display)}
-.bars{display:grid;gap:var(--space-3)}
-.bar{display:flex;align-items:center;gap:var(--space-4)}
-.bar code{min-width:var(--size-state);color:var(--color-text-muted)}
-.bar i{display:block;height:var(--space-4);background:var(--color-accent);border-radius:var(--radius-pill)}
-.shape{width:100%;min-height:var(--space-8);background:var(--color-surface);border:var(--stroke-strong) solid var(--color-accent)}
-.r-md{border-radius:var(--radius-md)}.r-lg{border-radius:var(--radius-lg)}.r-pill{border-radius:var(--radius-pill)}
-.e-1{box-shadow:var(--elev-1)}.e-2{box-shadow:var(--elev-2)}.e-3{box-shadow:var(--elev-3)}
+/* type / space / radius / elevation */
+.type-row{display:grid;grid-template-columns:8rem 1fr;gap:var(--space-4);align-items:baseline;padding-block:var(--space-2);border-bottom:var(--stroke) solid var(--color-border)}
+.type-row code{color:var(--color-text-muted)}
+.type-row span{font-family:var(--font-display);line-height:var(--leading-tight)}
+.ts-sm{font-size:var(--text-sm)}.ts-base{font-size:var(--text-base)}.ts-lg{font-size:var(--text-lg)}.ts-xl{font-size:var(--text-xl)}.ts-2xl{font-size:var(--text-2xl)}.ts-3xl{font-size:var(--text-3xl)}.ts-4xl{font-size:var(--text-4xl)}
+.bars{list-style:none;display:grid;gap:var(--space-2)}
+.bars li{display:grid;grid-template-columns:8rem 1fr;gap:var(--space-4);align-items:center;font-size:var(--text-sm)}
+.bars i{display:block;height:var(--space-4);width:var(--w);background:var(--color-accent);border-radius:var(--radius-sm)}
+.shapes{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-5)}
+.shapes li{display:grid;gap:var(--space-2);justify-items:start;font-size:var(--text-sm)}
+.shape{width:var(--space-8);height:var(--space-8);background:var(--color-surface-alt);border:var(--stroke-strong) solid var(--color-accent-strong);border-radius:var(--r)}
+.elev{width:var(--space-8);height:var(--space-8);background:var(--color-surface);border:var(--stroke) solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--e)}
 
-/* Komponente: Mail-Link (Button-Optik, a für Navigation/mailto) */
-.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-5);background:var(--color-accent);color:var(--color-on-accent);border:var(--stroke-strong) solid var(--color-accent);border-radius:var(--radius-pill);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:transform var(--motion-base) var(--ease)}
-.btn:hover,.btn.is-hover{background:var(--color-accent-strong);border-color:var(--color-accent-strong);box-shadow:var(--elev-2);transform:translateY(calc(var(--space-2) / -4))}
-.btn:active,.btn.is-active{background:var(--color-accent-strong);border-color:var(--color-on-accent);box-shadow:none;transform:scale(.97)}
-.btn:disabled,.btn[aria-disabled="true"]{background:var(--color-surface-alt);color:var(--color-disabled-text);border:var(--stroke-strong) dashed var(--color-disabled-text);box-shadow:none;transform:none;cursor:not-allowed}
+/* states grid */
+.states{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--size-state) * 1.25),1fr));gap:var(--space-4);margin-block:var(--space-5)}
+.state{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-4);background:var(--color-surface-alt);border-radius:var(--radius-md)}
+.state>b{font-size:var(--text-sm);color:var(--color-text-muted);font-weight:600}
 
-/* Komponente: Textlink */
-.tl{color:var(--color-accent-strong);text-decoration:underline;text-decoration-thickness:var(--stroke);text-underline-offset:calc(var(--space-2) / 2);border-radius:var(--space-2)}
-.tl:hover,.tl.is-hover{text-decoration-thickness:var(--stroke-strong);color:var(--color-text)}
-.tl:active,.tl.is-active{color:var(--color-text-muted);text-decoration-style:dotted}
-.tl[aria-disabled="true"]{color:var(--color-disabled-text);text-decoration:line-through;cursor:not-allowed}
+/* component: mail link */
+.mail{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:var(--space-3) var(--space-5);border:var(--stroke-strong) solid var(--color-accent);border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent);font-family:var(--font-text);font-weight:600;font-size:var(--text-base);line-height:var(--leading);text-decoration:none;box-shadow:var(--elev-1);transition:transform var(--motion-fast) var(--ease)}
+.state .mail{padding:var(--space-2) var(--space-4);font-size:var(--text-sm)}
+.mail:hover,.mail.is-hover{background:var(--color-accent-strong);border-color:var(--color-accent-strong);transform:translateY(calc(var(--space-1) / -2));box-shadow:var(--elev-2);text-decoration:none}
+.mail:focus-visible,.mail.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--space-1)}
+.mail:active,.mail.is-active{background:var(--color-accent-strong);border-color:var(--color-accent-strong);transform:translateY(0);box-shadow:inset 0 0 0 var(--stroke-strong) var(--color-on-accent)}
+.mail[aria-disabled="true"],.mail[aria-disabled="true"]:hover{background:var(--color-surface-alt);border-color:var(--color-border);border-style:dashed;color:var(--color-disabled-text);box-shadow:none;transform:none;cursor:not-allowed}
+.ph{padding-inline:var(--space-2);border-radius:var(--radius-sm);outline:var(--stroke-strong) dashed currentColor;outline-offset:var(--space-1);overflow-wrap:anywhere;text-align:center}
+.mail-live{margin-block:var(--space-4)}
 
-/* Komponente: Platzhalter-Marke */
-.ph{display:inline-block;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-error);background:var(--color-surface-alt);border:var(--stroke-strong) dashed var(--color-error);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3)}
-.ph-ok{color:var(--color-success);border-style:solid;border-color:var(--color-success)}
+/* component: note */
+.note{margin:0 0 var(--space-4);max-width:var(--size-measure);padding:var(--space-3) var(--space-4);background:var(--color-surface-alt);color:var(--color-text);border-radius:var(--radius-md);border-inline-start:var(--space-2) solid var(--accent-note);font-size:var(--text-sm)}
+.note strong{color:var(--accent-note)}
+.note.is-open{--accent-note:var(--color-error)}
+.note.is-ok{--accent-note:var(--color-success)}
+.state .note{margin:0;background:var(--color-surface)}
 
-/* Komponente: Kontaktkarte */
-.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--size-card),1fr));background:var(--color-surface-alt);border-radius:var(--radius-lg);box-shadow:var(--elev-2);overflow:hidden;border:var(--stroke) solid var(--color-border)}
-.card:hover{box-shadow:var(--elev-3)}
-.card img{display:block;width:100%;height:100%;object-fit:cover;min-height:var(--size-state)}
-.card .body{padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start}
-.card h3{margin:0}
-.card p{margin:0}
-.state-err .ph{box-shadow:var(--elev-1)}
+/* component: depth card */
+.depth{position:relative;display:block;aspect-ratio:825/1099;overflow:hidden;border-radius:var(--radius-md);background:var(--color-inverse-bg);box-shadow:var(--elev-2);text-decoration:none;transition:transform var(--motion-base) var(--ease)}
+.depth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.depth .blur{opacity:1;transition:opacity var(--motion-base) var(--ease)}
+.depth .cap{position:absolute;inset:auto 0 0 0;padding:var(--space-2) var(--space-3);background:var(--color-inverse-bg);color:var(--color-inverse-text);font-size:var(--text-sm);font-weight:600}
+.depth:hover,.depth.is-hover{transform:translateY(calc(var(--space-1) * -1));box-shadow:var(--elev-3)}
+.depth:hover .blur,.depth.is-hover .blur,.depth:focus-visible .blur,.depth.is-focus .blur,.depth:active .blur,.depth.is-active .blur{opacity:0}
+.depth:focus-visible,.depth.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--space-1)}
+.depth:active,.depth.is-active{transform:scale(.97);box-shadow:var(--elev-0)}
 
-/* Usage */
-.dd{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(var(--size-card),1fr))}
-.dd div{padding:var(--space-5);border-radius:var(--radius-md);background:var(--color-surface-alt)}
-.dd .do{border-top:var(--space-2) solid var(--color-accent-strong)}
-.dd .dont{border-top:var(--space-2) dashed var(--color-error)}
-.dd h3{margin:0 0 var(--space-3);font-size:var(--text-lg)}
-.dd .do h3{color:var(--color-accent-strong)}
-.dd .dont h3{color:var(--color-error)}
-.dd ul{margin:0;padding-inline-start:var(--space-5)}
-
-footer{background:var(--color-inverse-bg);color:var(--color-inverse-text);padding-block:var(--space-6)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-6);justify-content:space-between}
-footer p{margin:0;color:var(--color-inverse-muted)}
-footer ul{display:flex;gap:var(--space-5);list-style:none;margin:0;padding:0}
-footer a{color:var(--color-inverse-text);text-underline-offset:calc(var(--space-2) / 2)}
-footer a:hover{text-decoration-thickness:var(--stroke-strong)}
+/* usage */
+.duo{display:grid;gap:var(--space-5)}
+@media (min-width:48rem){.duo{grid-template-columns:1fr 1fr}}
+.duo>div{padding:var(--space-5);background:var(--color-surface-alt);border-radius:var(--radius-md);border-top:var(--space-2) solid var(--accent-note)}
+.duo h3{margin-top:0}
+.duo h3{color:var(--accent-note)}
+.duo ul{padding-inline-start:var(--space-5)}
+.duo li{margin-bottom:var(--space-2)}
+.do{--accent-note:var(--color-success)}
+.dont{--accent-note:var(--color-error)}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-
-<header class="site-head on-dark">
-  <div class="wrap">
-    <nav class="topnav" aria-label="Hauptnavigation">
-      <a class="brand" href="index.html">Artwork Online Studios</a>
-      <ul>
-        <li><a href="index.html">Start</a></li>
-        <li><a href="arbeiten.html">Arbeiten</a></li>
-        <li><a href="fortschritt.html">Fortschritt</a></li>
-        <li><a href="releases.html">Releases</a></li>
-        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
-      </ul>
-    </nav>
-    <div class="intro">
-      <h1>Kontakt-Designsystem: ein Mail-Link, kein Formular</h1>
-      <p>Diese Seite dokumentiert Tokens und Bauteile, mit denen Artwork Online Studios erreichbar ist: ruhig, nachtblau und mit genau einem Weg zur Mail.</p>
-    </div>
-    <nav class="subnav" aria-label="Auf dieser Seite">
-      <ul>
-        <li><a href="#tokens">Tokens</a></li>
-        <li><a href="#mail-link">Mail-Link</a></li>
-        <li><a href="#textlink">Textlink</a></li>
-        <li><a href="#platzhalter">Platzhalter-Marke</a></li>
-        <li><a href="#kontakt">Kontaktkarte &amp; Impressum</a></li>
-        <li><a href="#usage">Usage</a></li>
-      </ul>
-    </nav>
-  </div>
-  <figure class="scene">
-    <div class="bg">
-      <img src="assets/img/atelier-nacht-960.webp" srcset="assets/img/atelier-nacht-960.webp 960w, assets/img/atelier-nacht.webp 1920w" sizes="100vw" width="1920" height="1039" alt="Nachtblaues Atelier mit Bogenfenster und Mondlichtkegel" decoding="async">
-      <img class="blur" src="assets/img/atelier-nacht-unscharf-960.webp" srcset="assets/img/atelier-nacht-unscharf-960.webp 960w, assets/img/atelier-nacht-unscharf.webp 1920w" sizes="100vw" width="1920" height="1039" alt="" decoding="async">
-    </div>
-    <div class="pair p-easel">
-      <img src="assets/img/staffelei.webp" width="825" height="1099" alt="Staffelei mit Leinwand, darauf pastellfarbene Hügel" decoding="async">
-      <img class="blur" src="assets/img/staffelei-unscharf.webp" width="825" height="1099" alt="" decoding="async">
-    </div>
-    <div class="pair p-pots">
-      <img src="assets/img/farbtoepfe.webp" width="1200" height="678" alt="Offene Gouache-Farbtöpfe in Lavendel, Puder, Marine und Weiß mit zwei Pinseln" decoding="async">
-      <img class="blur" src="assets/img/farbtoepfe-unscharf.webp" width="1200" height="678" alt="" decoding="async">
-    </div>
-    <div class="pair p-jar">
-      <img src="assets/img/pinselglas.webp" width="675" height="900" alt="Wasserglas mit Pinseln" decoding="async">
-      <img class="blur" src="assets/img/pinselglas-unscharf.webp" width="675" height="900" alt="" decoding="async">
-    </div>
-  </figure>
+<header>
+<div class="wrap">
+<a class="brand" href="index.html">Artwork Online Studios</a>
+<nav aria-label="Hauptnavigation"><ul>
+<li><a href="index.html">Start</a></li>
+<li><a href="arbeiten.html">Arbeiten</a></li>
+<li><a href="fortschritt.html">Fortschritt</a></li>
+<li><a href="releases.html">Releases</a></li>
+<li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+</ul></nav>
+</div>
 </header>
 
 <main id="main">
-
-<section id="tokens" aria-labelledby="h-tokens">
-  <h2 id="h-tokens">Tokens</h2>
-  <p class="lead">Alle Werte kommen aus <code>assets/tokens.css</code>. Bauteile benennen Rollen, nie Hex-Werte. Beim Scrollen rückt die Szene oben aus der Unschärfe in den Fokus (nur <code>opacity</code> und <code>transform</code>, nativ, ohne Scroll-Hijacking).</p>
-
-  <h3>Farbe</h3>
-  <p class="note"><strong>Hellmodus:</strong> Hex und Kontrast gelten für das helle Papier. Der Dunkelmodus steht in der Tabelle darunter; er ersetzt nur die Farb-Tokens.</p>
-  <div class="grid">
-    <div class="sw sw-surface"><b>--color-surface</b><span>#fbfaf7</span><span>Text #1f2542 · 14,3:1</span></div>
-    <div class="sw sw-alt"><b>--color-surface-alt</b><span>#dfe5f6</span><span>Text #1f2542 · 11,9:1</span></div>
-    <div class="sw sw-text"><b>--color-text</b><span>#1f2542</span><span>auf Papier · 14,3:1</span></div>
-    <div class="sw sw-accent"><b>--color-accent</b><span>#5b4a9e</span><span>On-Accent #fbfaf7 · 6,9:1</span></div>
-    <div class="sw sw-strong"><b>--color-accent-strong</b><span>#44367e (auch --color-success)</span><span>On-Accent · 9,7:1</span></div>
-    <div class="sw sw-error"><b>--color-error</b><span>#9c2850</span><span>Weiß darauf · 7,1:1</span></div>
-    <div class="sw sw-inv"><b>--color-inverse-bg</b><span>#141a33</span><span>Inverse-Text #fbfaf7 · 16,4:1</span></div>
-    <div class="sw sw-raised"><b>--color-inverse-raised</b><span>#2c3459</span><span>Inverse-Text · 11,5:1</span></div>
+<section class="scene" aria-labelledby="titel">
+  <div class="layer l-bg"><img src="assets/img/atelier-nacht.webp" srcset="assets/img/atelier-nacht-960.webp 960w, assets/img/atelier-nacht.webp 1920w" sizes="100vw" width="1920" height="1039" alt="Nachtblaues Atelier mit Bogenfenster und Mondlichtkegel" fetchpriority="high" decoding="async"></div>
+  <div class="layer l-staffelei">
+    <img src="assets/img/staffelei.webp" width="825" height="1099" alt="Staffelei mit Leinwand, darauf pastellfarbene Hügel" decoding="async">
+    <img class="blur" src="assets/img/staffelei-unscharf.webp" width="825" height="1099" alt="" decoding="async">
   </div>
-  <div class="tablewrap" style="margin-top:var(--space-5)">
-    <table>
-      <caption>Weitere Textpaarungen, berechnet nach WCAG 2.x</caption>
-      <thead><tr><th scope="col">Paarung</th><th scope="col">Hell</th><th scope="col">Dunkel</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">--color-text-muted auf Surface</th><td>#4a5278 · 7,3:1</td><td>#b3c1e8 · 9,6:1</td></tr>
-        <tr><th scope="row">--color-text-muted auf Surface-Alt</th><td>6,0:1</td><td>8,1:1</td></tr>
-        <tr><th scope="row">--color-text auf Surface-Alt</th><td>11,9:1</td><td>14,0:1</td></tr>
-        <tr><th scope="row">Link --color-accent-strong auf Surface</th><td>9,7:1</td><td>#cbbfee · 10,0:1</td></tr>
-        <tr><th scope="row">--color-accent auf Surface (Fokus, Rand)</th><td>6,9:1</td><td>#b0a2e0 · 7,4:1</td></tr>
-        <tr><th scope="row">On-Accent auf Accent (Button)</th><td>6,9:1</td><td>7,4:1</td></tr>
-        <tr><th scope="row">On-Accent auf Accent-Strong (Hover)</th><td>9,7:1</td><td>10,0:1</td></tr>
-        <tr><th scope="row">--color-error auf Surface</th><td>7,1:1</td><td>#ff9db8 · 8,8:1</td></tr>
-        <tr><th scope="row">--color-error auf Surface-Alt</th><td>5,9:1</td><td>7,5:1</td></tr>
-        <tr><th scope="row">--color-success auf Surface-Alt</th><td>8,2:1</td><td>#cbbfee auf #1f2747 · 8,4:1</td></tr>
-        <tr><th scope="row">--color-disabled-text auf Surface-Alt</th><td>#5a5f80 · 4,9:1</td><td>#8e97bd · 5,1:1</td></tr>
-        <tr><th scope="row">Inverse-Muted auf Inverse-BG (Kopf, Fuß)</th><td>9,6:1</td><td>Inverse-BG wird #1f2747 · 8,1:1</td></tr>
-        <tr><th scope="row">Fokusring im Kopfbereich (Inverse-Text)</th><td>16,4:1</td><td>14,0:1</td></tr>
-      </tbody>
-    </table>
+  <div class="layer l-toepfe">
+    <img src="assets/img/farbtoepfe.webp" width="1200" height="678" alt="Offene Gouache-Farbtöpfe in Lavendel, Puder, Marine und Weiß mit zwei Pinseln" decoding="async">
+    <img class="blur" src="assets/img/farbtoepfe-unscharf.webp" width="1200" height="678" alt="" decoding="async">
   </div>
-  <p class="note" style="margin-top:var(--space-4)">Der Kopfbereich nutzt eine volle Fläche in <code>--color-inverse-bg</code>. Navigation und Text liegen nie auf dem Bild, so bleibt der Kontrast prüfbar.</p>
-
-  <h3>Typografie</h3>
-  <p>Anzeige: Fraunces (weich, mit Georgia als Rückfall). Text: Figtree mit Systemschrift als Rückfall. Skala 1,2 bis 1,25, fluid per <code>clamp()</code>.</p>
-  <div>
-    <div class="type-row"><code>--text-4xl</code><span style="font-size:var(--text-4xl)">Tiefenschärfe</span></div>
-    <div class="type-row"><code>--text-3xl</code><span style="font-size:var(--text-3xl)">Das Studio im Fokus</span></div>
-    <div class="type-row"><code>--text-2xl</code><span style="font-size:var(--text-2xl)">Depth of Field</span></div>
-    <div class="type-row"><code>--text-xl</code><span style="font-size:var(--text-xl)">Staffelei, Farbtöpfe, Pinselglas</span></div>
-    <div class="type-row"><code>--text-lg</code><span style="font-size:var(--text-lg)">Schreiben Sie uns, wir antworten persönlich.</span></div>
-    <div class="type-row"><code>--text-base</code><span style="font-size:var(--text-base);font-family:var(--font-text)">Fließtext für Kontaktangaben und Hinweise.</span></div>
-    <div class="type-row"><code>--text-sm</code><span style="font-size:var(--text-sm);font-family:var(--font-text)">Bildunterschriften, Tabellen, Zustandsnamen.</span></div>
+  <div class="layer l-glas">
+    <img src="assets/img/pinselglas.webp" width="675" height="900" alt="Wasserglas mit Pinseln" decoding="async">
+    <img class="blur" src="assets/img/pinselglas-unscharf.webp" width="675" height="900" alt="" decoding="async">
   </div>
-
-  <h3>Abstand</h3>
-  <div class="bars">
-    <div class="bar"><code>--space-2 · 0,5 rem</code><i style="width:var(--space-2)"></i></div>
-    <div class="bar"><code>--space-3 · 0,75 rem</code><i style="width:var(--space-3)"></i></div>
-    <div class="bar"><code>--space-4 · 1 rem</code><i style="width:var(--space-4)"></i></div>
-    <div class="bar"><code>--space-5 · 1,5 rem</code><i style="width:var(--space-5)"></i></div>
-    <div class="bar"><code>--space-6 · 2 rem</code><i style="width:var(--space-6)"></i></div>
-    <div class="bar"><code>--space-7 · 3 rem</code><i style="width:var(--space-7)"></i></div>
-    <div class="bar"><code>--space-8 · 4 rem</code><i style="width:var(--space-8)"></i></div>
-  </div>
-
-  <h3>Radius</h3>
-  <div class="grid">
-    <div class="cell"><div class="shape r-md"></div><span class="cap">--radius-md · 0,75 rem</span></div>
-    <div class="cell"><div class="shape r-lg"></div><span class="cap">--radius-lg · 1,5 rem</span></div>
-    <div class="cell"><div class="shape r-pill"></div><span class="cap">--radius-pill</span></div>
-  </div>
-
-  <h3>Elevation</h3>
-  <div class="grid">
-    <div class="cell"><div class="shape r-md e-1"></div><span class="cap">--elev-1 · Karte in Ruhe</span></div>
-    <div class="cell"><div class="shape r-md e-2"></div><span class="cap">--elev-2 · Hover, Kontaktkarte</span></div>
-    <div class="cell"><div class="shape r-md e-3"></div><span class="cap">--elev-3 · Karte im Hover</span></div>
-  </div>
-</section>
-
-<section id="mail-link" aria-labelledby="h-mail">
-  <h2 id="h-mail">Mail-Link</h2>
-  <p class="lead">Der einzige Kontaktweg. Ein <code>a</code> mit <code>mailto:</code> in Button-Optik. Die Adresse steht noch aus, deshalb trägt der Link den sichtbaren Platzhalter statt einer erfundenen Adresse.</p>
-  <div class="grid">
-    <div class="cell"><span class="cap">Default</span><a class="btn" href="mailto:%7B%7BPLATZHALTER%3A%20E-Mail-Adresse%7D%7D?subject=Anfrage%20an%20Artwork%20Online%20Studios">Mail schreiben</a></div>
-    <div class="cell"><span class="cap">Hover (live und erzwungen)</span><a class="btn is-hover" href="mailto:%7B%7BPLATZHALTER%3A%20E-Mail-Adresse%7D%7D">Mail schreiben</a></div>
-    <div class="cell"><span class="cap">Focus-visible (Tab-Taste)</span><a class="btn is-focus" href="mailto:%7B%7BPLATZHALTER%3A%20E-Mail-Adresse%7D%7D">Mail schreiben</a></div>
-    <div class="cell"><span class="cap">Active</span><a class="btn is-active" href="mailto:%7B%7BPLATZHALTER%3A%20E-Mail-Adresse%7D%7D">Mail schreiben</a></div>
-    <div class="cell"><span class="cap">Disabled (Adresse fehlt)</span><button class="btn" type="button" disabled>Mail schreiben</button></div>
-  </div>
-  <p class="note" style="margin-top:var(--space-5)"><strong>Wann:</strong> für die eine Hauptaktion pro Ansicht. <strong>Wann nicht:</strong> für Navigation (dort <code>.tl</code>) oder als Formular-Absenden, denn es gibt kein Formular.<br><strong>Tokens:</strong> <code>--color-accent</code>, <code>--color-accent-strong</code>, <code>--color-on-accent</code>, <code>--color-surface-alt</code>, <code>--color-disabled-text</code>, <code>--space-3</code>, <code>--space-5</code>, <code>--radius-pill</code>, <code>--stroke-strong</code>, <code>--focus-width</code>, <code>--elev-2</code>, <code>--motion-base</code>.</p>
-</section>
-
-<section id="textlink" aria-labelledby="h-tl">
-  <h2 id="h-tl">Textlink</h2>
-  <p class="lead">Für Verweise im Fließtext und im Fuß, etwa zu Impressum und Datenschutz.</p>
-  <div class="grid">
-    <div class="cell"><span class="cap">Default</span><a class="tl" href="impressum.html">Impressum</a></div>
-    <div class="cell"><span class="cap">Hover</span><a class="tl is-hover" href="impressum.html">Impressum</a></div>
-    <div class="cell"><span class="cap">Focus-visible</span><a class="tl is-focus" href="datenschutz.html">Datenschutz</a></div>
-    <div class="cell"><span class="cap">Active</span><a class="tl is-active" href="datenschutz.html">Datenschutz</a></div>
-    <div class="cell"><span class="cap">Disabled</span><span class="tl" aria-disabled="true">Presse (folgt)</span></div>
-  </div>
-  <p class="note" style="margin-top:var(--space-5)"><strong>Wann:</strong> Navigation und Verweise. <strong>Wann nicht:</strong> für die Mail-Aktion, die den Button nutzt. Unterstreichung bleibt immer, Farbe allein trägt keine Bedeutung.<br><strong>Tokens:</strong> <code>--color-accent-strong</code>, <code>--color-text</code>, <code>--color-text-muted</code>, <code>--color-disabled-text</code>, <code>--stroke</code>, <code>--stroke-strong</code>, <code>--focus-width</code>.</p>
-</section>
-
-<section id="platzhalter" aria-labelledby="h-ph">
-  <h2 id="h-ph">Platzhalter-Marke</h2>
-  <p class="lead">Fehlende Angaben werden nie erfunden, sondern gestrichelt und in Fehlerfarbe markiert. Solange eine Marke sichtbar ist, bleibt die Produktion gesperrt; die Vorschau ist erlaubt.</p>
-  <div class="grid">
-    <div class="cell"><span class="cap">Offen (Error)</span><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></div>
-    <div class="cell"><span class="cap">Ausgefüllt (Success)</span><span class="ph ph-ok">Angabe geliefert und freigegeben</span></div>
-    <div class="cell state-err"><span class="cap">Mit Hervorhebung</span><span class="ph">{{PLATZHALTER: Anschrift}}</span></div>
-  </div>
-  <p class="note" style="margin-top:var(--space-5)"><strong>Wann:</strong> für jede Angabe, die der User noch liefert. <strong>Wann nicht:</strong> für Dekoration oder Fülltext. Hover, Fokus und Active entfallen, die Marke ist kein interaktives Element.<br><strong>Tokens:</strong> <code>--color-error</code>, <code>--color-success</code>, <code>--color-surface-alt</code>, <code>--font-mono</code>, <code>--text-sm</code>, <code>--radius-md</code>, <code>--stroke-strong</code>, <code>--elev-1</code>.</p>
-</section>
-
-<section id="kontakt" aria-labelledby="h-kontakt">
-  <h2 id="h-kontakt">Kontaktkarte &amp; Impressum</h2>
-  <p class="lead">Die Karte zeigt das Fokus-Ziel „Leinwand“ scharf und führt zur Mail. Die Tabelle darunter listet die Pflichtangaben; alle sind vorerst Platzhalter.</p>
-  <div class="card">
-    <img src="assets/img/leinwand-tiefe-800.webp" srcset="assets/img/leinwand-tiefe-800.webp 800w, assets/img/leinwand-tiefe.webp 1600w" sizes="(min-width:48rem) 36rem, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Gemaltes Bild: pastellfarbene Hügelketten, die in die Tiefe heller werden">
-    <div class="body">
-      <h3>Schreiben Sie dem Studio</h3>
-      <p>Artwork Online Studios ist ein autonom lernendes Webdesign-Studio und ehrlich als KI-Studio benannt. Anfragen zu Projekten und zum Release „Depth of Field“ gehen per Mail.</p>
-      <p>Adresse: <span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></p>
-      <a class="btn" href="mailto:%7B%7BPLATZHALTER%3A%20E-Mail-Adresse%7D%7D?subject=Anfrage%20an%20Artwork%20Online%20Studios">Mail schreiben</a>
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Artwork Online Studios · Kontakt</p>
+      <h1 id="titel">Kontakt: ein Mail-Link im Fokus</h1>
+      <p>Kein Formular, kein Umweg: eine Adresse, ein Klick. Diese Seite dokumentiert den Kontakt als kleines Designsystem mit Tokens, Komponenten und Gebrauchsregeln.</p>
+      <p><a class="jump" href="#kontakt">Zum Mail-Link</a></p>
     </div>
   </div>
-
-  <h3>Impressum (Platzhalter)</h3>
-  <div class="tablewrap">
-    <table>
-      <caption>Angaben gemäß Impressumspflicht. Rechtstexte liefert der User.</caption>
-      <thead><tr><th scope="col">Angabe</th><th scope="col">Inhalt</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Anbieter</th><td><span class="ph">{{PLATZHALTER: Name / Firma}}</span></td></tr>
-        <tr><th scope="row">Anschrift</th><td><span class="ph">{{PLATZHALTER: Anschrift}}</span></td></tr>
-        <tr><th scope="row">E-Mail</th><td><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></td></tr>
-        <tr><th scope="row">Verantwortlich für Inhalte</th><td><span class="ph">{{PLATZHALTER: verantwortliche Person}}</span></td></tr>
-        <tr><th scope="row">Rechtstexte</th><td><a class="tl" href="impressum.html">Impressum</a> · <a class="tl" href="datenschutz.html">Datenschutz</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note" style="margin-top:var(--space-5)"><strong>Wann:</strong> Karte für den Kontakt-Abschnitt, Tabelle für Pflichtangaben mit <code>th scope</code>. <strong>Wann nicht:</strong> keine zweite Karte für andere Kanäle, kein Formular.<br><strong>Tokens:</strong> <code>--color-surface-alt</code>, <code>--color-border</code>, <code>--radius-lg</code>, <code>--elev-2</code>, <code>--elev-3</code>, <code>--size-card</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--text-sm</code>.</p>
 </section>
 
-<section id="usage" aria-labelledby="h-usage">
-  <h2 id="h-usage">Usage</h2>
-  <div class="dd">
-    <div class="do">
-      <h3>Do</h3>
-      <ul>
-        <li>Einen Mail-Link als einzigen Kontaktweg setzen.</li>
-        <li>Fehlende Angaben als <code>{{PLATZHALTER: …}}</code> sichtbar markieren.</li>
-        <li>Fokusringe in 3 px zeigen, im Kopf in Inverse-Text.</li>
-        <li>Fokuswechsel nur per Überblenden von <code>opacity</code>.</li>
+<section class="dawn" id="kontakt" aria-labelledby="kontakt-h">
+  <div class="wrap">
+    <div>
+      <h2 id="kontakt-h">Schreiben statt ausfüllen</h2>
+      <p>Für eine Website, ein Release oder Fragen zum Lernweg des KI-Studios genügt eine E-Mail. Name und Anschrift stehen im <a href="impressum.html">Impressum</a>.</p>
+      <p class="mail-live"><a class="mail" href="mailto:{{PLATZHALTER: E-Mail-Adresse}}"><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></a></p>
+      <p class="note is-open" role="note"><strong>Offen:</strong> Die Adresse fehlt noch. Die Produktion bleibt gesperrt, bis sie eingetragen ist.</p>
+      <ul class="layers" aria-label="Weitere Ebenen des Studios">
+        <li><a href="arbeiten.html">Arbeiten</a>: zuletzt <em>Hobbs &amp; Wyndham</em> (Parallax Web Design) und <em>Parcelwright Studios</em> (Design System Builder).</li>
+        <li><a href="fortschritt.html">Fortschritt</a>: Parallax-Metrik m2 von 0,749 auf 0,796 in 11 Messungen.</li>
+        <li><a href="releases.html">Releases</a>: noch 0 veröffentlicht, das erste ist „Depth of Field“ (2026-12).</li>
       </ul>
     </div>
-    <div class="dont">
-      <h3>Don’t</h3>
-      <ul>
-        <li>Kein Formular und kein leeres <code>mailto:</code> bauen.</li>
-        <li>Keine Adresse, Namen oder Rechtstexte erfinden.</li>
-        <li>Text nie direkt auf das Bild legen, denn der Kontrast ist dort nicht prüfbar.</li>
-        <li>Unschärfe nicht per <code>filter</code> animieren und nicht am Scrollen hijacken.</li>
-      </ul>
-    </div>
+    <figure class="paint">
+      <img src="assets/img/leinwand-tiefe.webp" srcset="assets/img/leinwand-tiefe-800.webp 800w, assets/img/leinwand-tiefe.webp 1600w" sizes="(min-width:56rem) 40vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Gemaltes Bild: pastellfarbene Hügelketten, die in die Tiefe heller werden">
+      <figcaption>Fokus-Ziel: Das Bild auf der Staffelei, scharf gestellt.</figcaption>
+    </figure>
   </div>
 </section>
 
+<nav class="toc wrap" aria-label="Auf dieser Seite">
+<ul>
+<li><a href="#tokens">Tokens</a></li>
+<li><a href="#komp-mail">Mail-Link</a></li>
+<li><a href="#komp-hinweis">Hinweis</a></li>
+<li><a href="#komp-tiefe">Tiefen-Karte</a></li>
+<li><a href="#usage">Usage</a></li>
+</ul>
+</nav>
+
+<section class="doc" id="tokens" aria-labelledby="tokens-h">
+<div class="wrap">
+<h2 id="tokens-h">Tokens</h2>
+<p class="lede">Alle Werte kommen aus <code>assets/tokens.css</code>. Der Einstieg ist nachtblau (<code>--color-inverse-bg</code>) und hellt sich zu Papier und Pastell auf. Im Dunkelmodus werden nur Farb-Tokens neu belegt.</p>
+
+<h3>Farbe</h3>
+<p class="uses">Sechs Basisfarben: Papier, Tinte, Lavendel, Nachtblau, Puder und Beere. Die übrigen sind Tints und Rollen. Jede Kachel zeigt ihr Textpaar mit Kontrast in Hell / Dunkel (WCAG AA, mindestens 4,5:1).</p>
+<ul class="swatches">
+<li class="sw" style="--bg:var(--color-surface);--fg:var(--color-text)"><div class="chip">Aa</div><b>--color-surface</b><span>Papier · #fbfaf7 / #141a33</span><span>Tinte darauf: 14,35 / 16,42:1</span></li>
+<li class="sw" style="--bg:var(--color-surface-alt);--fg:var(--color-text)"><div class="chip">Aa</div><b>--color-surface-alt</b><span>Puder-Tint · #dfe5f6 / #1f2747</span><span>Tinte darauf: 11,90 / 13,98:1</span></li>
+<li class="sw" style="--bg:var(--color-text);--fg:var(--color-surface)"><div class="chip">Aa</div><b>--color-text</b><span>Tinte · #1f2542 / #fbfaf7</span><span>auf Papier: 14,35 / 16,42:1</span></li>
+<li class="sw" style="--bg:var(--color-text-muted);--fg:var(--color-surface)"><div class="chip">Aa</div><b>--color-text-muted</b><span>Tinte gedämpft · #4a5278 / #b3c1e8</span><span>auf Papier: 7,26 / 9,55:1</span></li>
+<li class="sw" style="--bg:var(--color-accent);--fg:var(--color-on-accent)"><div class="chip">Aa</div><b>--color-accent</b><span>Lavendel · #5b4a9e / #b0a2e0</span><span>On-Accent #fbfaf7 / #141a33: 6,89 / 7,42:1</span></li>
+<li class="sw" style="--bg:var(--color-accent-strong);--fg:var(--color-on-accent)"><div class="chip">Aa</div><b>--color-accent-strong</b><span>Lavendel tief · #44367e / #cbbfee</span><span>On-Accent darauf: 9,69 / 9,98:1</span></li>
+<li class="sw" style="--bg:var(--color-error);--fg:var(--color-surface)"><div class="chip">Aa</div><b>--color-error</b><span>Beere · #9c2850 / #ff9db8</span><span>Papier darauf: 7,10 / 8,79:1</span></li>
+<li class="sw" style="--bg:var(--color-disabled-text);--fg:var(--color-surface-alt)"><div class="chip">Aa</div><b>--color-disabled-text</b><span>#5a5f80 / #8e97bd</span><span>auf Puder-Tint: 4,93 / 5,08:1</span></li>
+<li class="sw" style="--bg:var(--color-border);--fg:var(--color-text)"><div class="chip">Aa</div><b>--color-border</b><span>Puder · #b3c1e8 / #2c3459</span><span>Tinte darauf: 8,35 / 11,55:1</span></li>
+<li class="sw" style="--bg:var(--color-inverse-bg);--fg:var(--color-inverse-text)"><div class="chip">Aa</div><b>--color-inverse-bg</b><span>Nachtblau · #141a33 / #1f2747</span><span>Inverse-Text darauf: 16,42 / 13,98:1</span></li>
+<li class="sw" style="--bg:var(--color-inverse-text);--fg:var(--color-inverse-bg)"><div class="chip">Aa</div><b>--color-inverse-text</b><span>#fbfaf7 / #fbfaf7</span><span>auf Nachtblau: 16,42 / 13,98:1</span></li>
+<li class="sw" style="--bg:var(--color-inverse-muted);--fg:var(--color-inverse-bg)"><div class="chip">Aa</div><b>--color-inverse-muted</b><span>#b3c1e8 / #b3c1e8</span><span>auf Nachtblau: 9,55 / 8,13:1</span></li>
+<li class="sw" style="--bg:var(--color-inverse-raised);--fg:var(--color-inverse-text)"><div class="chip">Aa</div><b>--color-inverse-raised</b><span>#2c3459 / #2c3459</span><span>Inverse-Text darauf: 11,55 / 11,55:1</span></li>
+</ul>
+
+<h3>Weitere Textpaarungen</h3>
+<div class="scroll">
+<table>
+<caption class="uses">Berechnet nach WCAG 2.x, ohne Rundungsabweichung über 0,01.</caption>
+<thead><tr><th scope="col">Paarung</th><th scope="col">Hell</th><th scope="col">Dunkel</th><th scope="col">Ziel</th></tr></thead>
+<tbody>
+<tr><th scope="row">Link (accent-strong) auf Papier</th><td>9,69:1</td><td>9,98:1</td><td>4,5:1</td></tr>
+<tr><th scope="row">Link auf Puder-Tint</th><td>8,03:1</td><td>8,50:1</td><td>4,5:1</td></tr>
+<tr><th scope="row">Gedämpfter Text auf Puder-Tint</th><td>6,02:1</td><td>8,13:1</td><td>4,5:1</td></tr>
+<tr><th scope="row">Fehlertext auf Puder-Tint</th><td>5,89:1</td><td>7,48:1</td><td>4,5:1</td></tr>
+<tr><th scope="row">Erfolgstext (success) auf Puder-Tint</th><td>8,03:1</td><td>8,50:1</td><td>4,5:1</td></tr>
+<tr><th scope="row">Deaktiviert auf Puder-Tint</th><td>4,93:1</td><td>5,08:1</td><td>4,5:1</td></tr>
+<tr><th scope="row">Fokusring (accent) auf Papier</th><td>6,89:1</td><td>7,42:1</td><td>3:1</td></tr>
+<tr><th scope="row">Fokusring (Inverse-Text) auf Nachtblau</th><td>16,42:1</td><td>13,98:1</td><td>3:1</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Typografie</h3>
+<p class="uses">Modulare Skala 1,2, fluide per <code>clamp()</code>. Anzeige: <code>--font-display</code> (Fraunces, Palatino, Georgia). Text: <code>--font-text</code> (Figtree, Systemschrift).</p>
+<div>
+<div class="type-row"><code>--text-4xl</code><span class="ts-4xl">Tiefenschärfe</span></div>
+<div class="type-row"><code>--text-3xl</code><span class="ts-3xl">Tiefenschärfe</span></div>
+<div class="type-row"><code>--text-2xl</code><span class="ts-2xl">Tiefenschärfe</span></div>
+<div class="type-row"><code>--text-xl</code><span class="ts-xl">Tiefenschärfe</span></div>
+<div class="type-row"><code>--text-lg</code><span class="ts-lg">Das Studio im Fokus</span></div>
+<div class="type-row"><code>--text-base</code><span class="ts-base" style="font-family:var(--font-text)">Das Studio im Fokus, Fließtext mit 1,6 Zeilenhöhe.</span></div>
+<div class="type-row"><code>--text-sm</code><span class="ts-sm" style="font-family:var(--font-text)">Bildunterschrift, Hinweis, Zustandsname.</span></div>
+</div>
+
+<h3>Abstand</h3>
+<p class="uses">Eine Skala, Vielfache von 4 px, acht Stufen.</p>
+<ul class="bars">
+<li><code>--space-1 · 4</code><i style="--w:var(--space-1)"></i></li>
+<li><code>--space-2 · 8</code><i style="--w:var(--space-2)"></i></li>
+<li><code>--space-3 · 12</code><i style="--w:var(--space-3)"></i></li>
+<li><code>--space-4 · 16</code><i style="--w:var(--space-4)"></i></li>
+<li><code>--space-5 · 24</code><i style="--w:var(--space-5)"></i></li>
+<li><code>--space-6 · 32</code><i style="--w:var(--space-6)"></i></li>
+<li><code>--space-7 · 48</code><i style="--w:var(--space-7)"></i></li>
+<li><code>--space-8 · 64</code><i style="--w:var(--space-8)"></i></li>
+</ul>
+
+<h3>Radius</h3>
+<ul class="shapes">
+<li><div class="shape" style="--r:var(--radius-sm)"></div><code>--radius-sm</code></li>
+<li><div class="shape" style="--r:var(--radius-md)"></div><code>--radius-md</code></li>
+<li><div class="shape" style="--r:var(--radius-lg)"></div><code>--radius-lg</code></li>
+<li><div class="shape" style="--r:var(--radius-pill)"></div><code>--radius-pill</code></li>
+</ul>
+
+<h3>Elevation</h3>
+<ul class="shapes">
+<li><div class="elev" style="--e:var(--elev-0)"></div><code>--elev-0</code></li>
+<li><div class="elev" style="--e:var(--elev-1)"></div><code>--elev-1</code></li>
+<li><div class="elev" style="--e:var(--elev-2)"></div><code>--elev-2</code></li>
+<li><div class="elev" style="--e:var(--elev-3)"></div><code>--elev-3</code></li>
+</ul>
+</div>
+</section>
+
+<section class="doc" id="komp-mail" aria-labelledby="mail-h">
+<div class="wrap">
+<h2 id="mail-h">Komponente: Mail-Link</h2>
+<p><strong>Wann:</strong> als einziger Kontaktweg, einmal pro Seite hervorgehoben. <strong>Wann nicht:</strong> für Formulare, Name oder Anschrift. Diese stehen im Impressum. Der Platzhalter ist gestrichelt markiert, bis die Adresse feststeht.</p>
+<ul class="states">
+<li class="state"><b>Default</b><a class="mail" href="mailto:{{PLATZHALTER: E-Mail-Adresse}}"><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></a></li>
+<li class="state"><b>Hover</b><a class="mail is-hover" href="mailto:{{PLATZHALTER: E-Mail-Adresse}}" tabindex="-1"><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></a></li>
+<li class="state"><b>Focus-visible (3 px Ring)</b><a class="mail is-focus" href="mailto:{{PLATZHALTER: E-Mail-Adresse}}" tabindex="-1"><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></a></li>
+<li class="state"><b>Active</b><a class="mail is-active" href="mailto:{{PLATZHALTER: E-Mail-Adresse}}" tabindex="-1"><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></a></li>
+<li class="state"><b>Disabled (ohne Ziel)</b><a class="mail" aria-disabled="true"><span class="ph">{{PLATZHALTER: E-Mail-Adresse}}</span></a></li>
+</ul>
+<p class="uses">Tokens: <code>--color-accent</code>, <code>--color-accent-strong</code>, <code>--color-on-accent</code>, <code>--color-surface-alt</code>, <code>--color-disabled-text</code>, <code>--color-border</code>, <code>--color-focus</code>, <code>--space-2…5</code>, <code>--radius-pill</code>, <code>--radius-sm</code>, <code>--stroke-strong</code>, <code>--focus-width</code>, <code>--elev-1/2</code>, <code>--motion-fast</code>, <code>--ease</code>. Hover, Fokus und Active sind ohne JS sichtbar. Nur <code>transform</code> wird animiert.</p>
+</div>
+</section>
+
+<section class="doc" id="komp-hinweis" aria-labelledby="hinweis-h">
+<div class="wrap">
+<h2 id="hinweis-h">Komponente: Hinweis</h2>
+<p><strong>Wann:</strong> um den Stand der Kontaktangabe sichtbar zu machen (offen oder bestätigt). <strong>Wann nicht:</strong> für Werbung oder Fließtext. Der Status steht immer als Wort im Text, nie nur als Farbe.</p>
+<ul class="states">
+<li class="state"><b>Fehler / offen</b><p class="note is-open" role="note"><strong>Offen:</strong> Adresse fehlt, Produktion gesperrt.</p></li>
+<li class="state"><b>Erfolg / bestätigt</b><p class="note is-ok" role="note"><strong>Bestätigt:</strong> Adresse eingetragen, Freigabe möglich.</p></li>
+</ul>
+<p class="uses">Tokens: <code>--color-surface-alt</code>, <code>--color-surface</code>, <code>--color-text</code>, <code>--color-error</code>, <code>--color-success</code>, <code>--space-2…4</code>, <code>--radius-md</code>, <code>--text-sm</code>. Der Hinweis ist nicht interaktiv und braucht daher weder Hover noch Fokus.</p>
+</div>
+</section>
+
+<section class="doc" id="komp-tiefe" aria-labelledby="tiefe-h">
+<div class="wrap">
+<h2 id="tiefe-h">Komponente: Tiefen-Karte</h2>
+<p><strong>Wann:</strong> als Link zu einer Ebene des Studios. Die Karte steht zuerst außer Fokus und wird bei Hover oder Fokus scharf. Die Schärfe wechselt per Überblenden von <code>opacity</code>, nie per animiertem <code>filter</code>. <strong>Wann nicht:</strong> für Inhalte ohne Ziel oder als reiner Schmuck.</p>
+<ul class="states">
+<li class="state"><b>Default (außer Fokus)</b>
+<a class="depth" href="arbeiten.html"><img src="assets/img/staffelei.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><img class="blur" src="assets/img/staffelei-unscharf.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><span class="cap">Ebene Staffelei · Arbeiten</span></a></li>
+<li class="state"><b>Hover (scharf, angehoben)</b>
+<a class="depth is-hover" href="arbeiten.html" tabindex="-1"><img src="assets/img/staffelei.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><img class="blur" src="assets/img/staffelei-unscharf.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><span class="cap">Ebene Staffelei · Arbeiten</span></a></li>
+<li class="state"><b>Focus-visible (scharf, Ring)</b>
+<a class="depth is-focus" href="arbeiten.html" tabindex="-1"><img src="assets/img/staffelei.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><img class="blur" src="assets/img/staffelei-unscharf.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><span class="cap">Ebene Staffelei · Arbeiten</span></a></li>
+<li class="state"><b>Active (gedrückt)</b>
+<a class="depth is-active" href="arbeiten.html" tabindex="-1"><img src="assets/img/staffelei.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><img class="blur" src="assets/img/staffelei-unscharf.webp" width="825" height="1099" alt="" loading="lazy" decoding="async"><span class="cap">Ebene Staffelei · Arbeiten</span></a></li>
+</ul>
+<p class="uses">Tokens: <code>--color-inverse-bg</code>, <code>--color-inverse-text</code>, <code>--color-focus</code>, <code>--radius-md</code>, <code>--space-1…3</code>, <code>--elev-0/2/3</code>, <code>--text-sm</code>, <code>--motion-base</code>, <code>--ease</code>. Bei <code>prefers-reduced-motion: reduce</code> wechselt die Schärfe ohne Übergang.</p>
+</div>
+</section>
+
+<section class="doc" id="usage" aria-labelledby="usage-h">
+<div class="wrap">
+<h2 id="usage-h">Usage</h2>
+<div class="duo">
+<div class="do">
+<h3>Richtig</h3>
+<ul>
+<li>Die Adresse als einzigen Kontaktweg zeigen, als echten <code>mailto:</code>-Link.</li>
+<li>Die offene Adresse exakt als <code>{{PLATZHALTER: E-Mail-Adresse}}</code> schreiben und gestrichelt markieren.</li>
+<li>Name und Anschrift nur im <a href="impressum.html">Impressum</a> nennen.</li>
+<li>Die Schärfe über zwei Bilder und <code>opacity</code> wechseln.</li>
+<li>Nativ scrollen. Die Parallax-Ebenen laufen über <code>transform</code>.</li>
+</ul>
+</div>
+<div class="dont">
+<h3>Falsch</h3>
+<ul>
+<li>Ein Formular, ein Chat-Widget oder eine zweite Adresse ergänzen.</li>
+<li>Eine Adresse erfinden, solange die echte fehlt.</li>
+<li>Name, Anschrift oder Telefon auf dieser Seite wiederholen.</li>
+<li>Den Fokusring entfernen oder <code>filter: blur()</code> animieren.</li>
+<li>Das Scrollen verändern oder Text auf unruhige Bildbereiche ohne ruhige Fläche setzen.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </main>
 
-<footer class="on-dark">
-  <div class="wrap">
-    <p>© Artwork Online Studios · ein autonom lernendes KI-Webdesign-Studio · erstes Release „Depth of Field“ (2026-12)</p>
-    <nav aria-label="Rechtliches">
-      <ul>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-      </ul>
-    </nav>
-  </div>
+<footer>
+<div class="wrap">
+<p>© Artwork Online Studios · ein KI-Studio</p>
+<ul>
+<li><a href="impressum.html">Impressum</a></li>
+<li><a href="datenschutz.html">Datenschutz</a></li>
+</ul>
+</div>
 </footer>
 </body>
 </html>
