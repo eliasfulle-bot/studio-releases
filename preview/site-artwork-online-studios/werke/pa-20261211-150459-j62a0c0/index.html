@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bramblecote &amp; Sedge — Hand-Woven Willow Eel Traps and Coracles, Shannon Callows</title>
+<meta name="description" content="A family workshop on the Shannon callows reviving willow basketry: eel traps, river coracles, two-day building courses and commissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#dde5df;
+  --bark:#3a2a20;
+  --straw:#f0e5c6;
+  --rust:#a93f16;
+  --ink:#1e2a25;
+  --sp:8px;
+  --display:"Fraunces",Georgia,serif;
+  --text:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--text);font-size:clamp(1rem,.95rem + .25vw,1.125rem);line-height:1.6;color:var(--ink);background:var(--mist)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 calc(var(--sp)*2);color:var(--bark)}
+h1{font-size:clamp(2.4rem,1.4rem + 4.6vw,5rem);font-weight:700}
+h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.2rem)}
+h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem)}
+p{margin:0 0 calc(var(--sp)*2);max-width:65ch}
+a{color:var(--rust)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 calc(var(--sp)*3)}
+section{scroll-margin-top:72px}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--rust);margin:0 0 var(--sp)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--straw)}
+
+/* progress */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--rust);transform:scaleX(0);transform-origin:left;z-index:30}
+@supports (animation-timeline:scroll()){
+  .progress{animation:prog linear both;animation-timeline:scroll(root)}
+  @keyframes prog{to{transform:scaleX(1)}}
+}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--straw);border-bottom:1px solid #cdbf98}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp) calc(var(--sp)*3);min-height:64px;padding:var(--sp) calc(var(--sp)*3);max-width:1200px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--bark);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:var(--sp) calc(var(--sp)*3);list-style:none;margin:0;padding:0}
+nav a{position:relative;display:inline-block;padding:4px 0;color:var(--bark);text-decoration:none;font-size:.95rem;font-weight:600}
+nav a::after,.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+
+/* buttons */
+.btn{display:inline-block;padding:14px 28px;border:2px solid var(--rust);background:var(--rust);color:var(--straw);font:600 1rem var(--text);text-decoration:none;border-radius:4px;cursor:pointer;transition:transform .25s,background-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px);background-color:#8d3210;border-color:#8d3210}
+.btn.ghost{background:transparent;color:var(--rust)}
+.btn.ghost:hover{background-color:var(--rust);color:var(--straw)}
+
+/* hero */
+.hero{background:var(--straw);padding:calc(var(--sp)*8) 0 0}
+.hero .lede{font-size:clamp(1.1rem,1rem + .6vw,1.4rem);max-width:48ch;color:var(--ink)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:calc(var(--sp)*2);align-items:center;margin:calc(var(--sp)*3) 0 calc(var(--sp)*6)}
+.scene{position:relative;height:clamp(300px,48vw,560px);overflow:hidden;background:linear-gradient(#cfd9d2 0%,#e9ece0 55%,#b9c8bf 56%,#8fa69b 100%)}
+.scene svg{position:absolute;left:0;width:100%;height:100%;display:block}
+.mv{will-change:transform}
+
+/* willow beds */
+.beds{position:relative;background:#c9d5cc;padding:calc(var(--sp)*12) 0;overflow:hidden}
+.beds .stems{position:absolute;left:0;top:-10%;width:100%;height:120%;pointer-events:none}
+.beds .wrap{position:relative}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--sp)*3);margin-top:calc(var(--sp)*5);align-items:start}
+.card{position:relative;background:var(--straw);padding:calc(var(--sp)*3);border-radius:6px;transition:transform .3s}
+.card::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:0 14px 28px rgba(58,42,32,.28);opacity:0;transition:opacity .3s;z-index:-1}
+.card:hover{transform:translateY(-4px)}
+.card:hover::after{opacity:1}
+.card .tag{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+.card p{margin:0}
+.seasons .card:nth-child(2){margin-top:32px}
+.seasons .card:nth-child(4){margin-top:64px}
+
+/* bench */
+.bench{height:420vh;position:relative;background:var(--bark);color:var(--straw)}
+.stage{position:sticky;top:0;height:100vh;min-height:520px;display:grid;grid-template-columns:1.1fr 1fr;gap:calc(var(--sp)*4);align-items:center;max-width:1200px;margin:0 auto;padding:72px calc(var(--sp)*3) calc(var(--sp)*3)}
+.bench h2{color:var(--straw)}
+.bench .eyebrow{color:#f0a070}
+.frame{position:relative;aspect-ratio:1/1;max-height:70vh;width:100%;background:#2b1e16;border-radius:6px;overflow:hidden}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.lamp{will-change:transform}
+.rib{opacity:1;transform-origin:50% 100%}
+.js .rib{opacity:0;transform:scaleY(.6);transition:opacity .6s,transform .6s}
+.js .rib.on{opacity:1;transform:none}
+.caps{position:relative;min-height:230px}
+.cap{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;max-width:46ch}
+.cap:first-child{opacity:1;transform:none}
+.js .cap:first-child:not(.on){opacity:0;transform:translateY(12px)}
+.cap.on{opacity:1;transform:none}
+.cap h3{color:var(--straw)}
+.stepnum{font-family:var(--display);font-size:3rem;color:#f0a070;line-height:1}
+.bench p{color:#eadfc4}
+
+/* lore */
+.lore{padding:calc(var(--sp)*12) 0;background:var(--mist)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:calc(var(--sp)*6);align-items:start}
+.lore-list{display:grid;gap:calc(var(--sp)*3)}
+.lore-list .card:nth-child(2){margin-left:32px}
+.quote{border-left:4px solid var(--rust);padding-left:calc(var(--sp)*2);font-family:var(--display);font-size:1.25rem;color:var(--bark);margin:calc(var(--sp)*3) 0}
+
+/* courses */
+.courses{padding:calc(var(--sp)*12) 0;background:var(--straw)}
+.courses .center{text-align:center}
+.courses .center p{margin-inline:auto}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--sp)*3);margin:calc(var(--sp)*5) 0}
+.tiers .card{background:#fff8e4;border:1px solid #d6c8a2;display:flex;flex-direction:column}
+.price{font-family:var(--display);font-size:2.4rem;color:var(--rust);margin:0}
+.tiers ul{padding-left:20px;margin:0 0 calc(var(--sp)*3);flex:1}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--sp)*2)}
+.gallery figure{margin:0}
+.gallery svg{width:100%;height:auto;aspect-ratio:1/1;display:block;border-radius:6px}
+.gallery figcaption{font-size:.9rem;padding-top:var(--sp);color:var(--bark)}
+
+/* visit */
+.visit{padding:calc(var(--sp)*12) 0;background:var(--ink);color:var(--mist)}
+.visit h2,.visit h3{color:var(--straw)}
+.visit a{color:#f0a070}
+.visit .eyebrow{color:#f0a070}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sp)*6)}
+.map{background:#2a3a33;border-radius:6px;margin-bottom:calc(var(--sp)*3)}
+.map svg{display:block;width:100%;height:auto}
+dl{margin:0 0 calc(var(--sp)*3)}
+dt{font-weight:600;color:var(--straw);margin-top:var(--sp)}
+dd{margin:0 0 var(--sp)}
+.cal{list-style:none;padding:0;margin:0 0 calc(var(--sp)*3)}
+.cal li{display:flex;gap:calc(var(--sp)*2);padding:var(--sp) 0;border-bottom:1px solid #3f544a}
+.cal b{min-width:92px;color:var(--straw)}
+form{background:var(--straw);color:var(--ink);padding:calc(var(--sp)*4);border-radius:6px}
+form h3{color:var(--bark)}
+label{display:block;font-weight:600;font-size:.95rem;margin:calc(var(--sp)*2) 0 4px}
+input,select,textarea{width:100%;padding:12px;font:inherit;color:var(--ink);background:#fff;border:2px solid #9d9272;border-radius:4px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+form .btn{margin-top:calc(var(--sp)*3)}
+#msg{margin:var(--sp) 0 0;color:var(--bark);font-weight:600}
+footer{background:#141c18;color:#b8c4bc;padding:calc(var(--sp)*5) 0;font-size:.9rem}
+footer p{max-width:none;margin:0 0 var(--sp)}
+footer a{color:#f0a070}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .reveal.is-visible{opacity:1;transform:none}
+.below{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+@media (max-width:900px){
+  .seasons,.tiers,.gallery{grid-template-columns:1fr 1fr}
+  .split,.vgrid{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr;gap:var(--sp);padding-top:80px}
+  .frame{max-height:42vh;width:auto;margin:0 auto}
+  .seasons .card:nth-child(n){margin-top:0}
+  .lore-list .card:nth-child(2){margin-left:0}
+}
+@media (max-width:560px){
+  .seasons,.tiers,.gallery{grid-template-columns:1fr}
+  .bar{padding-inline:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mv,.lamp{will-change:auto}
+  .js .reveal,.js .rib,.cap{transition:none}
+  .js .reveal{opacity:1;transform:none}
+  .progress{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top">Bramblecote &amp; Sedge</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#beds">Willow Beds</a></li>
+        <li><a href="#bench">Weaving Bench</a></li>
+        <li><a href="#lore">River Lore</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="eyebrow">Willow basketry on the Shannon callows</p>
+    <h1 id="h1">Hand-woven willow eel traps and coracles, built where the river floods.</h1>
+    <p class="lede">A family workshop in the Irish Midlands reviving the old craft of willow weaving. Learn to build your own coracle in a two-day weekend course, or commission a piece made by hand.</p>
+    <div class="cta">
+      <a class="btn" href="#visit">Book a coracle weekend</a>
+      <a class="btn ghost" href="#courses">See courses and commissions</a>
+    </div>
+  </div>
+  <div class="scene" role="img" aria-label="Mist over the flooded Shannon callows at dawn with a coracle drifting on still water">
+    <svg class="mv" data-speed="0.1" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 300 L0 230 Q120 180 240 235 T480 220 T720 240 T960 215 T1200 235 L1200 330Z" fill="#9db0a5"/>
+      <g stroke="#7d9488" stroke-width="5" fill="none"><path d="M180 250v-60M190 250v-80M200 250v-50M820 240v-70M832 240v-90M845 240v-55"/></g>
+    </svg>
+    <svg class="mv" data-speed="0.25" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <ellipse cx="300" cy="320" rx="380" ry="34" fill="#eef0e6" opacity=".75"/>
+      <ellipse cx="900" cy="290" rx="420" ry="40" fill="#f2f2e8" opacity=".7"/>
+      <ellipse cx="620" cy="380" rx="460" ry="26" fill="#eef0e6" opacity=".55"/>
+    </svg>
+    <svg class="mv" data-speed="0.45" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M380 440 Q600 380 820 440 Q780 520 600 530 Q420 520 380 440Z" fill="#5a4030"/>
+      <path d="M380 440 Q600 400 820 440" stroke="#8b6a4a" stroke-width="6" fill="none"/>
+      <path d="M470 445 Q600 480 730 445" stroke="#3a2a20" stroke-width="3" fill="none"/>
+      <path d="M520 530 Q600 546 680 530" stroke="#cfdbd3" stroke-width="3" fill="none" opacity=".7"/>
+      <path d="M600 440 L690 380" stroke="#3a2a20" stroke-width="5"/>
+    </svg>
+  </div>
+</section>
+
+<section class="beds below" id="beds" aria-labelledby="h-beds">
+  <svg class="stems mv" data-speed="-0.2" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#7f6a4a" stroke-width="6" stroke-linecap="round" opacity=".55"><path d="M60 800 Q50 500 80 120"/><path d="M180 800 Q200 560 160 220"/><path d="M1020 800 Q1040 480 1000 140"/><path d="M1140 800 Q1120 600 1150 260"/></g>
+  </svg>
+  <svg class="stems mv" data-speed="0.3" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#a1865a" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M120 800 Q100 520 140 300"/><path d="M260 800 Q290 620 250 400"/><path d="M940 800 Q920 560 960 320"/><path d="M1080 800 Q1100 640 1060 420"/></g>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">The Willow Beds</p>
+    <h2 id="h-beds" class="reveal">A year in the withy beds</h2>
+    <p class="reveal">Every rod we weave is grown on our own two acres of callow ground. The beds set the pace for the whole workshop, and the craft follows the seasons.</p>
+    <div class="seasons">
+      <article class="card reveal"><span class="tag">Winter</span><h3>Cutting</h3><p>From November to February the rods are cut at the base while the sap is down. Each stool is cut back to the knuckle so it can sprout again.</p></article>
+      <article class="card reveal"><span class="tag">Spring</span><h3>Stripping and soaking</h3><p>Brown rods are soaked until supple. White willow is stripped of bark, and we sort the rods by length into bundles.</p></article>
+      <article class="card reveal"><span class="tag">Summer</span><h3>Growth</h3><p>New shoots can climb two metres by July. We weed by hand and leave the margins wild for reed buntings and dragonflies.</p></article>
+      <article class="card reveal"><span class="tag">Autumn</span><h3>Leaf fall and harvest</h3><p>After the leaves drop, volunteers join us to gather, grade and tie the next year's rods, before the river rises over the meadow.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="bench dark" id="bench" aria-labelledby="h-bench">
+  <div class="stage" id="stage">
+    <div>
+      <p class="eyebrow">The Weaving Bench</p>
+      <h2 id="h-bench">A coracle, rib by rib</h2>
+      <div class="caps" id="caps" aria-live="polite">
+        <div class="cap on"><div class="stepnum">1</div><h3>Set the gunwale ring</h3><p>A hoop of green willow is bent and lashed to the shape of the boat, roughly 1.2 metres across. The shape of everything else follows from this ring.</p></div>
+        <div class="cap"><div class="stepnum">2</div><h3>Lay the long ribs</h3><p>Rods are pushed into the ground and bent over the ring, one by one, to form the lengthwise ribs. We space them a hand's width apart.</p></div>
+        <div class="cap"><div class="stepnum">3</div><h3>Weave the cross ribs</h3><p>Cross rods go over and under, locking the frame. As it tightens, the bowl of the boat curves into shape.</p></div>
+        <div class="cap"><div class="stepnum">4</div><h3>Skin and seal</h3><p>The frame is turned over and covered with a tight skin, which is coated with pitch. Then it is ready to float, and to be carried on your back.</p></div>
+      </div>
+    </div>
+    <div class="frame" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><radialGradient id="glow" cx=".8" cy=".15" r=".8"><stop offset="0" stop-color="#c4531f" stop-opacity=".55"/><stop offset="1" stop-color="#c4531f" stop-opacity="0"/></radialGradient></defs>
+        <rect width="400" height="400" fill="url(#glow)" class="lamp" id="lamp"/>
+        <ellipse cx="200" cy="220" rx="150" ry="110" fill="none" stroke="#d8c08a" stroke-width="9"/>
+        <g fill="none" stroke="#b79a64" stroke-width="6" stroke-linecap="round">
+          <path class="rib" data-s="2" d="M200 110V330"/>
+          <path class="rib" data-s="2" d="M140 118Q120 220 140 322"/>
+          <path class="rib" data-s="2" d="M260 118Q280 220 260 322"/>
+          <path class="rib" data-s="2" d="M85 160Q70 220 85 285"/>
+          <path class="rib" data-s="2" d="M315 160Q330 220 315 285"/>
+        </g>
+        <g fill="none" stroke="#8b6a4a" stroke-width="5" stroke-linecap="round">
+          <path class="rib" data-s="3" d="M60 190Q200 165 340 190"/>
+          <path class="rib" data-s="3" d="M52 220Q200 205 348 220"/>
+          <path class="rib" data-s="3" d="M60 250Q200 275 340 250"/>
+          <path class="rib" data-s="3" d="M80 285Q200 320 320 285"/>
+        </g>
+        <path class="rib" data-s="4" d="M60 215Q200 330 340 215Q320 330 200 332Q80 330 60 215Z" fill="#4a3426" fill-opacity=".85" stroke="#2b1e16" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="lore below" id="lore" aria-labelledby="h-lore">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Eel Traps and River Lore</p>
+      <h2 id="h-lore" class="reveal">Old methods, living water</h2>
+      <p class="reveal">For centuries, callow families took eels in long willow baskets called kishes, or in conical traps with a funnel throat. They set them at dusk on autumn nights, when silver eels run downriver.</p>
+      <p class="quote reveal">A good trap lets the eel in easily and never lets it find the way back.</p>
+      <p class="reveal">The European eel is now critically endangered. We make our traps for museums, teaching and licensed research, and fund a share of our course income into restoring the river.</p>
+    </div>
+    <div class="lore-list">
+      <article class="card reveal"><h3>The traps</h3><p>Each funnel trap takes about two days: a tapered body, a hand-woven throat and a woven door. We follow patterns recorded from Shannon fishing families.</p></article>
+      <article class="card reveal"><h3>The animals of the callows</h3><p>Corncrakes call from the meadows in May, whooper swans winter on the floods, and otters travel the dykes at dusk. Curlew and snipe still nest in the wet fields.</p></article>
+      <article class="card reveal"><h3>The conservation work</h3><p>We replant willow on eroding banks and keep hay meadows uncut until August for ground-nesting birds. We also work with local anglers on eel counts.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="courses below" id="courses" aria-labelledby="h-courses">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Courses and Commissions</p>
+      <h2 id="h-courses" class="reveal">Build a boat in a weekend</h2>
+      <p class="reveal">Our two-day courses run from April to October, with a maximum of six people so every maker gets hands-on guidance. Willow, tools, lunch and tea are all included.</p>
+    </div>
+    <div class="tiers">
+      <article class="card reveal"><h3>Weekend Coracle</h3><p class="price">€285</p><p>per person, two days</p><ul><li>Build your own 1.2 m coracle</li><li>Willow, pitch and skin included</li><li>Light enough to carry home</li></ul><a class="btn" href="#visit">Book this course</a></article>
+      <article class="card reveal"><h3>Paired Build</h3><p class="price">€520</p><p>for two people, two days</p><ul><li>Build a coracle each, side by side</li><li>Evening paddle on the river</li><li>Good for gifts and families</li></ul><a class="btn" href="#visit">Book for two</a></article>
+      <article class="card reveal"><h3>Bespoke Commission</h3><p class="price">from €340</p><p>made by us, 4 to 8 weeks</p><ul><li>Eel traps, kishes, baskets and boats</li><li>Museum-grade documentation</li><li>Delivery across Ireland and the UK</li></ul><a class="btn ghost" href="#visit">Start a commission</a></article>
+    </div>
+    <h3 class="reveal">Recently finished</h3>
+    <div class="gallery">
+      <figure class="reveal"><svg viewBox="0 0 200 200" role="img" aria-label="Round coracle seen from above"><rect width="200" height="200" fill="#c9d5cc"/><ellipse cx="100" cy="100" rx="70" ry="60" fill="#5a4030"/><ellipse cx="100" cy="100" rx="54" ry="44" fill="none" stroke="#b79a64" stroke-width="3"/><path d="M100 56v88M60 100h80" stroke="#b79a64" stroke-width="3"/></svg><figcaption>Boyle-pattern coracle, for a heritage centre</figcaption></figure>
+      <figure class="reveal"><svg viewBox="0 0 200 200" role="img" aria-label="Tall funnel eel trap"><rect width="200" height="200" fill="#e3d6b0"/><path d="M60 170 Q50 90 80 40 L120 40 Q150 90 140 170Z" fill="#8b6a4a"/><path d="M62 150h76M58 120h84M66 90h68M76 60h48" stroke="#3a2a20" stroke-width="3"/></svg><figcaption>Funnel eel trap, for a folk museum</figcaption></figure>
+      <figure class="reveal"><svg viewBox="0 0 200 200" role="img" aria-label="Two-handled basket"><rect width="200" height="200" fill="#c9d5cc"/><path d="M40 90h120l-14 76H54Z" fill="#a1865a"/><path d="M44 110h112M48 130h104M52 150h96" stroke="#3a2a20" stroke-width="3"/><path d="M40 90Q100 20 160 90" stroke="#3a2a20" stroke-width="5" fill="none"/></svg><figcaption>Harvest basket with a bow handle</figcaption></figure>
+      <figure class="reveal"><svg viewBox="0 0 200 200" role="img" aria-label="Long kish basket"><rect width="200" height="200" fill="#e3d6b0"/><path d="M30 120Q100 60 170 120Q100 170 30 120Z" fill="#5a4030"/><path d="M50 118Q100 90 150 118M60 134Q100 120 140 134" stroke="#d8c08a" stroke-width="3" fill="none"/></svg><figcaption>Long kish, made for an angling society</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit dark below" id="visit" aria-labelledby="h-visit">
+  <div class="wrap vgrid">
+    <div>
+      <p class="eyebrow">Visit the Workshop</p>
+      <h2 id="h-visit" class="reveal">Find us on the callows</h2>
+      <div class="map" role="img" aria-label="Sketch map: the river Shannon, a ferry slip, a rail halt and the workshop on the east bank">
+        <svg viewBox="0 0 400 220"><path d="M0 120Q100 60 200 120T400 90V150Q300 180 200 150T0 170Z" fill="#6f8f9a"/><path d="M0 40H400" stroke="#4a5f55" stroke-width="3" stroke-dasharray="8 6"/><circle cx="90" cy="40" r="7" fill="#f0e5c6"/><circle cx="240" cy="108" r="7" fill="#f0a070"/><circle cx="310" cy="190" r="9" fill="#f0a070"/><g fill="#f0e5c6" font-family="sans-serif" font-size="12"><text x="60" y="26">Rail halt</text><text x="200" y="92">Ferry slip</text><text x="268" y="206">Workshop</text></g></svg>
+      </div>
+      <dl>
+        <dt>By rail</dt><dd>Take the Dublin to Athlone line to the halt, about 25 minutes by taxi. We can meet pre-booked guests at the halt.</dd>
+        <dt>By ferry</dt><dd>The summer foot ferry crosses from the town quay at 10:00 and 14:00, and it takes 15 minutes. The slip is a short walk across the meadow.</dd>
+        <dt>By car</dt><dd>Parking at the farm gate. Wear boots, because the meadow track is wet in winter and spring.</dd>
+      </dl>
+      <h3>Autumn flood-meadow harvest</h3>
+      <ul class="cal">
+        <li><b>12 Oct</b> Cutting day: volunteers, lunch provided</li>
+        <li><b>19 Oct</b> Grading and tying rods</li>
+        <li><b>2 Nov</b> Bank planting with the conservation group</li>
+        <li><b>9 Nov</b> Harvest supper and open workshop</li>
+      </ul>
+    </div>
+    <form id="bform" aria-labelledby="h-form">
+      <h3 id="h-form">Book or enquire</h3>
+      <label for="n">Your name</label><input id="n" name="n" autocomplete="name" required>
+      <label for="e">Email</label><input id="e" name="e" type="email" autocomplete="email" required>
+      <label for="t">I would like to</label>
+      <select id="t" name="t"><option>Book a two-day coracle course</option><option>Commission a bespoke willow piece</option><option>Join the autumn harvest</option></select>
+      <label for="m">Message and preferred dates</label>
+      <textarea id="m" name="m" rows="4"></textarea>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Bramblecote &amp; Sedge</strong> — willow weavers on the Shannon callows, Irish Midlands.</p>
+    <p>Ready to start? <a href="#visit">Book your coracle weekend</a>. Eel traps are made for museums, teaching and licensed research only.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prog=document.getElementById('progress');
+  var nativeProg=CSS.supports&&CSS.supports('animation-timeline','scroll()');
+  var movers=[].slice.call(document.querySelectorAll('[data-speed]'));
+  var bench=document.getElementById('bench');
+  var ribs=[].slice.call(document.querySelectorAll('.rib'));
+  var caps=[].slice.call(document.querySelectorAll('.cap'));
+  var lamp=document.getElementById('lamp');
+  var ticking=false,step=-1;
+
+  function frame(){
+    ticking=false;
+    var vh=innerHeight,i,r,d;
+    var rects=[],br=bench.getBoundingClientRect();
+    if(!reduce){
+      for(i=0;i<movers.length;i++){r=movers[i].parentElement.getBoundingClientRect();rects.push(r);}
+    }
+    var max=document.documentElement.scrollHeight-vh;
+    if(!nativeProg&&max>0)prog.style.transform='scaleX('+Math.min(1,scrollY/max)+')';
+    if(!reduce){
+      for(i=0;i<movers.length;i++){
+        r=rects[i];
+        if(r.bottom<-200||r.top>vh+200)continue;
+        d=(r.top+r.height/2-vh/2)*parseFloat(movers[i].dataset.speed);
+        movers[i].style.transform='translate3d(0,'+(-d).toFixed(1)+'px,0)';
+      }
+    }
+    var p=Math.max(0,Math.min(1,-br.top/(br.height-vh)));
+    var s=Math.min(3,Math.floor(p*4));
+    if(s!==step){
+      step=s;
+      caps.forEach(function(c,k){c.classList.toggle('on',k===s)});
+      ribs.forEach(function(rb){rb.classList.toggle('on',parseInt(rb.dataset.s,10)<=s+1)});
+    }
+    if(!reduce)lamp.style.transform='translate3d('+(p*-12).toFixed(1)+'px,'+(p*10).toFixed(1)+'px,0)';
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',req);
+  frame();
+
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}})},{threshold:.15});
+    items.forEach(function(el){io.observe(el)});
+  }else{items.forEach(function(el){el.classList.add('is-visible')})}
+
+  document.getElementById('bform').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('msg').textContent='Thank you. We will reply within two working days with dates and details.';
+  });
+})();
+</script>
+</body>
+</html>

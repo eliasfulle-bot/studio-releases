@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Row – Tide &amp; Trail Ferry Booking Design System</title>
+<style>
+:root{
+  color-scheme:light dark;
+  /* color */
+  --color-surface:#F6F1E7;--color-surface-raised:#FFFFFF;--color-surface-sunken:#EBE3D3;
+  --color-text:#10283F;--color-text-muted:#435564;--color-placeholder:#5B6770;--color-disabled-text:#54606A;
+  --color-border:#CFC5B1;--color-border-strong:#6B7780;--color-focus:#10283F;
+  --color-primary:#17405F;--color-primary-hover:#10283F;--color-primary-active:#0A1B2B;--color-on-primary:#FFFFFF;
+  --color-secondary:#0B6160;--color-secondary-tint:#D3EAE5;
+  --color-accent:#F28B2A;--color-accent-hover:#FFB066;--color-accent-active:#D9731A;--color-on-accent:#10283F;
+  --color-success:#1B6B3A;--color-success-tint:#DCEFE0;
+  --color-warning:#7A4A00;--color-warning-tint:#FBE7B5;
+  --color-danger:#A12622;--color-danger-tint:#FBE0DC;
+  --shadow-color:rgb(16 40 63 / .2);
+  /* type */
+  --font-display:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --font-text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --text-sm:clamp(.85rem,.82rem + .1vw,.9rem);
+  --text-base:clamp(1.0625rem,1rem + .3vw,1.1875rem);
+  --text-lg:clamp(1.33rem,1.25rem + .4vw,1.48rem);
+  --text-xl:clamp(1.66rem,1.5rem + .8vw,1.85rem);
+  --text-2xl:clamp(2.075rem,1.8rem + 1.4vw,2.3rem);
+  --text-3xl:clamp(2.6rem,2rem + 3vw,3.2rem);
+  /* space */
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.5rem;--space-6:2rem;--space-7:3rem;--space-8:4rem;
+  /* radius, lines, elevation, motion */
+  --radius-sm:.25rem;--radius-md:.5rem;--radius-lg:1rem;--radius-pill:62rem;
+  --line-1:1px;--line-2:2px;--line-3:3px;--tap:3rem;
+  --elev-1:0 1px 2px var(--shadow-color);--elev-2:0 4px 12px var(--shadow-color);--elev-3:0 12px 28px var(--shadow-color);
+  --dur:150ms;
+}
+@media (prefers-color-scheme:dark){:root{
+  --color-surface:#0E1F2E;--color-surface-raised:#152B3F;--color-surface-sunken:#0A1722;
+  --color-text:#F3EDE0;--color-text-muted:#B5C0C8;--color-placeholder:#9AA8B3;--color-disabled-text:#7F93A3;
+  --color-border:#2C4358;--color-border-strong:#7F93A3;--color-focus:#FFD166;
+  --color-primary:#9FD6CC;--color-primary-hover:#C6E8E1;--color-primary-active:#E3F4F1;--color-on-primary:#0E1F2E;
+  --color-secondary:#7FD0C4;--color-secondary-tint:#153C3C;
+  --color-success:#7FD39B;--color-success-tint:#12301F;
+  --color-warning:#F2C265;--color-warning-tint:#33260A;
+  --color-danger:#FF9E94;--color-danger-tint:#3A1512;
+  --shadow-color:rgb(0 0 0 / .55);
+}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--color-surface);color:var(--color-text);font:var(--text-base)/1.6 var(--font-text)}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:var(--space-4)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;margin:0 0 var(--space-3)}
+h1{font-size:var(--text-3xl)}h2{font-size:var(--text-2xl)}h3{font-size:var(--text-lg);margin-top:var(--space-6)}
+p{margin:0 0 var(--space-3)}
+code{font:var(--text-sm) ui-monospace,Menlo,Consolas,monospace;background:var(--color-surface-sunken);padding:0 var(--space-1);border-radius:var(--radius-sm)}
+a{color:var(--color-secondary);text-decoration:underline;text-decoration-thickness:var(--line-1);text-underline-offset:.2em}
+a:hover,a.is-hover{color:var(--color-text);text-decoration-thickness:var(--line-3)}
+a:active,a.is-active{background:var(--color-secondary-tint);color:var(--color-text)}
+a[aria-disabled=true]{color:var(--color-disabled-text);text-decoration-style:dashed;cursor:not-allowed}
+:focus-visible,.is-focus{outline:var(--line-3) solid var(--color-focus);outline-offset:var(--space-1);border-radius:var(--radius-sm)}
+.skip{position:absolute;left:var(--space-2);top:-6rem;background:var(--color-primary);color:var(--color-on-primary);padding:var(--space-3) var(--space-4);z-index:9}
+.skip:focus{top:var(--space-2)}
+.site-head{background:var(--color-surface-sunken);border-bottom:var(--line-1) solid var(--color-border);padding-block:var(--space-6) var(--space-4)}
+.site-head p{max-width:42rem;font-size:var(--text-lg);color:var(--color-text-muted)}
+.eyebrow{font-size:var(--text-sm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-secondary)}
+.site-nav ul{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;margin:var(--space-4) 0 0;padding:0}
+.site-nav a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--space-4);border:var(--line-2) solid var(--color-border-strong);border-radius:var(--radius-pill);background:var(--color-surface-raised);font-weight:600;text-decoration:none;color:var(--color-text)}
+.site-nav a:hover{background:var(--color-secondary-tint);border-color:var(--color-text)}
+section{padding-block:var(--space-7);border-bottom:var(--line-1) solid var(--color-border)}
+.lede{max-width:44rem;color:var(--color-text-muted)}
+.doc{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:var(--space-5) 0 var(--space-6);padding:var(--space-4) var(--space-5);background:var(--color-surface-raised);border:var(--line-1) solid var(--color-border);border-radius:var(--radius-md)}
+.doc div{min-width:0}.doc dt{font-size:var(--text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted)}
+.doc dd{margin:0}
+.grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));list-style:none;padding:0;margin:0}
+.sw__chip{display:flex;justify-content:space-between;align-items:flex-end;min-height:5rem;padding:var(--space-3);border:var(--line-1) solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--bg);color:var(--fg);font-weight:700}
+.sw__meta{margin:var(--space-2) 0 0;font-size:var(--text-sm);display:flex;flex-direction:column;gap:var(--space-1)}
+.sw__meta span{color:var(--color-text-muted)}
+.table-wrap{overflow-x:auto;background:var(--color-surface-raised);border:var(--line-1) solid var(--color-border);border-radius:var(--radius-lg)}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;padding:var(--space-4);font-weight:700}
+th,td{padding:var(--space-3) var(--space-4);text-align:left;border-top:var(--line-1) solid var(--color-border);vertical-align:middle}
+thead th{background:var(--color-surface-sunken);font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.05em}
+td.num,th.num{text-align:right}
+tbody tr:hover{background:var(--color-secondary-tint)}
+.ledger{min-width:34rem}.ledger td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.type-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-5);padding-block:var(--space-2);border-bottom:var(--line-1) solid var(--color-border)}
+.type-row code{min-width:7rem}
+.space-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-2)}
+.space-list li{display:grid;grid-template-columns:6rem 1fr 4rem;align-items:center;gap:var(--space-3)}
+.bar{display:block;height:var(--space-4);background:var(--color-secondary);border-radius:var(--radius-sm)}
+.tile{display:grid;place-items:center;min-height:6rem;padding:var(--space-3);background:var(--color-surface-raised);border:var(--line-1) solid var(--color-border-strong);text-align:center;font-size:var(--text-sm)}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--space-5) var(--space-4);align-items:start;margin-bottom:var(--space-5)}
+.state{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);min-width:0}
+.state-label{font-size:var(--text-sm);font-weight:700;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.06em}
+.rowlabel{font-weight:700;margin:var(--space-5) 0 var(--space-2)}
+/* icons */
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--tap);min-width:var(--tap);padding:var(--space-2) var(--space-5);font:inherit;font-weight:700;line-height:1.2;text-decoration:none;background:var(--btn-bg);color:var(--btn-fg);border:var(--line-2) solid var(--btn-border);border-radius:var(--radius-md);cursor:pointer;transition:transform var(--dur) ease-out}
+.btn--primary{--btn-bg:var(--color-primary);--btn-fg:var(--color-on-primary);--btn-border:var(--color-primary);--btn-hover:var(--color-primary-hover);--btn-active:var(--color-primary-active)}
+.btn--accent{--btn-bg:var(--color-accent);--btn-fg:var(--color-on-accent);--btn-border:var(--color-on-accent);--btn-hover:var(--color-accent-hover);--btn-active:var(--color-accent-active)}
+.btn--secondary{--btn-bg:var(--color-secondary-tint);--btn-fg:var(--color-text);--btn-border:var(--color-secondary);--btn-hover:var(--color-surface-raised);--btn-active:var(--color-surface-sunken)}
+.btn--quiet{--btn-bg:transparent;--btn-fg:var(--color-secondary);--btn-border:var(--color-secondary);--btn-hover:var(--color-secondary-tint);--btn-active:var(--color-surface-sunken)}
+.btn:hover,.btn.is-hover{background:var(--btn-hover);transform:translateY(-.125rem);box-shadow:var(--elev-2);color:var(--btn-fg)}
+.btn:active,.btn.is-active{background:var(--btn-active);transform:translateY(.0625rem);box-shadow:none;color:var(--btn-fg)}
+.btn:disabled,.btn[aria-disabled=true]{background:var(--color-surface-sunken);color:var(--color-disabled-text);border:var(--line-2) dashed var(--color-border-strong);box-shadow:none;transform:none;cursor:not-allowed}
+.btn--sm{min-height:var(--tap);padding-inline:var(--space-4)}
+/* forms */
+fieldset{border:var(--line-1) solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);margin:0;min-width:0}
+legend{font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;padding-inline:var(--space-2)}
+.card{background:var(--color-surface-raised);border:var(--line-1) solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--elev-1)}
+.form-grid{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));align-items:start}
+.field{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.field label,.field .lbl{font-weight:700}
+.hint{font-size:var(--text-sm);color:var(--color-text-muted);margin:0}
+.input{width:100%;min-height:var(--tap);padding:var(--space-2) var(--space-3);font:inherit;color:var(--color-text);background:var(--color-surface-raised);border:var(--line-2) solid var(--color-border-strong);border-radius:var(--radius-md)}
+.input::placeholder{color:var(--color-placeholder);opacity:1}
+.input:hover,.input.is-hover{border-color:var(--color-text)}
+.input[aria-invalid=true]{border-color:var(--color-danger)}
+.input.is-success{border-color:var(--color-success)}
+.input:disabled{background:var(--color-surface-sunken);color:var(--color-disabled-text);border-style:dashed;cursor:not-allowed}
+.msg{display:flex;gap:var(--space-2);align-items:flex-start;margin:0;font-size:var(--text-sm);font-weight:600}
+.msg--error{color:var(--color-danger)}.msg--ok{color:var(--color-success)}
+.stepper{display:flex;gap:var(--space-2);align-items:center}
+.stepper .input{width:4.5rem;text-align:center;font-weight:700;-moz-appearance:textfield;appearance:textfield}
+.stepper .input::-webkit-inner-spin-button{appearance:none}
+.form-actions{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;margin-top:var(--space-5)}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-1) var(--space-3);border:var(--line-2) solid var(--c);border-radius:var(--radius-pill);background:var(--tint);color:var(--c);font-size:var(--text-sm);font-weight:700;white-space:nowrap}
+.badge--ok{--c:var(--color-success);--tint:var(--color-success-tint)}
+.badge--delay{--c:var(--color-warning);--tint:var(--color-warning-tint);border-style:dashed}
+.badge--cancel{--c:var(--color-danger);--tint:var(--color-danger-tint)}
+.struck{text-decoration:line-through}
+/* alerts */
+.alerts{display:grid;gap:var(--space-4)}
+.alert{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-2) var(--space-4);align-items:start;padding:var(--space-4) var(--space-5);background:var(--tint);color:var(--color-text);border:var(--line-1) solid var(--c);border-inline-start:var(--space-2) solid var(--c);border-radius:var(--radius-md)}
+.alert .icon{color:var(--c);width:1.75rem;height:1.75rem;margin-top:var(--space-1)}
+.alert h3{margin:0;font-size:var(--text-lg);color:var(--c)}
+.alert p{margin:var(--space-1) 0 0}
+.alert--delay{--c:var(--color-warning);--tint:var(--color-warning-tint)}
+.alert--cancel{--c:var(--color-danger);--tint:var(--color-danger-tint)}
+.alert--weather{--c:var(--color-secondary);--tint:var(--color-secondary-tint)}
+/* tickets */
+.fares{display:grid;gap:var(--space-5) var(--space-4);grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));border:0;padding:0}
+.fares legend{padding:0;margin-bottom:var(--space-3)}
+.ticket{position:relative;display:block;height:100%}
+.ticket input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.ticket__body{display:flex;flex-direction:column;gap:var(--space-2);height:100%;padding:var(--space-5);background:var(--color-surface-raised);border:var(--line-2) solid var(--color-border-strong);border-radius:var(--radius-lg);box-shadow:var(--elev-1);transition:transform var(--dur) ease-out}
+.ticket__name{font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;margin:0}
+.ticket__price{font-size:var(--text-xl);font-weight:700;font-family:var(--font-display);margin:0}
+.ticket__body ul{margin:0;padding-left:var(--space-5);color:var(--color-text-muted);font-size:var(--text-sm)}
+.ticket__tag{align-self:flex-start;background:var(--color-accent);color:var(--color-on-accent);font-size:var(--text-sm);font-weight:700;padding:0 var(--space-3);border-radius:var(--radius-pill)}
+.ticket__check{display:none;align-items:center;gap:var(--space-1);font-weight:700;color:var(--color-text);font-size:var(--text-sm)}
+.ticket:not(.is-disabled):hover .ticket__body,.ticket.is-hover .ticket__body{transform:translateY(-.25rem);box-shadow:var(--elev-3);border-color:var(--color-text)}
+.ticket input:checked + .ticket__body{border-color:var(--color-primary);background:var(--color-secondary-tint);box-shadow:inset 0 0 0 var(--line-2) var(--color-primary),var(--elev-2)}
+.ticket input:checked + .ticket__body .ticket__check{display:inline-flex}
+.ticket input:focus-visible + .ticket__body,.ticket.is-focus .ticket__body{outline:var(--line-3) solid var(--color-focus);outline-offset:var(--space-1)}
+.ticket.is-disabled input{cursor:not-allowed}
+.ticket.is-disabled .ticket__body{background:var(--color-surface-sunken);border-style:dashed;box-shadow:none}
+.ticket.is-disabled .ticket__body *{color:var(--color-disabled-text);background:none}
+/* navigation */
+.tablist{display:flex;gap:var(--space-1);overflow-x:auto;border-bottom:var(--line-2) solid var(--color-border-strong)}
+.tab{flex:none;min-height:var(--tap);padding:var(--space-2) var(--space-5);font:inherit;font-weight:700;color:var(--color-text-muted);background:transparent;border:0;border-bottom:var(--line-3) solid transparent;margin-bottom:calc(-1 * var(--line-2));cursor:pointer}
+.tab:hover,.tab.is-hover{color:var(--color-text);background:var(--color-secondary-tint)}
+.tab[aria-selected=true],.tab.is-selected{color:var(--color-text);border-bottom-color:var(--color-primary)}
+.tab:active,.tab.is-active{background:var(--color-surface-sunken);color:var(--color-text)}
+.tab:focus-visible,.tab.is-focus{outline-offset:calc(-1 * var(--line-3))}
+.tab:disabled{color:var(--color-disabled-text);font-style:italic;cursor:not-allowed;background:transparent}
+.tabpanel{padding:var(--space-5);background:var(--color-surface-raised);border:var(--line-1) solid var(--color-border);border-top:0;border-radius:0 0 var(--radius-md) var(--radius-md)}
+.crumbs ol{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.crumbs li{display:flex;align-items:center}
+.crumbs li + li::before{content:"/";padding-inline:var(--space-2);color:var(--color-text-muted)}
+.crumbs a,.crumbs [aria-current]{display:inline-flex;align-items:center;min-height:var(--tap)}
+.crumbs [aria-current]{font-weight:700}
+/* usage */
+.usage{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.usage > div{padding:var(--space-5);border-radius:var(--radius-lg);border:var(--line-2) solid var(--c);background:var(--tint)}
+.usage h3{margin-top:0;display:flex;gap:var(--space-2);align-items:center;color:var(--c)}
+.usage ul{margin:0;padding-left:var(--space-5)}.usage li{margin-bottom:var(--space-2)}
+footer{padding-block:var(--space-6);color:var(--color-text-muted);font-size:var(--text-sm)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h10a3 3 0 1 0-3-3M3 15h14a3 3 0 1 1-3 3M3 12h6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <p class="eyebrow">Design system · v1.0</p>
+    <h1>Saltmarsh Row – Tide &amp; Trail Ferry Booking Design System</h1>
+    <p>One plain-spoken kit so commuters, islanders and weekend walkers can book a crossing, read the departure board and trust every delay notice.</p>
+    <nav class="site-nav" aria-label="Design system sections">
+      <ul>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#buttons">Buttons &amp; links</a></li>
+        <li><a href="#search">Journey search</a></li>
+        <li><a href="#board">Departure board</a></li>
+        <li><a href="#alerts">Service alerts</a></li>
+        <li><a href="#tickets">Ticket cards</a></li>
+        <li><a href="#navigation">Tabs &amp; breadcrumbs</a></li>
+        <li><a href="#usage">Usage</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<section id="tokens" aria-labelledby="h-tokens">
+  <h2 id="h-tokens">Tokens</h2>
+  <p class="lede">Harbor navy for text and structure, sea-glass teal for links and calm emphasis, warm sand for surfaces, buoy orange reserved for the one action per screen. Status colors never travel alone: each carries an icon and a word. Dark mode redefines only the color tokens, and follows your device setting. This page is built from the same tokens it documents.</p>
+
+  <h3>Color</h3>
+  <p class="hint">Six base hues (navy, teal, orange, green, amber, red) on a sand neutral ramp. Each swatch shows the light hex, the dark hex and the contrast of its text pairing (light · dark).</p>
+  <ul class="grid">
+    <li><div class="sw__chip" style="--bg:var(--color-surface);--fg:var(--color-text)"><span>Aa</span><span>13.4 · 14.4</span></div><p class="sw__meta"><code>--color-surface</code><span>#F6F1E7 · #0E1F2E, with text</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-surface-raised);--fg:var(--color-text)"><span>Aa</span><span>15.0 · 12.4</span></div><p class="sw__meta"><code>--color-surface-raised</code><span>#FFFFFF · #152B3F, with text</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-surface-sunken);--fg:var(--color-text)"><span>Aa</span><span>11.8 · 15.5</span></div><p class="sw__meta"><code>--color-surface-sunken</code><span>#EBE3D3 · #0A1722, with text</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-surface);--fg:var(--color-text)"><span>Harbor text</span><span>13.4 · 14.4</span></div><p class="sw__meta"><code>--color-text</code><span>#10283F · #F3EDE0, on surface</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-surface);--fg:var(--color-text-muted)"><span>Muted text</span><span>6.8 · 9.0</span></div><p class="sw__meta"><code>--color-text-muted</code><span>#435564 · #B5C0C8, on surface</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-primary);--fg:var(--color-on-primary)"><span>Primary</span><span>10.9 · 10.3</span></div><p class="sw__meta"><code>--color-primary</code><span>#17405F · #9FD6CC, with --color-on-primary</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-surface);--fg:var(--color-secondary)"><span>Sea-glass link</span><span>6.4 · 9.3</span></div><p class="sw__meta"><code>--color-secondary</code><span>#0B6160 · #7FD0C4, on surface</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-secondary-tint);--fg:var(--color-text)"><span>Teal tint</span><span>11.9 · 10.3</span></div><p class="sw__meta"><code>--color-secondary-tint</code><span>#D3EAE5 · #153C3C, with text</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-accent);--fg:var(--color-on-accent)"><span>Buoy orange</span><span>6.1 · 6.1</span></div><p class="sw__meta"><code>--color-accent</code><span>#F28B2A, with --color-on-accent #10283F. Hover #FFB066, active #D9731A</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-success-tint);--fg:var(--color-success)"><span>On time</span><span>5.4 · 8.0</span></div><p class="sw__meta"><code>--color-success</code><span>#1B6B3A · #7FD39B on tint #DCEFE0 · #12301F</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-warning-tint);--fg:var(--color-warning)"><span>Delayed</span><span>6.1 · 8.9</span></div><p class="sw__meta"><code>--color-warning</code><span>#7A4A00 · #F2C265 on tint #FBE7B5 · #33260A</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-danger-tint);--fg:var(--color-danger)"><span>Cancelled</span><span>6.0 · 8.2</span></div><p class="sw__meta"><code>--color-danger</code><span>#A12622 · #FF9E94 on tint #FBE0DC · #3A1512</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-surface-raised);--fg:var(--color-border-strong)"><span>Border</span><span>4.6 · 4.6</span></div><p class="sw__meta"><code>--color-border-strong</code><span>#6B7780 · #7F93A3, on raised (3:1 needed)</span></p></li>
+    <li><div class="sw__chip" style="--bg:var(--color-surface);--fg:var(--color-focus)"><span>Focus ring</span><span>13.4 · 11.6</span></div><p class="sw__meta"><code>--color-focus</code><span>#10283F · #FFD166, on surface</span></p></li>
+  </ul>
+
+  <h3>Contrast ledger</h3>
+  <p class="hint">Every text pairing used by a component, computed per WCAG 2.x relative luminance. Minimum 4.5 : 1 for text, 3 : 1 for borders and focus.</p>
+  <div class="table-wrap" role="region" aria-label="Contrast ledger" tabindex="0">
+    <table class="ledger">
+      <thead><tr><th scope="col">Pairing</th><th scope="col" class="num">Light</th><th scope="col" class="num">Dark</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Text on surface</th><td class="num">13.4</td><td class="num">14.4</td></tr>
+        <tr><th scope="row">Text on raised</th><td class="num">15.0</td><td class="num">12.4</td></tr>
+        <tr><th scope="row">Text on sunken</th><td class="num">11.8</td><td class="num">15.5</td></tr>
+        <tr><th scope="row">Text on alert and badge tints (lowest)</th><td class="num">11.9</td><td class="num">10.3</td></tr>
+        <tr><th scope="row">Muted on surface</th><td class="num">6.8</td><td class="num">9.0</td></tr>
+        <tr><th scope="row">Muted on raised</th><td class="num">7.7</td><td class="num">7.8</td></tr>
+        <tr><th scope="row">Muted on sunken</th><td class="num">6.1</td><td class="num">9.8</td></tr>
+        <tr><th scope="row">Muted on teal tint (selected ticket)</th><td class="num">6.1</td><td class="num">6.5</td></tr>
+        <tr><th scope="row">Placeholder on raised (input)</th><td class="num">5.8</td><td class="num">5.9</td></tr>
+        <tr><th scope="row">Disabled text on sunken</th><td class="num">5.0</td><td class="num">5.7</td></tr>
+        <tr><th scope="row">Disabled text on surface</th><td class="num">5.7</td><td class="num">5.3</td></tr>
+        <tr><th scope="row">Link on surface</th><td class="num">6.4</td><td class="num">9.3</td></tr>
+        <tr><th scope="row">Link on raised</th><td class="num">7.3</td><td class="num">8.1</td></tr>
+        <tr><th scope="row">Link on sunken (pressed)</th><td class="num">5.7</td><td class="num">10.1</td></tr>
+        <tr><th scope="row">Link on teal tint (hover, alerts; lowest)</th><td class="num">5.8</td><td class="num">6.7</td></tr>
+        <tr><th scope="row">On-primary on primary</th><td class="num">10.9</td><td class="num">10.3</td></tr>
+        <tr><th scope="row">On-primary on primary hover</th><td class="num">15.0</td><td class="num">12.8</td></tr>
+        <tr><th scope="row">On-primary on primary active</th><td class="num">17.4</td><td class="num">14.7</td></tr>
+        <tr><th scope="row">On-accent on accent</th><td class="num">6.1</td><td class="num">6.1</td></tr>
+        <tr><th scope="row">On-accent on accent hover</th><td class="num">8.3</td><td class="num">8.3</td></tr>
+        <tr><th scope="row">On-accent on accent active</th><td class="num">4.6</td><td class="num">4.6</td></tr>
+        <tr><th scope="row">Success on its tint</th><td class="num">5.4</td><td class="num">8.0</td></tr>
+        <tr><th scope="row">Warning on its tint</th><td class="num">6.1</td><td class="num">8.9</td></tr>
+        <tr><th scope="row">Danger on its tint</th><td class="num">6.0</td><td class="num">8.2</td></tr>
+        <tr><th scope="row">Danger text on surface (error messages)</th><td class="num">6.6</td><td class="num">8.4</td></tr>
+        <tr><th scope="row">Success text on surface</th><td class="num">5.8</td><td class="num">9.3</td></tr>
+        <tr><th scope="row">Primary on surface (tab indicator, 3:1)</th><td class="num">9.6</td><td class="num">10.3</td></tr>
+        <tr><th scope="row">Border strong on raised (3:1)</th><td class="num">4.6</td><td class="num">4.6</td></tr>
+        <tr><th scope="row">Focus ring on surface (3:1)</th><td class="num">13.4</td><td class="num">11.6</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Type</h3>
+  <p class="hint">Modular scale, ratio 1.25, fluid with <code>clamp()</code>. Display face <code>--font-display</code> (Georgia, serif with a chart-room feel); text face <code>--font-text</code> (system sans, fast on slow coastal links, no web font download).</p>
+  <div>
+    <div class="type-row"><code>--text-3xl</code><span style="font-family:var(--font-display);font-size:var(--text-3xl)">Tide tables</span></div>
+    <div class="type-row"><code>--text-2xl</code><span style="font-family:var(--font-display);font-size:var(--text-2xl)">Next sailing 08:25</span></div>
+    <div class="type-row"><code>--text-xl</code><span style="font-family:var(--font-display);font-size:var(--text-xl)">Day return £13.80</span></div>
+    <div class="type-row"><code>--text-lg</code><span style="font-family:var(--font-display);font-size:var(--text-lg)">Gull Island, Pier 2</span></div>
+    <div class="type-row"><code>--text-base</code><span style="font-size:var(--text-base)">Boarding opens fifteen minutes before departure.</span></div>
+    <div class="type-row"><code>--text-sm</code><span style="font-size:var(--text-sm)">Updated 07:42 from the bridge log.</span></div>
+  </div>
+
+  <h3>Spacing</h3>
+  <ul class="space-list">
+    <li><code>--space-1</code><span class="bar" style="width:var(--space-1)"></span><span>4 px</span></li>
+    <li><code>--space-2</code><span class="bar" style="width:var(--space-2)"></span><span>8 px</span></li>
+    <li><code>--space-3</code><span class="bar" style="width:var(--space-3)"></span><span>12 px</span></li>
+    <li><code>--space-4</code><span class="bar" style="width:var(--space-4)"></span><span>16 px</span></li>
+    <li><code>--space-5</code><span class="bar" style="width:var(--space-5)"></span><span>24 px</span></li>
+    <li><code>--space-6</code><span class="bar" style="width:var(--space-6)"></span><span>32 px</span></li>
+    <li><code>--space-7</code><span class="bar" style="width:var(--space-7)"></span><span>48 px</span></li>
+    <li><code>--space-8</code><span class="bar" style="width:var(--space-8)"></span><span>64 px</span></li>
+  </ul>
+
+  <h3>Radius</h3>
+  <ul class="grid">
+    <li class="tile" style="border-radius:var(--radius-sm)"><span><code>--radius-sm</code><br>4 px, tags</span></li>
+    <li class="tile" style="border-radius:var(--radius-md)"><span><code>--radius-md</code><br>8 px, buttons, inputs</span></li>
+    <li class="tile" style="border-radius:var(--radius-lg)"><span><code>--radius-lg</code><br>16 px, cards</span></li>
+    <li class="tile" style="border-radius:var(--radius-pill)"><span><code>--radius-pill</code><br>badges, nav</span></li>
+  </ul>
+
+  <h3>Elevation</h3>
+  <ul class="grid">
+    <li class="tile" style="box-shadow:var(--elev-1);border-radius:var(--radius-md)"><span><code>--elev-1</code><br>resting card</span></li>
+    <li class="tile" style="box-shadow:var(--elev-2);border-radius:var(--radius-md)"><span><code>--elev-2</code><br>hover, selected</span></li>
+    <li class="tile" style="box-shadow:var(--elev-3);border-radius:var(--radius-md)"><span><code>--elev-3</code><br>lifted ticket</span></li>
+  </ul>
+</section>
+
+<section id="buttons" aria-labelledby="h-buttons">
+  <h2 id="h-buttons">Buttons and links</h2>
+  <p class="lede">Actions are <code>button</code>, navigation is <code>a</code>. Every target is at least 48 px. Hover and focus specimens below are pinned with classes; real hover and keyboard focus work with no JavaScript.</p>
+  <dl class="doc">
+    <div><dt>Use when</dt><dd>Primary for the main step (Search crossings). Accent only for the final purchase. Secondary to save or compare. Quiet for low-stakes changes.</dd></div>
+    <div><dt>Avoid when</dt><dd>Two accent buttons on one screen, or a button that only navigates (use a link).</dd></div>
+    <div><dt>Tokens</dt><dd><code>--color-primary</code> <code>--color-accent</code> <code>--color-secondary-tint</code> <code>--radius-md</code> <code>--tap</code> <code>--elev-2</code> <code>--dur</code></dd></div>
+  </dl>
+
+  <p class="rowlabel">Primary</p>
+  <div class="states">
+    <div class="state"><span class="state-label">Default</span><button class="btn btn--primary" type="button">Search crossings</button></div>
+    <div class="state"><span class="state-label">Hover</span><button class="btn btn--primary is-hover" type="button">Search crossings</button></div>
+    <div class="state"><span class="state-label">Focus</span><button class="btn btn--primary is-focus" type="button">Search crossings</button></div>
+    <div class="state"><span class="state-label">Active</span><button class="btn btn--primary is-active" type="button">Search crossings</button></div>
+    <div class="state"><span class="state-label">Disabled</span><button class="btn btn--primary" type="button" disabled>Search crossings</button></div>
+  </div>
+  <p class="rowlabel">Accent</p>
+  <div class="states">
+    <div class="state"><span class="state-label">Default</span><button class="btn btn--accent" type="button">Book this sailing</button></div>
+    <div class="state"><span class="state-label">Hover</span><button class="btn btn--accent is-hover" type="button">Book this sailing</button></div>
+    <div class="state"><span class="state-label">Focus</span><button class="btn btn--accent is-focus" type="button">Book this sailing</button></div>
+    <div class="state"><span class="state-label">Active</span><button class="btn btn--accent is-active" type="button">Book this sailing</button></div>
+    <div class="state"><span class="state-label">Disabled</span><button class="btn btn--accent" type="button" disabled>Book this sailing</button></div>
+  </div>
+  <p class="rowlabel">Secondary</p>
+  <div class="states">
+    <div class="state"><span class="state-label">Default</span><button class="btn btn--secondary" type="button">Save journey</button></div>
+    <div class="state"><span class="state-label">Hover</span><button class="btn btn--secondary is-hover" type="button">Save journey</button></div>
+    <div class="state"><span class="state-label">Focus</span><button class="btn btn--secondary is-focus" type="button">Save journey</button></div>
+    <div class="state"><span class="state-label">Active</span><button class="btn btn--secondary is-active" type="button">Save journey</button></div>
+    <div class="state"><span class="state-label">Disabled</span><button class="btn btn--secondary" type="button" disabled>Save journey</button></div>
+  </div>
+  <p class="rowlabel">Quiet</p>
+  <div class="states">
+    <div class="state"><span class="state-label">Default</span><button class="btn btn--quiet" type="button">Change date</button></div>
+    <div class="state"><span class="state-label">Hover</span><button class="btn btn--quiet is-hover" type="button">Change date</button></div>
+    <div class="state"><span class="state-label">Focus</span><button class="btn btn--quiet is-focus" type="button">Change date</button></div>
+    <div class="state"><span class="state-label">Active</span><button class="btn btn--quiet is-active" type="button">Change date</button></div>
+    <div class="state"><span class="state-label">Disabled</span><button class="btn btn--quiet" type="button" disabled>Change date</button></div>
+  </div>
+
+  <p class="rowlabel">Links</p>
+  <div class="states">
+    <div class="state"><span class="state-label">Default</span><a href="#board">Check sailing times</a></div>
+    <div class="state"><span class="state-label">Hover</span><a class="is-hover" href="#board">Check sailing times</a></div>
+    <div class="state"><span class="state-label">Focus</span><a class="is-focus" href="#board">Check sailing times</a></div>
+    <div class="state"><span class="state-label">Active</span><a class="is-active" href="#board">Check sailing times</a></div>
+    <div class="state"><span class="state-label">Disabled</span><a role="link" aria-disabled="true">Timetable offline</a></div>
+  </div>
+  <p>Links stay underlined, so they never depend on color alone. In running text: <a href="#alerts">read the latest service notice</a> before you leave for the quay.</p>
+</section>
+
+<section id="search" aria-labelledby="h-search">
+  <h2 id="h-search">Journey search form</h2>
+  <p class="lede">Native date input and select keep the form light on slow connections and open the device's own picker, which older travelers already know. Try choosing the same port twice to see the error state.</p>
+  <dl class="doc">
+    <div><dt>Use when</dt><dd>Starting a booking: route, date and passengers on one screen.</dd></div>
+    <div><dt>Avoid when</dt><dd>Collecting payment details; use a separate step with fewer fields. Do not replace the native date picker with a script widget.</dd></div>
+    <div><dt>Tokens</dt><dd><code>--color-surface-raised</code> <code>--color-border-strong</code> <code>--color-danger</code> <code>--color-success</code> <code>--space-5</code> <code>--radius-md</code> <code>--tap</code></dd></div>
+  </dl>
+
+  <form id="journey" class="card" novalidate>
+    <fieldset>
+      <legend>Plan your crossing</legend>
+      <div class="form-grid">
+        <div class="field"><label for="from">From</label>
+          <select class="input" id="from" name="from"><option>Saltmarsh Row Quay</option><option>Gull Island</option><option>Heron Point</option><option>Tern Rock</option></select></div>
+        <div class="field"><label for="to">To</label>
+          <select class="input" id="to" name="to" aria-describedby="to-err"><option>Saltmarsh Row Quay</option><option selected>Gull Island</option><option>Heron Point</option><option>Tern Rock</option></select>
+          <p class="msg msg--error" id="to-err" hidden><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg>Pick a different port from your departure port.</p></div>
+        <div class="field"><label for="date">Travel date</label>
+          <input class="input" id="date" name="date" type="date" value="2026-12-12" min="2026-12-09">
+          <p class="hint">Bookings open 60 days ahead.</p></div>
+        <fieldset>
+          <legend>Passengers</legend>
+          <div class="field"><span class="lbl" id="ad-l">Adults</span>
+            <div class="stepper"><button class="btn btn--quiet" type="button" data-step="-1" aria-label="Fewer adults">&minus;</button><input class="input" id="adults" type="number" inputmode="numeric" min="1" max="12" value="2" aria-labelledby="ad-l"><button class="btn btn--quiet" type="button" data-step="1" aria-label="More adults">+</button></div></div>
+          <div class="field" style="margin-top:var(--space-4)"><span class="lbl" id="ch-l">Children (5 to 15)</span>
+            <div class="stepper"><button class="btn btn--quiet" type="button" data-step="-1" aria-label="Fewer children">&minus;</button><input class="input" id="kids" type="number" inputmode="numeric" min="0" max="12" value="0" aria-labelledby="ch-l"><button class="btn btn--quiet" type="button" data-step="1" aria-label="More children">+</button></div>
+            <p class="hint">Under 5s travel free.</p></div>
+        </fieldset>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Search crossings</button>
+        <p class="msg" id="result" role="status" style="font-size:var(--text-base)"></p>
+      </div>
+    </fieldset>
+  </form>
+
+  <h3>Field states</h3>
+  <div class="states" style="grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))">
+    <div class="field"><span class="state-label">Default</span><label for="s1">Booking reference</label><input class="input" id="s1" placeholder="e.g. SR-482130"></div>
+    <div class="field"><span class="state-label">Hover</span><label for="s2">Booking reference</label><input class="input is-hover" id="s2" placeholder="e.g. SR-482130"></div>
+    <div class="field"><span class="state-label">Focus</span><label for="s3">Booking reference</label><input class="input is-focus" id="s3" value="SR-4821"></div>
+    <div class="field"><span class="state-label">Error</span><label for="s4">Booking reference</label><input class="input" id="s4" value="SR-4821" aria-invalid="true" aria-describedby="s4m"><p class="msg msg--error" id="s4m"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg>Needs 8 characters, like SR-482130.</p></div>
+    <div class="field"><span class="state-label">Success</span><label for="s5">Booking reference</label><input class="input is-success" id="s5" value="SR-482130" aria-describedby="s5m"><p class="msg msg--ok" id="s5m"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Found: 08:00 to Heron Point.</p></div>
+    <div class="field"><span class="state-label">Disabled</span><label for="s6">Booking reference</label><input class="input" id="s6" value="Locked after boarding" disabled></div>
+  </div>
+</section>
+
+<section id="board" aria-labelledby="h-board">
+  <h2 id="h-board">Departure board table</h2>
+  <p class="lede">The board answers one question: will my boat go? Status is a badge with an icon, a word and a border style, so it reads in bright sun and for color-blind travelers.</p>
+  <dl class="doc">
+    <div><dt>Use when</dt><dd>Listing live sailings for one port, newest information first in each row's note.</dd></div>
+    <div><dt>Avoid when</dt><dd>Comparing fares (use ticket cards) or showing a single disruption (use an alert).</dd></div>
+    <div><dt>Tokens</dt><dd><code>--color-success</code> <code>--color-warning</code> <code>--color-danger</code> <code>--color-surface-sunken</code> <code>--radius-pill</code> <code>--space-3</code></dd></div>
+  </dl>
+  <div class="table-wrap" role="region" aria-label="Departures from Saltmarsh Row Quay" tabindex="0">
+    <table>
+      <caption>Departures from Saltmarsh Row Quay · updated <time datetime="2026-12-09T07:42">07:42</time></caption>
+      <thead><tr><th scope="col">Departs</th><th scope="col">Destination</th><th scope="col">Berth</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">07:15</th><td>Gull Island</td><td>Pier 2</td><td><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>On time</span></td><td>Boarding from 07:00</td></tr>
+        <tr><th scope="row">08:00</th><td>Heron Point</td><td>Pier 1</td><td><span class="badge badge--delay"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Delayed</span></td><td>Now 08:25, tide gate</td></tr>
+        <tr><th scope="row"><span class="struck">08:40</span></th><td>Tern Rock</td><td>Pier 3</td><td><span class="badge badge--cancel"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg>Cancelled</span></td><td>Next sailing 10:10</td></tr>
+        <tr><th scope="row">09:30</th><td>Gull Island</td><td>Pier 2</td><td><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>On time</span></td><td>Bikes welcome</td></tr>
+        <tr><th scope="row">10:10</th><td>Trail Shuttle: Marsh Loop</td><td>Stand B</td><td><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>On time</span></td><td>Walkers' poles stowed free</td></tr>
+        <tr><th scope="row">11:00</th><td>Heron Point</td><td>Pier 1</td><td><span class="badge badge--delay"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Delayed</span></td><td>Now 11:12, late arrival</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="alerts" aria-labelledby="h-alerts">
+  <h2 id="h-alerts">Service alert banners</h2>
+  <p class="lede">Three kinds of notice, each with its own icon and a plain first sentence that says what to do. Place the most severe at the top of the page, above the search form.</p>
+  <dl class="doc">
+    <div><dt>Use when</dt><dd>A disruption changes a traveler's plan: delay, cancellation or weather advice.</dd></div>
+    <div><dt>Avoid when</dt><dd>Marketing messages, or routine info that fits a table note. Never stack more than three.</dd></div>
+    <div><dt>Tokens</dt><dd><code>--color-warning</code> <code>--color-danger</code> <code>--color-secondary-tint</code> <code>--space-5</code> <code>--radius-md</code></dd></div>
+  </dl>
+  <div class="alerts">
+    <div class="alert alert--cancel" role="alert">
+      <svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg>
+      <div><h3>Cancelled: 08:40 to Tern Rock</h3><p>Tickets are refunded automatically. Take the 10:10 sailing from Pier 3 or <a href="#search">search other times</a>.</p></div>
+      <button class="btn btn--quiet btn--sm" type="button" data-dismiss>Dismiss</button>
+    </div>
+    <div class="alert alert--delay" role="status">
+      <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+      <div><h3>Delayed: 08:00 to Heron Point</h3><p>Leaving about 25 minutes late while we wait for the tide gate. <a href="#board">See the live board</a>.</p></div>
+      <button class="btn btn--quiet btn--sm" type="button" data-dismiss>Dismiss</button>
+    </div>
+    <div class="alert alert--weather" role="status">
+      <svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg>
+      <div><h3>Weather: strong gusts after 14:00</h3><p>Trail shuttles run, but the exposed Marsh Loop may close early. <a href="#navigation">Check trail updates</a>.</p></div>
+      <button class="btn btn--quiet btn--sm" type="button" data-dismiss>Dismiss</button>
+    </div>
+  </div>
+</section>
+
+<section id="tickets" aria-labelledby="h-tickets">
+  <h2 id="h-tickets">Ticket cards with fare options</h2>
+  <p class="lede">Each card is one radio option, so the whole card is the tap target and the keyboard works with arrow keys. Selection shows a heavier border, a tinted fill and a check, never color alone. Labels above the cards name the pinned state.</p>
+  <dl class="doc">
+    <div><dt>Use when</dt><dd>Choosing between two to five fares for the same sailing.</dd></div>
+    <div><dt>Avoid when</dt><dd>Hiding fees until checkout, or listing more than five options.</dd></div>
+    <div><dt>Tokens</dt><dd><code>--color-surface-raised</code> <code>--color-primary</code> <code>--color-accent</code> <code>--radius-lg</code> <code>--elev-1</code> <code>--elev-3</code></dd></div>
+  </dl>
+  <fieldset class="fares">
+    <legend>Fare for the 09:30 to Gull Island</legend>
+    <div><p class="state-label">Default</p>
+      <label class="ticket"><input type="radio" name="fare" value="single"><span class="ticket__body"><span class="ticket__check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Selected</span><span class="ticket__name">Single</span><span class="ticket__price">£8.40</span><ul><li>One adult, one way</li><li>Changeable until 1 hour before</li></ul></span></label></div>
+    <div><p class="state-label">Selected</p>
+      <label class="ticket"><input type="radio" name="fare" value="return" checked><span class="ticket__body"><span class="ticket__tag">Best value</span><span class="ticket__check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Selected</span><span class="ticket__name">Day return</span><span class="ticket__price">£13.80</span><ul><li>Same-day return, any sailing</li><li>Bike space included</li></ul></span></label></div>
+    <div><p class="state-label">Hover</p>
+      <label class="ticket is-hover"><input type="radio" name="fare" value="resident"><span class="ticket__body"><span class="ticket__check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Selected</span><span class="ticket__name">Island resident</span><span class="ticket__price">£6.20</span><ul><li>Return, with Island Card</li><li>Show card when boarding</li></ul></span></label></div>
+    <div><p class="state-label">Focus</p>
+      <label class="ticket is-focus"><input type="radio" name="fare" value="family"><span class="ticket__body"><span class="ticket__check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Selected</span><span class="ticket__name">Family day</span><span class="ticket__price">£29.00</span><ul><li>Two adults, up to three children</li><li>Return, same day</li></ul></span></label></div>
+    <div><p class="state-label">Disabled</p>
+      <label class="ticket is-disabled"><input type="radio" name="fare" value="flexi" disabled><span class="ticket__body"><span class="ticket__check">Selected</span><span class="ticket__name">Flexi open return</span><span class="ticket__price">£18.50</span><ul><li>Sold out for this sailing</li><li>Try the 10:10 or 11:00</li></ul></span></label></div>
+  </fieldset>
+</section>
+
+<section id="navigation" aria-labelledby="h-nav">
+  <h2 id="h-nav">Tab and breadcrumb navigation</h2>
+  <p class="lede">Tabs switch views of the same port; breadcrumbs show where you are in a booking. Arrow keys, Home and End move between tabs.</p>
+  <dl class="doc">
+    <div><dt>Use when</dt><dd>Tabs: two to five parallel views (Departures, Arrivals, Trail shuttles). Breadcrumbs: pages more than two levels deep.</dd></div>
+    <div><dt>Avoid when</dt><dd>Tabs for steps that must happen in order, or breadcrumbs on a one-page flow.</dd></div>
+    <div><dt>Tokens</dt><dd><code>--color-primary</code> <code>--color-secondary-tint</code> <code>--color-disabled-text</code> <code>--line-3</code> <code>--tap</code></dd></div>
+  </dl>
+
+  <h3>Tabs</h3>
+  <div>
+    <div class="tablist" role="tablist" aria-label="Port views">
+      <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">Departures</button>
+      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">Arrivals</button>
+      <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">Trail shuttles</button>
+      <button class="tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1" type="button" disabled>Season passes</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"><p>Six sailings leave Saltmarsh Row Quay before noon. One is cancelled and two are running late.</p></div>
+    <div class="tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden><p>Gull Island's 07:50 arrival is on time. Heron Point's 08:55 arrival is expected at 09:20.</p></div>
+    <div class="tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden><p>The Marsh Loop shuttle meets every ferry at Stand B and takes about 25 minutes.</p></div>
+    <div class="tabpanel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><p>Season passes open in spring.</p></div>
+  </div>
+  <p class="rowlabel">Tab states</p>
+  <div class="states">
+    <div class="state"><span class="state-label">Default</span><button class="tab" type="button">Arrivals</button></div>
+    <div class="state"><span class="state-label">Hover</span><button class="tab is-hover" type="button">Arrivals</button></div>
+    <div class="state"><span class="state-label">Focus</span><button class="tab is-focus" type="button">Arrivals</button></div>
+    <div class="state"><span class="state-label">Active</span><button class="tab is-active" type="button">Arrivals</button></div>
+    <div class="state"><span class="state-label">Selected</span><button class="tab is-selected" type="button">Departures</button></div>
+    <div class="state"><span class="state-label">Disabled</span><button class="tab" type="button" disabled>Season passes</button></div>
+  </div>
+
+  <h3>Breadcrumbs</h3>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="#tokens">Home</a></li>
+      <li><a href="#search">Plan a crossing</a></li>
+      <li><a href="#tickets">Gull Island</a></li>
+      <li><span aria-current="page">Choose fare</span></li>
+    </ol>
+  </nav>
+  <p class="hint">Breadcrumb links share the link states above: underline thickens on hover, a 3 px focus ring on keyboard focus, a teal tint when pressed.</p>
+</section>
+
+<section id="usage" aria-labelledby="h-usage" style="border-bottom:0">
+  <h2 id="h-usage">Usage</h2>
+  <div class="usage">
+    <div style="--c:var(--color-success);--tint:var(--color-success-tint)">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Do</h3>
+      <ul>
+        <li>Pair every status color with an icon and a word: On time, Delayed, Cancelled.</li>
+        <li>Say what happens next: "Next sailing 10:10", not just "Cancelled".</li>
+        <li>Keep tap targets at 48 px or more, with generous space between them.</li>
+        <li>Show the full fare, including bike and child supplements, on the card.</li>
+        <li>Use one accent button per screen, for the final booking step.</li>
+      </ul>
+    </div>
+    <div style="--c:var(--color-danger);--tint:var(--color-danger-tint)">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg>Don't</h3>
+      <ul>
+        <li>Don't signal status by color alone, or use orange as text on sand.</li>
+        <li>Don't remove focus rings or hide a disabled control without saying why.</li>
+        <li>Don't animate anything beyond a 150 ms lift; respect reduced motion.</li>
+        <li>Don't swap the native date picker for a script widget on slow links.</li>
+        <li>Don't hard-code colors or spacing; take every value from a token.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><p>Saltmarsh Row design system v1.0 · for ferry and coastal trail-shuttle booking · light and dark follow your device, motion follows your motion settings.</p></div>
+</footer>
+
+<script>
+document.querySelectorAll('.stepper').forEach(function(s){
+  var i=s.querySelector('input'),b=s.querySelectorAll('button');
+  function sync(){b[0].setAttribute('aria-disabled',+i.value<=+i.min);b[1].setAttribute('aria-disabled',+i.value>=+i.max)}
+  b.forEach(function(x){x.addEventListener('click',function(){
+    if(x.getAttribute('aria-disabled')==='true')return;
+    i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +x.dataset.step));sync()})});
+  i.addEventListener('input',sync);sync();
+});
+var f=document.getElementById('journey');
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var from=f.elements.from,to=f.elements.to,err=document.getElementById('to-err'),out=document.getElementById('result');
+  var bad=from.value===to.value;
+  to.setAttribute('aria-invalid',bad);err.hidden=!bad;
+  if(bad){out.textContent='';to.focus();return}
+  var n=+document.getElementById('adults').value+ +document.getElementById('kids').value;
+  out.textContent='Showing crossings from '+from.value+' to '+to.value+' on '+f.elements.date.value+' for '+n+' traveler'+(n>1?'s':'')+'.';
+});
+document.querySelectorAll('[data-dismiss]').forEach(function(b){
+  b.addEventListener('click',function(){b.closest('.alert').hidden=true});
+});
+document.querySelectorAll('[role=tablist]').forEach(function(list){
+  var all=[].slice.call(list.querySelectorAll('[role=tab]')),tabs=all.filter(function(t){return !t.disabled});
+  function pick(t){
+    all.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+    t.focus();
+  }
+  tabs.forEach(function(t,n){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,m=null;
+      if(k==='ArrowRight')m=tabs[(n+1)%tabs.length];
+      else if(k==='ArrowLeft')m=tabs[(n+tabs.length-1)%tabs.length];
+      else if(k==='Home')m=tabs[0];
+      else if(k==='End')m=tabs[tabs.length-1];
+      if(m){e.preventDefault();pick(m)}
+    });
+  });
+});
+</script>
+</body>
+</html>

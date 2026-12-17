@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tidewell Community Credit Union – Member Banking Design System</title>
+<style>
+:root{
+  color-scheme:light dark;
+  /* color – light */
+  --color-bg:#F7F1E5; --color-surface:#FFFCF6; --color-sunken:#EFE7D6; --color-divider:#DDD3BE;
+  --color-text:#1F2A2B; --color-text-muted:#4F5B5C; --color-border:#6B7A7B;
+  --color-primary:#0F5C63; --color-primary-hover:#0A474D; --color-primary-active:#073238; --color-on-primary:#FFFCF6;
+  --color-accent:#E8765B; --color-on-accent:#1F2A2B;
+  --color-success:#2F6B3F; --color-success-bg:#E3EFDF;
+  --color-warning:#6F4400; --color-warning-bg:#FBEBC8;
+  --color-danger:#A3321F; --color-danger-hover:#82261A; --color-danger-active:#651C13; --color-danger-bg:#F9E1DA;
+  --color-info-bg:#DCEBEA; --color-disabled-bg:#E4DCCB; --color-disabled-text:#525D5E;
+  --color-focus:#0F5C63; --color-shadow:rgba(31,42,43,.16);
+  /* type */
+  --font-display:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --font-text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --text-xs:clamp(.8rem,calc(.8rem + (100vw - 20rem)*.00125),.875rem);
+  --text-sm:clamp(.9375rem,calc(.9375rem + (100vw - 20rem)*.00104),1rem);
+  --text-md:clamp(1.0625rem,calc(1.0625rem + (100vw - 20rem)*.00104),1.125rem);
+  --text-lg:clamp(1.25rem,calc(1.25rem + (100vw - 20rem)*.0025),1.4rem);
+  --text-xl:clamp(1.5rem,calc(1.5rem + (100vw - 20rem)*.00417),1.75rem);
+  --text-2xl:clamp(1.85rem,calc(1.85rem + (100vw - 20rem)*.00583),2.2rem);
+  --text-3xl:clamp(2.2rem,calc(2.2rem + (100vw - 20rem)*.00917),2.75rem);
+  /* spacing */
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --space-5:1.5rem; --space-6:2rem; --space-7:3rem; --space-8:4rem;
+  /* shape, strokes, size */
+  --radius-sm:.5rem; --radius-md:.875rem; --radius-lg:1.25rem; --radius-pill:999px;
+  --stroke:1px; --stroke-strong:2px; --stroke-bar:6px; --focus-width:3px; --focus-offset:3px;
+  --size-control:3rem; --size-control-sm:2.75rem;
+  /* elevation */
+  --elevation-1:0 1px 3px var(--color-shadow);
+  --elevation-2:0 4px 12px var(--color-shadow);
+  --elevation-3:0 12px 28px var(--color-shadow);
+  --duration:150ms;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --color-bg:#121C1D; --color-surface:#1B2829; --color-sunken:#223031; --color-divider:#2F4042;
+    --color-text:#F2EDE0; --color-text-muted:#B5C0BD; --color-border:#7F908D;
+    --color-primary:#6CC3C7; --color-primary-hover:#8AD3D6; --color-primary-active:#4FB0B5; --color-on-primary:#0E1B1C;
+    --color-accent:#F08A70; --color-on-accent:#0E1B1C;
+    --color-success:#8FD19E; --color-success-bg:#1C3322;
+    --color-warning:#F0C56A; --color-warning-bg:#36290F;
+    --color-danger:#F4A08F; --color-danger-hover:#F8B6A8; --color-danger-active:#E78A78; --color-danger-bg:#3A1D18;
+    --color-info-bg:#1B3335; --color-disabled-bg:#2A3536; --color-disabled-text:#A5B0AD;
+    --color-focus:#6CC3C7; --color-shadow:rgba(0,0,0,.5);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-text);font-size:var(--text-md);line-height:1.6}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+h1,h2{font-family:var(--font-display)}
+h1{font-size:var(--text-3xl)} h2{font-size:var(--text-2xl)} h3{font-size:var(--text-lg)}
+p{margin:0}
+a{color:var(--color-primary);text-underline-offset:.2em}
+a:hover{background:var(--color-info-bg);text-decoration-thickness:var(--stroke-strong)}
+a:focus-visible,summary:focus-visible{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset);border-radius:var(--radius-sm)}
+code{background:var(--color-sunken);color:var(--color-text);padding:0 var(--space-2);border-radius:var(--radius-sm);font-size:var(--text-sm)}
+.sr{position:absolute;width:var(--stroke);height:var(--stroke);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--space-3);top:-10rem;background:var(--color-surface);padding:var(--space-3) var(--space-4);z-index:2}
+.skip:focus{top:var(--space-3)}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--space-5)}
+.site-header{background:var(--color-primary);color:var(--color-on-primary);border-bottom:var(--stroke-bar) solid var(--color-accent);padding-block:var(--space-7)}
+.site-header p{font-size:var(--text-lg);max-width:42rem;margin-top:var(--space-3)}
+.eyebrow{font-size:var(--text-sm);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:var(--space-2)}
+nav.site-nav{background:var(--color-surface);border-bottom:var(--stroke) solid var(--color-divider)}
+nav.site-nav ul{list-style:none;margin:0;padding:var(--space-3) 0;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
+nav.site-nav a{display:inline-block;padding:var(--space-2) var(--space-3);font-weight:600;border-radius:var(--radius-sm)}
+main section.block{padding-block:var(--space-7);border-bottom:var(--stroke) solid var(--color-divider)}
+section.block>h2{margin-bottom:var(--space-3)}
+section.block>.lead{color:var(--color-text-muted);max-width:46rem;margin-bottom:var(--space-5)}
+section.block h3{margin:var(--space-6) 0 var(--space-3)}
+.panel{background:var(--color-surface);border:var(--stroke) solid var(--color-divider);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--elevation-1);margin-top:var(--space-4)}
+.panel>h3:first-child{margin-top:0}
+.usage,.tokens{font-size:var(--text-sm);margin-top:var(--space-4);max-width:56rem}
+.usage{background:var(--color-sunken);padding:var(--space-4) var(--space-5);border-radius:var(--radius-md)}
+.tokens{color:var(--color-text-muted)}
+.tokens code{margin-right:var(--space-1)}
+.cap{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:600}
+.grid{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.plain{list-style:none;margin:0;padding:0}
+/* swatches */
+.swatches{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr))}
+.sw{background:var(--color-surface);border:var(--stroke) solid var(--color-divider);border-radius:var(--radius-md);overflow:hidden;font-size:var(--text-sm)}
+.sw-chip{background:var(--sw);color:var(--on,var(--color-text));height:4.5rem;display:grid;place-items:center;font:700 var(--text-xl) var(--font-display);border-bottom:var(--stroke) solid var(--color-divider)}
+.sw-body{padding:var(--space-3) var(--space-4);display:grid;gap:var(--space-1)}
+.sw-body b{font-weight:700}
+/* type + space + radius + elevation */
+.type-row{display:grid;gap:var(--space-2) var(--space-5);grid-template-columns:12rem 1fr;align-items:baseline;padding:var(--space-3) 0;border-bottom:var(--stroke) solid var(--color-divider)}
+.type-row:last-child{border-bottom:0}
+.type-row .sample{line-height:1.25;overflow-wrap:anywhere}
+.space-row{display:grid;grid-template-columns:11rem 1fr;gap:var(--space-4);align-items:center;padding-block:var(--space-1)}
+.bar{height:var(--space-4);background:var(--color-primary);border-radius:var(--radius-sm)}
+.shapes{display:flex;flex-wrap:wrap;gap:var(--space-5)}
+.shape{width:9rem;height:6rem;background:var(--color-sunken);border:var(--stroke-strong) solid var(--color-border);display:grid;place-items:center;font-size:var(--text-sm);text-align:center}
+.lift{width:11rem;height:6rem;background:var(--color-surface);border-radius:var(--radius-md);display:grid;place-items:center;font-size:var(--text-sm);text-align:center;padding:var(--space-2)}
+/* buttons */
+.btn{font:inherit;font-weight:700;min-height:var(--size-control);padding:var(--space-2) var(--space-5);border:var(--stroke-strong) solid transparent;border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);cursor:pointer;text-decoration:none;transition:transform var(--duration) ease}
+.btn-sm{min-height:var(--size-control-sm);padding-inline:var(--space-4)}
+.btn-primary{background:var(--color-primary);color:var(--color-on-primary)}
+.btn-primary:hover,.btn-primary.is-hover{background:var(--color-primary-hover);transform:translateY(-1px)}
+.btn-primary:active,.btn-primary.is-active{background:var(--color-primary-active);transform:translateY(1px)}
+.btn-secondary{background:transparent;color:var(--color-primary);border-color:var(--color-primary)}
+.btn-secondary:hover,.btn-secondary.is-hover{background:var(--color-info-bg);transform:translateY(-1px)}
+.btn-secondary:active,.btn-secondary.is-active{background:var(--color-sunken);transform:translateY(1px)}
+.btn-danger{background:var(--color-danger);color:var(--color-on-primary)}
+.btn-danger:hover,.btn-danger.is-hover{background:var(--color-danger-hover);transform:translateY(-1px)}
+.btn-danger:active,.btn-danger.is-active{background:var(--color-danger-active);transform:translateY(1px)}
+.btn:focus-visible,.btn.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+.btn[aria-busy="true"]{cursor:progress;pointer-events:none;transform:none}
+.btn[disabled]{background:var(--color-disabled-bg);color:var(--color-disabled-text);border:var(--stroke-strong) dashed var(--color-disabled-text);cursor:not-allowed;transform:none}
+.spinner{width:1.1em;height:1.1em;border:var(--stroke-strong) solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.state-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:var(--space-4) var(--space-5)}
+.state-grid li{display:grid;gap:var(--space-2);justify-items:start}
+.row-label{margin:var(--space-5) 0 var(--space-3);font-size:var(--text-md)}
+.row-label:first-child{margin-top:0}
+/* forms */
+.field-grid{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.field{display:grid;gap:var(--space-2);align-content:start}
+.field label,legend{font-weight:700}
+.input{font:inherit;width:100%;min-height:var(--size-control);padding:var(--space-2) var(--space-4);background:var(--color-surface);color:var(--color-text);border:var(--stroke-strong) solid var(--color-border);border-radius:var(--radius-md)}
+.input::placeholder{color:var(--color-text-muted);opacity:1}
+.input:hover,.input.is-hover{border-color:var(--color-text)}
+.input:focus-visible,.input.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--stroke);border-color:var(--color-primary)}
+.input.is-error{border-color:var(--color-danger)}
+.input.is-success{border-color:var(--color-success)}
+.input:disabled{background:var(--color-disabled-bg);color:var(--color-disabled-text);border-style:dashed;border-color:var(--color-disabled-text);cursor:not-allowed}
+.select{appearance:none;padding-right:var(--space-7);background-image:linear-gradient(45deg,transparent 50%,var(--color-text) 50%),linear-gradient(135deg,var(--color-text) 50%,transparent 50%);background-position:calc(100% - 1.5rem) 50%,calc(100% - 1.1rem) 50%;background-size:.4rem .4rem;background-repeat:no-repeat}
+.money{position:relative}
+.money .prefix{position:absolute;left:var(--space-4);top:50%;transform:translateY(-50%);font-weight:700;color:var(--color-text-muted)}
+.money .input{padding-left:var(--space-6);font-variant-numeric:tabular-nums}
+.help{font-size:var(--text-sm);color:var(--color-text-muted)}
+.msg{font-size:var(--text-sm);font-weight:600;display:flex;gap:var(--space-2)}
+.msg-error{color:var(--color-danger)} .msg-success{color:var(--color-success)}
+fieldset{border:var(--stroke-strong) solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);margin:0;display:grid;gap:var(--space-3)}
+.choice{display:flex;gap:var(--space-3);align-items:center}
+.choice input{width:1.5rem;height:1.5rem;accent-color:var(--color-primary);margin:0}
+.choice input:focus-visible{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+/* cards */
+.acct{position:relative;background:var(--color-surface);border:var(--stroke) solid var(--color-divider);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--elevation-1);display:grid;gap:var(--space-2);align-content:start;transition:transform var(--duration) ease}
+.acct:hover,.acct.is-hover{transform:translateY(-2px);box-shadow:var(--elevation-3);border-color:var(--color-border)}
+.acct h4{font:700 var(--text-lg) var(--font-display)}
+.acct .meta{font-size:var(--text-sm);color:var(--color-text-muted)}
+.acct .balance{font:700 var(--text-2xl) var(--font-display);font-variant-numeric:tabular-nums;line-height:1.1;margin-top:var(--space-2)}
+.acct a{font-weight:700;margin-top:var(--space-2);justify-self:start}
+.acct a::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg)}
+.acct a:focus-visible{outline:none}
+.acct a:focus-visible::after,.acct.is-focus a::after{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+.acct.attention{border-top:var(--stroke-bar) solid var(--color-accent)}
+.meter{height:var(--space-3);background:var(--color-sunken);border:var(--stroke) solid var(--color-border);border-radius:var(--radius-pill);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--color-primary)}
+.badge{display:inline-flex;gap:var(--space-1);align-items:center;font-size:var(--text-xs);font-weight:700;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);justify-self:start;white-space:nowrap}
+.badge-pending{background:var(--color-warning-bg);color:var(--color-warning)}
+.badge-posted{background:var(--color-success-bg);color:var(--color-success)}
+.badge-accent{background:var(--color-accent);color:var(--color-on-accent)}
+/* table */
+.table-wrap{overflow-x:auto;border:var(--stroke) solid var(--color-divider);border-radius:var(--radius-lg);background:var(--color-surface)}
+.table-wrap:focus-visible{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+table{width:100%;border-collapse:collapse;min-width:38rem}
+caption{text-align:left;padding:var(--space-4) var(--space-4) var(--space-2);font-weight:700}
+th,td{padding:var(--space-3) var(--space-4);text-align:left;border-top:var(--stroke) solid var(--color-divider)}
+thead th{background:var(--color-sunken)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.credit{color:var(--color-success);font-weight:700}
+tbody th{font-weight:600}
+tbody tr:hover{background:var(--color-sunken)}
+.sort{font:inherit;font-weight:700;color:inherit;background:none;border:var(--stroke-strong) solid transparent;border-radius:var(--radius-sm);padding:var(--space-1) var(--space-2);cursor:pointer;display:inline-flex;gap:var(--space-2);min-height:var(--size-control-sm);align-items:center}
+.sort::after{content:"\2195";color:var(--color-text-muted)}
+th[aria-sort="ascending"] .sort::after{content:"\25B2";color:var(--color-text)}
+th[aria-sort="descending"] .sort::after{content:"\25BC";color:var(--color-text)}
+.sort:hover,.sort.is-hover{background:var(--color-info-bg);text-decoration:underline}
+.sort:focus-visible,.sort.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--stroke)}
+.sort.is-sorted::after{content:"\25B2";color:var(--color-text)}
+/* alerts */
+.alerts{display:grid;gap:var(--space-4)}
+.alert{--tone:var(--color-primary);--tone-bg:var(--color-info-bg);display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4);padding:var(--space-4) var(--space-5);border:var(--stroke-strong) solid var(--tone);border-radius:var(--radius-md);background:var(--tone-bg);color:var(--color-text)}
+.alert[hidden]{display:none}
+.alert-icon{width:2rem;height:2rem;border-radius:50%;background:var(--tone);color:var(--tone-bg);display:grid;place-items:center;font-weight:700}
+.alert h4{font-size:var(--text-md);color:var(--tone)}
+.alert-body{display:grid;gap:var(--space-2)}
+.alert-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2)}
+.alert-success{--tone:var(--color-success);--tone-bg:var(--color-success-bg)}
+.alert-warning{--tone:var(--color-warning);--tone-bg:var(--color-warning-bg)}
+.alert-error{--tone:var(--color-danger);--tone-bg:var(--color-danger-bg)}
+.alert-security{--tone-bg:var(--color-surface);border-width:var(--stroke-bar);box-shadow:var(--elevation-2)}
+/* stepper */
+.stepper{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
+@media (min-width:48rem){.stepper{grid-template-columns:repeat(5,1fr)}}
+.step{display:flex;gap:var(--space-3);align-items:flex-start;border-top:var(--stroke-bar) solid var(--color-divider);padding-top:var(--space-3)}
+.step-mark{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--color-sunken);color:var(--color-text-muted);border:var(--stroke-strong) solid var(--color-border)}
+.step-title{display:block;font-weight:700;line-height:1.3}
+.step-status{display:block;font-size:var(--text-sm);color:var(--color-text-muted)}
+.step.is-complete{border-top-color:var(--color-primary)}
+.step.is-complete .step-mark{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+.step.is-current{border-top-color:var(--color-primary)}
+.step.is-current .step-mark{background:var(--color-surface);color:var(--color-primary);border:var(--focus-width) solid var(--color-primary)}
+.step.is-current .step-status{color:var(--color-text);font-weight:600}
+.step.is-error{border-top-color:var(--color-danger)}
+.step.is-error .step-mark{background:var(--color-danger);color:var(--color-on-primary);border-color:var(--color-danger)}
+.step.is-error .step-status{color:var(--color-danger);font-weight:600}
+.step-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+/* usage */
+.dd{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.dd .panel{margin:0;border-top:var(--stroke-bar) solid var(--color-primary)}
+.dd .dont{border-top-color:var(--color-danger)}
+.dd h3{margin:0 0 var(--space-3)}
+.dd .do h3{color:var(--color-primary)} .dd .dont h3{color:var(--color-danger)}
+.dd ul{margin:0;padding-left:var(--space-5);display:grid;gap:var(--space-3)}
+.site-footer{padding-block:var(--space-6);color:var(--color-text-muted);font-size:var(--text-sm)}
+@media (max-width:40rem){.type-row,.space-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tokens">Skip to the design system</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Tidewell Community Credit Union</p>
+    <h1>Member Banking Design System</h1>
+    <p>A shared set of tokens and components that keeps transfers, bill pay and loan applications calm, plainspoken and easy to read for every member, on any screen.</p>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Design system sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#forms">Form fields</a></li>
+      <li><a href="#cards">Account cards</a></li>
+      <li><a href="#table">Transaction table</a></li>
+      <li><a href="#alerts">Alerts</a></li>
+      <li><a href="#stepper">Stepper</a></li>
+      <li><a href="#usage">Usage</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- TOKENS -->
+<section class="block" id="tokens" aria-labelledby="h-tokens">
+  <h2 id="h-tokens">Tokens</h2>
+  <p class="lead">Every value in this page, including the page you are reading, comes from the custom properties below. Dark mode redefines only the color tokens; components never change.</p>
+
+  <h3>Color</h3>
+  <p class="help">Six base colors: harbor teal, coral, sand, green, amber and brick, plus their tints. Each swatch shows its light and dark hex and the contrast ratio of its text pairing. All text pairs meet WCAG AA (4.5:1); non-text borders meet 3:1. Coral is for calls to attention only, always with dark text.</p>
+  <ul class="swatches" style="margin-top:var(--space-4)">
+    <li class="sw" style="--sw:var(--color-primary);--on:var(--color-on-primary)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-primary</code><span>Light #0F5C63 · Dark #6CC3C7</span><span>with <code>--color-on-primary</code> (#FFFCF6 / #0E1B1C): <b>7.5:1</b> · <b>8.6:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-primary-hover);--on:var(--color-on-primary)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-primary-hover</code><span>Light #0A474D · Dark #8AD3D6</span><span>with on-primary: <b>10.1:1</b> · <b>10.4:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-primary-active);--on:var(--color-on-primary)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-primary-active</code><span>Light #073238 · Dark #4FB0B5</span><span>with on-primary: <b>13.5:1</b> · <b>6.9:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-accent);--on:var(--color-on-accent)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-accent</code><span>Light #E8765B · Dark #F08A70</span><span>with <code>--color-on-accent</code> (#1F2A2B / #0E1B1C): <b>5.0:1</b> · <b>7.2:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-bg);--on:var(--color-text)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-bg</code> <span>(sand)</span><span>Light #F7F1E5 · Dark #121C1D</span><span>with <code>--color-text</code> (#1F2A2B / #F2EDE0): <b>13.1:1</b> · <b>14.9:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-surface);--on:var(--color-text)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-surface</code><span>Light #FFFCF6 · Dark #1B2829</span><span>with text: <b>14.4:1</b> · <b>13.0:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-sunken);--on:var(--color-text)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-sunken</code><span>Light #EFE7D6 · Dark #223031</span><span>with text: <b>12.0:1</b> · <b>11.7:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-surface);--on:var(--color-text-muted)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-text-muted</code><span>Light #4F5B5C · Dark #B5C0BD</span><span>on surface (also placeholders): <b>6.9:1</b> · <b>8.1:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-border)"><div class="sw-chip" aria-hidden="true"></div><div class="sw-body"><code>--color-border</code><span>Light #6B7A7B · Dark #7F908D</span><span>non-text, on surface (needs 3:1): <b>4.4:1</b> · <b>4.5:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-success-bg);--on:var(--color-success)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-success</code> / <code>-bg</code><span>Light #2F6B3F on #E3EFDF · Dark #8FD19E on #1C3322</span><span>text on tint: <b>5.4:1</b> · <b>7.6:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-warning-bg);--on:var(--color-warning)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-warning</code> / <code>-bg</code><span>Light #6F4400 on #FBEBC8 · Dark #F0C56A on #36290F</span><span>text on tint: <b>7.1:1</b> · <b>8.7:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-danger-bg);--on:var(--color-danger)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-danger</code> / <code>-bg</code><span>Light #A3321F on #F9E1DA · Dark #F4A08F on #3A1D18</span><span>text on tint: <b>5.5:1</b> · <b>7.5:1</b></span><span>with on-primary as button fill: <b>6.8:1</b> · <b>8.6:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-info-bg);--on:var(--color-text)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-info-bg</code><span>Light #DCEBEA · Dark #1B3335</span><span>with text: <b>12.0:1</b> · <b>11.4:1</b>; teal on it: <b>6.3:1</b> · <b>6.5:1</b></span></div></li>
+    <li class="sw" style="--sw:var(--color-disabled-bg);--on:var(--color-disabled-text)"><div class="sw-chip" aria-hidden="true">Aa</div><div class="sw-body"><code>--color-disabled-bg</code> / <code>-text</code><span>Light #E4DCCB / #525D5E · Dark #2A3536 / #A5B0AD</span><span>text on fill: <b>5.0:1</b> · <b>5.7:1</b></span></div></li>
+  </ul>
+  <p class="help" style="margin-top:var(--space-4)">Links use <code>--color-primary</code>: <b>6.8:1</b> on <code>--color-bg</code> in light mode, <b>8.5:1</b> in dark. Body text on every alert tint is at least <b>11.4:1</b>. Focus ring <code>--color-focus</code> equals the primary teal (6.8:1 · 8.5:1 on the page background). Success text on the white-ish surface is <b>6.2:1</b>; error text on surface is <b>6.8:1</b>.</p>
+
+  <h3>Type</h3>
+  <p class="help">Display face: Georgia-style serif for warmth. Text face: the system sans-serif. Modular scale of about 1.25, fluid between a 320 px and a 1280 px viewport; body copy is never smaller than 17 px.</p>
+  <div class="panel">
+    <div class="type-row"><div><code>--text-3xl</code><br><span class="cap">2.2 → 2.75rem · display</span></div><div class="sample" style="font:700 var(--text-3xl) var(--font-display)">Your money, close to home</div></div>
+    <div class="type-row"><div><code>--text-2xl</code><br><span class="cap">1.85 → 2.2rem · display</span></div><div class="sample" style="font:700 var(--text-2xl) var(--font-display)">Checking balance $1,284.50</div></div>
+    <div class="type-row"><div><code>--text-xl</code><br><span class="cap">1.5 → 1.75rem · display</span></div><div class="sample" style="font:700 var(--text-xl) var(--font-display)">Review your transfer</div></div>
+    <div class="type-row"><div><code>--text-lg</code><br><span class="cap">1.25 → 1.4rem · text</span></div><div class="sample" style="font-size:var(--text-lg)">Pay your water bill in three steps</div></div>
+    <div class="type-row"><div><code>--text-md</code><br><span class="cap">1.0625 → 1.125rem · body</span></div><div class="sample" style="font-size:var(--text-md)">We will send $250.00 to Maria Alvarez on Friday, December 11.</div></div>
+    <div class="type-row"><div><code>--text-sm</code><br><span class="cap">0.9375 → 1rem · text</span></div><div class="sample" style="font-size:var(--text-sm)">Funds usually arrive within one business day.</div></div>
+    <div class="type-row"><div><code>--text-xs</code><br><span class="cap">0.8 → 0.875rem · labels</span></div><div class="sample" style="font-size:var(--text-xs)">Pending transactions can change before they post.</div></div>
+  </div>
+
+  <h3>Spacing</h3>
+  <p class="help">One scale built on 4 px and 8 px steps. Cards and sections use the larger steps, which keeps the layout generous.</p>
+  <div class="panel">
+    <div class="space-row"><span><code>--space-1</code> 4 px</span><span class="bar" style="width:var(--space-1)"></span></div>
+    <div class="space-row"><span><code>--space-2</code> 8 px</span><span class="bar" style="width:var(--space-2)"></span></div>
+    <div class="space-row"><span><code>--space-3</code> 12 px</span><span class="bar" style="width:var(--space-3)"></span></div>
+    <div class="space-row"><span><code>--space-4</code> 16 px</span><span class="bar" style="width:var(--space-4)"></span></div>
+    <div class="space-row"><span><code>--space-5</code> 24 px</span><span class="bar" style="width:var(--space-5)"></span></div>
+    <div class="space-row"><span><code>--space-6</code> 32 px</span><span class="bar" style="width:var(--space-6)"></span></div>
+    <div class="space-row"><span><code>--space-7</code> 48 px</span><span class="bar" style="width:var(--space-7)"></span></div>
+    <div class="space-row"><span><code>--space-8</code> 64 px</span><span class="bar" style="width:var(--space-8)"></span></div>
+  </div>
+
+  <h3>Radius</h3>
+  <div class="panel shapes">
+    <div class="shape" style="border-radius:var(--radius-sm)"><span><code>--radius-sm</code><br>8 px · inputs, tags</span></div>
+    <div class="shape" style="border-radius:var(--radius-md)"><span><code>--radius-md</code><br>14 px · fields, alerts</span></div>
+    <div class="shape" style="border-radius:var(--radius-lg)"><span><code>--radius-lg</code><br>20 px · cards</span></div>
+    <div class="shape" style="border-radius:var(--radius-pill)"><span><code>--radius-pill</code><br>buttons, badges</span></div>
+  </div>
+
+  <h3>Elevation</h3>
+  <div class="panel shapes">
+    <div class="lift" style="box-shadow:var(--elevation-1)"><span><code>--elevation-1</code><br>cards at rest</span></div>
+    <div class="lift" style="box-shadow:var(--elevation-2)"><span><code>--elevation-2</code><br>security notices</span></div>
+    <div class="lift" style="box-shadow:var(--elevation-3)"><span><code>--elevation-3</code><br>hovered cards</span></div>
+  </div>
+  <p class="tokens"><strong>Also defined:</strong> <code>--stroke</code> <code>--stroke-strong</code> <code>--stroke-bar</code> <code>--focus-width</code> <code>--focus-offset</code> <code>--size-control</code> (48 px minimum touch target) <code>--duration</code> (150 ms, transform only).</p>
+</section>
+
+<!-- BUTTONS -->
+<section class="block" id="buttons" aria-labelledby="h-buttons">
+  <h2 id="h-buttons">Buttons</h2>
+  <p class="lead">Buttons start an action. Each variant is shown in every state; hover, focus and active are forced here so you can compare them, and they also work live.</p>
+  <div class="panel">
+    <h3 class="row-label">Primary</h3>
+    <ul class="state-grid">
+      <li><button class="btn btn-primary" type="button">Send $250.00</button><span class="cap">Default</span></li>
+      <li><button class="btn btn-primary is-hover" type="button">Send $250.00</button><span class="cap">Hover</span></li>
+      <li><button class="btn btn-primary is-focus" type="button">Send $250.00</button><span class="cap">Focus-visible</span></li>
+      <li><button class="btn btn-primary is-active" type="button">Send $250.00</button><span class="cap">Active</span></li>
+      <li><button class="btn btn-primary" type="button" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Sending…</button><span class="cap">Loading</span></li>
+      <li><button class="btn btn-primary" type="button" disabled>Send $250.00</button><span class="cap">Disabled</span></li>
+    </ul>
+    <h3 class="row-label">Secondary</h3>
+    <ul class="state-grid">
+      <li><button class="btn btn-secondary" type="button">Save for later</button><span class="cap">Default</span></li>
+      <li><button class="btn btn-secondary is-hover" type="button">Save for later</button><span class="cap">Hover</span></li>
+      <li><button class="btn btn-secondary is-focus" type="button">Save for later</button><span class="cap">Focus-visible</span></li>
+      <li><button class="btn btn-secondary is-active" type="button">Save for later</button><span class="cap">Active</span></li>
+      <li><button class="btn btn-secondary" type="button" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Saving…</button><span class="cap">Loading</span></li>
+      <li><button class="btn btn-secondary" type="button" disabled>Save for later</button><span class="cap">Disabled</span></li>
+    </ul>
+    <h3 class="row-label">Destructive</h3>
+    <ul class="state-grid">
+      <li><button class="btn btn-danger" type="button">Cancel transfer</button><span class="cap">Default</span></li>
+      <li><button class="btn btn-danger is-hover" type="button">Cancel transfer</button><span class="cap">Hover</span></li>
+      <li><button class="btn btn-danger is-focus" type="button">Cancel transfer</button><span class="cap">Focus-visible</span></li>
+      <li><button class="btn btn-danger is-active" type="button">Cancel transfer</button><span class="cap">Active</span></li>
+      <li><button class="btn btn-danger" type="button" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Canceling…</button><span class="cap">Loading</span></li>
+      <li><button class="btn btn-danger" type="button" disabled>Cancel transfer</button><span class="cap">Disabled</span></li>
+    </ul>
+  </div>
+  <p class="usage"><strong>Use when:</strong> the member is doing something. Use one primary button per screen, a secondary button for the safe alternative, and a destructive button only for actions that cannot be undone, always with a confirmation step. <strong>Avoid when:</strong> the control only moves to another page (use a link). Do not disable a button without saying why in nearby text.</p>
+  <p class="tokens"><strong>Tokens:</strong> <code>--color-primary</code> <code>--color-primary-hover</code> <code>--color-primary-active</code> <code>--color-on-primary</code> <code>--color-danger*</code> <code>--color-disabled-*</code> <code>--color-focus</code> <code>--radius-pill</code> <code>--size-control</code> <code>--space-2</code> <code>--space-5</code> <code>--duration</code></p>
+</section>
+
+<!-- FORMS -->
+<section class="block" id="forms" aria-labelledby="h-forms">
+  <h2 id="h-forms">Form fields</h2>
+  <p class="lead">Every field has a visible label above it, helper text beneath it, and errors that say what happened and how to fix it. Error and success are shown with an icon and words, never color alone.</p>
+  <div class="panel">
+    <h3>Text field states</h3>
+    <div class="field-grid">
+      <div class="field"><span class="cap">Default</span><label for="tf-1">Payee name</label><input class="input" id="tf-1" type="text" placeholder="e.g. Harbor Light &amp; Power" aria-describedby="tf-1h"><span class="help" id="tf-1h">Use the name printed on your bill.</span></div>
+      <div class="field"><span class="cap">Hover</span><label for="tf-2">Payee name</label><input class="input is-hover" id="tf-2" type="text" value="Harbor Light &amp; Power" aria-describedby="tf-2h"><span class="help" id="tf-2h">The border darkens under the pointer.</span></div>
+      <div class="field"><span class="cap">Focus-visible</span><label for="tf-3">Payee name</label><input class="input is-focus" id="tf-3" type="text" value="Harbor Light &amp; Power" aria-describedby="tf-3h"><span class="help" id="tf-3h">A 3 px ring surrounds the field.</span></div>
+      <div class="field"><span class="cap">Error</span><label for="tf-4">Account number</label><input class="input is-error" id="tf-4" type="text" value="48 213" aria-invalid="true" aria-describedby="tf-4m"><span class="msg msg-error" id="tf-4m"><span aria-hidden="true">✕</span><span>Error: account numbers have 10 digits. You entered 5.</span></span></div>
+      <div class="field"><span class="cap">Success</span><label for="tf-5">Routing number</label><input class="input is-success" id="tf-5" type="text" value="231381116" aria-describedby="tf-5m"><span class="msg msg-success" id="tf-5m"><span aria-hidden="true">✓</span><span>Success: Tidewell Community Credit Union.</span></span></div>
+      <div class="field"><span class="cap">Disabled</span><label for="tf-6">Member number</label><input class="input" id="tf-6" type="text" value="0048213" disabled aria-describedby="tf-6h"><span class="help" id="tf-6h">Fixed. Call your branch to change it.</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Currency input, select and group</h3>
+    <div class="field-grid">
+      <div class="field"><label for="cur-1">Transfer amount</label><div class="money"><span class="prefix" aria-hidden="true">$</span><input class="input" id="cur-1" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="cur-1h"></div><span class="help" id="cur-1h">Dollars and cents. Daily limit is $5,000.00.</span></div>
+      <div class="field"><label for="cur-2">Transfer amount (with error)</label><div class="money"><span class="prefix" aria-hidden="true">$</span><input class="input is-error" id="cur-2" type="text" inputmode="decimal" value="1,500.00" aria-invalid="true" aria-describedby="cur-2m"></div><span class="msg msg-error" id="cur-2m"><span aria-hidden="true">✕</span><span>Error: that is more than your available $1,284.50. Lower the amount or choose another account.</span></span></div>
+      <div class="field"><label for="sel-1">Pay from</label><select class="input select" id="sel-1" aria-describedby="sel-1h"><option>Everyday Checking ending 4821</option><option>Holiday Club ending 3305</option></select><span class="help" id="sel-1h">Balances update as soon as you choose.</span></div>
+      <div class="field"><label for="sel-2">Pay to (with error)</label><select class="input select is-error" id="sel-2" aria-invalid="true" aria-describedby="sel-2m"><option value="">Choose a payee</option><option>Municipal Water Dept.</option></select><span class="msg msg-error" id="sel-2m"><span aria-hidden="true">✕</span><span>Error: choose a payee to continue.</span></span></div>
+      <div class="field"><label for="sel-3">Pay from (disabled)</label><select class="input select" id="sel-3" disabled><option>Auto Loan ending 7730</option></select><span class="help">Loan accounts cannot fund a payment.</span></div>
+      <fieldset><legend>How often should this payment repeat?</legend>
+        <div class="choice"><input type="radio" name="repeat" id="rp-1" checked><label for="rp-1">One time only</label></div>
+        <div class="choice"><input type="radio" name="repeat" id="rp-2"><label for="rp-2">Every month</label></div>
+      </fieldset>
+    </div>
+  </div>
+  <p class="usage"><strong>Use when:</strong> collecting a single piece of information; group related choices in a <code>fieldset</code> with a <code>legend</code>. Use the currency input for every dollar amount so members see the $ sign and two decimals. <strong>Avoid when:</strong> a choice has only two options and no explanation is needed (a radio pair is faster), and never use placeholder text as a label.</p>
+  <p class="tokens"><strong>Tokens:</strong> <code>--color-surface</code> <code>--color-border</code> <code>--color-text-muted</code> <code>--color-danger</code> <code>--color-success</code> <code>--color-disabled-*</code> <code>--color-focus</code> <code>--radius-md</code> <code>--stroke-strong</code> <code>--size-control</code> <code>--text-sm</code> <code>--space-2</code> <code>--space-4</code></p>
+</section>
+
+<!-- CARDS -->
+<section class="block" id="cards" aria-labelledby="h-cards">
+  <h2 id="h-cards">Account summary cards</h2>
+  <p class="lead">One card per account on the member's home screen. The whole card is a single link to the account, so it is easy to tap on a phone.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:var(--space-4)">
+    <article class="acct"><h4>Everyday Checking</h4><p class="meta">Ending 4821 · Default</p><p class="balance">$1,284.50</p><p class="meta">Available now $1,266.08</p><a href="#cards">View activity<span class="sr"> for Everyday Checking</span></a></article>
+    <article class="acct is-hover"><h4>Savings: Roof Repair</h4><p class="meta">Ending 2290 · Hover</p><p class="balance">$8,940.00</p><div class="meter" role="progressbar" aria-label="Roof repair goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74"><span style="width:74%"></span></div><p class="meta">74% of your $12,000.00 goal</p><a href="#cards">View goal<span class="sr"> for Roof Repair savings</span></a></article>
+    <article class="acct is-focus"><h4>Holiday Club</h4><p class="meta">Ending 3305 · Focus-visible</p><p class="balance">$640.00</p><p class="meta">Pays out on November 1</p><a href="#cards">View account<span class="sr"> for Holiday Club</span></a></article>
+    <article class="acct attention"><span class="badge badge-accent">Payment due in 3 days</span><h4>Auto Loan</h4><p class="meta">Ending 7730 · Needs attention</p><p class="balance">$11,206.38</p><p class="meta">Next payment $312.64 due December 10</p><a href="#cards">Make a payment<span class="sr"> on Auto Loan</span></a></article>
+  </div>
+  <p class="usage"><strong>Use when:</strong> summarizing one account with its balance and the single next step. Use the coral attention variant only when something is due within a week. <strong>Avoid when:</strong> you need to compare many accounts or transactions (use the table), or when the card would hold more than one action.</p>
+  <p class="tokens"><strong>Tokens:</strong> <code>--color-surface</code> <code>--color-divider</code> <code>--color-accent</code> <code>--color-on-accent</code> <code>--radius-lg</code> <code>--elevation-1</code> <code>--elevation-3</code> <code>--text-2xl</code> <code>--space-5</code> <code>--duration</code></p>
+</section>
+
+<!-- TABLE -->
+<section class="block" id="table" aria-labelledby="h-table">
+  <h2 id="h-table">Transaction data table</h2>
+  <p class="lead">Members can sort by any column. Status is written out in words and marked with a symbol, so pending and posted never rely on color alone.</p>
+  <div class="panel">
+    <h3 class="row-label">Sort control states</h3>
+    <ul class="state-grid">
+      <li><button class="sort" type="button">Date</button><span class="cap">Default</span></li>
+      <li><button class="sort is-hover" type="button">Date</button><span class="cap">Hover</span></li>
+      <li><button class="sort is-focus" type="button">Date</button><span class="cap">Focus-visible</span></li>
+      <li><button class="sort is-sorted" type="button">Date</button><span class="cap">Sorted (ascending)</span></li>
+    </ul>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-cap" style="margin-top:var(--space-5)">
+    <table id="tx">
+      <caption id="tbl-cap">Everyday Checking ending 4821 · December 2026</caption>
+      <thead><tr>
+        <th scope="col" aria-sort="descending"><button class="sort" type="button">Date</button></th>
+        <th scope="col"><button class="sort" type="button">Description</button></th>
+        <th scope="col"><button class="sort" type="button">Status</button></th>
+        <th scope="col" class="num"><button class="sort" type="button">Amount</button></th>
+      </tr></thead>
+      <tbody>
+        <tr><td data-sort="20261206"><time datetime="2026-12-06">Dec 6</time></td><th scope="row" data-sort="Harbor Street Pharmacy">Harbor Street Pharmacy</th><td data-sort="Pending"><span class="badge badge-pending"><span aria-hidden="true">○</span>Pending</span></td><td class="num" data-sort="-18.42">−$18.42</td></tr>
+        <tr><td data-sort="20261206"><time datetime="2026-12-06">Dec 6</time></td><th scope="row" data-sort="Payroll Calloway Marine Supply">Payroll · Calloway Marine Supply</th><td data-sort="Posted"><span class="badge badge-posted"><span aria-hidden="true">✓</span>Posted</span></td><td class="num credit" data-sort="1842.10">+$1,842.10</td></tr>
+        <tr><td data-sort="20261205"><time datetime="2026-12-05">Dec 5</time></td><th scope="row" data-sort="Tidewell Visa payment">Tidewell Visa payment</th><td data-sort="Pending"><span class="badge badge-pending"><span aria-hidden="true">○</span>Pending</span></td><td class="num" data-sort="-120.00">−$120.00</td></tr>
+        <tr><td data-sort="20261204"><time datetime="2026-12-04">Dec 4</time></td><th scope="row" data-sort="Greenleaf Market">Greenleaf Market</th><td data-sort="Posted"><span class="badge badge-posted"><span aria-hidden="true">✓</span>Posted</span></td><td class="num" data-sort="-86.17">−$86.17</td></tr>
+        <tr><td data-sort="20261203"><time datetime="2026-12-03">Dec 3</time></td><th scope="row" data-sort="Transfer from Holiday Club">Transfer from Holiday Club</th><td data-sort="Posted"><span class="badge badge-posted"><span aria-hidden="true">✓</span>Posted</span></td><td class="num credit" data-sort="250.00">+$250.00</td></tr>
+        <tr><td data-sort="20261202"><time datetime="2026-12-02">Dec 2</time></td><th scope="row" data-sort="Municipal Water Dept.">Municipal Water Dept.</th><td data-sort="Posted"><span class="badge badge-posted"><span aria-hidden="true">✓</span>Posted</span></td><td class="num" data-sort="-54.90">−$54.90</td></tr>
+        <tr><td data-sort="20261201"><time datetime="2026-12-01">Dec 1</time></td><th scope="row" data-sort="Lakeside Coffee">Lakeside Coffee</th><td data-sort="Posted"><span class="badge badge-posted"><span aria-hidden="true">✓</span>Posted</span></td><td class="num" data-sort="-6.75">−$6.75</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sr" id="sortlive" role="status"></p>
+  <p class="usage"><strong>Use when:</strong> members compare or look up many rows of the same kind, such as activity, statements or scheduled payments. Right-align amounts and show credits with a plus sign. <strong>Avoid when:</strong> there are fewer than four rows or only one thing to read (use a card), and on phones keep the table scrollable rather than hiding columns.</p>
+  <p class="tokens"><strong>Tokens:</strong> <code>--color-sunken</code> <code>--color-divider</code> <code>--color-warning*</code> <code>--color-success*</code> <code>--color-info-bg</code> <code>--radius-lg</code> <code>--radius-pill</code> <code>--text-xs</code> <code>--space-3</code> <code>--space-4</code></p>
+</section>
+
+<!-- ALERTS -->
+<section class="block" id="alerts" aria-labelledby="h-alerts">
+  <h2 id="h-alerts">Alerts and security notices</h2>
+  <p class="lead">Alerts explain what happened and what to do next. The security notice is reserved for sensitive moments such as new devices, changed contact details and suspected fraud.</p>
+  <div class="alerts" style="margin-top:var(--space-4)">
+    <div class="alert alert-security" role="status"><span class="alert-icon" aria-hidden="true">!</span><div class="alert-body"><h4>Security notice <span class="badge badge-accent">Action needed</span></h4><p>We noticed a sign-in from a new device in Portland. If this was not you, lock your account now. Tidewell will never ask for your full password or a one-time code by phone or text.</p><div class="alert-actions"><button class="btn btn-danger btn-sm" type="button">This wasn’t me, lock my account</button><button class="btn btn-secondary btn-sm" type="button">This was me</button></div></div></div>
+    <div class="alert" role="status" data-alert><span class="alert-icon" aria-hidden="true">i</span><div class="alert-body"><h4>Your December statement is ready</h4><p>You can read or download it any time from the Statements page.</p><div class="alert-actions"><a class="btn btn-secondary btn-sm" href="#alerts">Open statement</a><button class="btn btn-secondary btn-sm" type="button" data-dismiss>Dismiss</button></div></div></div>
+    <div class="alert alert-success" role="status" data-alert><span class="alert-icon" aria-hidden="true">✓</span><div class="alert-body"><h4>Transfer scheduled</h4><p>$250.00 will move from Everyday Checking to Holiday Club on Friday, December 11.</p><div class="alert-actions"><button class="btn btn-secondary btn-sm" type="button" data-dismiss>Dismiss</button></div></div></div>
+    <div class="alert alert-warning" role="status"><span class="alert-icon" aria-hidden="true">!</span><div class="alert-body"><h4>Your balance is running low</h4><p>Everyday Checking is under $300.00 and a $312.64 loan payment is due December 10.</p><div class="alert-actions"><button class="btn btn-secondary btn-sm" type="button">Move money in</button></div></div></div>
+    <div class="alert alert-error" role="alert"><span class="alert-icon" aria-hidden="true">✕</span><div class="alert-body"><h4>We couldn’t send your payment</h4><p>The payee’s account number was not accepted. Nothing was taken from your account. Check the number on your bill and try again.</p><div class="alert-actions"><button class="btn btn-danger btn-sm" type="button">Check payee details</button></div></div></div>
+  </div>
+  <p style="margin-top:var(--space-4)"><button class="btn btn-secondary btn-sm" type="button" id="restore">Show dismissed alerts again</button></p>
+  <p class="usage"><strong>Use when:</strong> something needs the member's attention right now. Lead with what happened, then the next step, in plain words. Use the error alert (<code>role="alert"</code>) for failures and a status role for everything else. <strong>Avoid when:</strong> the message is marketing, or the problem belongs next to a single field (use field error text). Never show more than one security notice at a time.</p>
+  <p class="tokens"><strong>Tokens:</strong> <code>--color-info-bg</code> <code>--color-success*</code> <code>--color-warning*</code> <code>--color-danger*</code> <code>--color-accent</code> <code>--radius-md</code> <code>--stroke-bar</code> <code>--elevation-2</code> <code>--space-4</code></p>
+</section>
+
+<!-- STEPPER -->
+<section class="block" id="stepper" aria-labelledby="h-stepper">
+  <h2 id="h-stepper">Stepper for loan applications</h2>
+  <p class="lead">Shows where the member is in a multi-step application. Each step says its status in words, so progress is clear without color.</p>
+  <div class="panel">
+    <h3 class="row-label">In progress: step 3 of 5</h3>
+    <ol class="stepper" aria-label="Auto loan application progress">
+      <li class="step is-complete"><span class="step-mark" aria-hidden="true">✓</span><span><span class="step-title">Your details</span><span class="step-status">Complete</span></span></li>
+      <li class="step is-complete"><span class="step-mark" aria-hidden="true">✓</span><span><span class="step-title">Loan amount</span><span class="step-status">Complete</span></span></li>
+      <li class="step is-current" aria-current="step"><span class="step-mark" aria-hidden="true">3</span><span><span class="step-title">Income</span><span class="step-status">Current step</span></span></li>
+      <li class="step"><span class="step-mark" aria-hidden="true">4</span><span><span class="step-title">Review</span><span class="step-status">Not started</span></span></li>
+      <li class="step"><span class="step-mark" aria-hidden="true">5</span><span><span class="step-title">Submit</span><span class="step-status">Not started</span></span></li>
+    </ol>
+    <div class="step-actions"><button class="btn btn-secondary" type="button">Back</button><button class="btn btn-primary" type="button">Save and continue</button></div>
+    <h3 class="row-label" style="margin-top:var(--space-6)">Needs attention</h3>
+    <ol class="stepper" aria-label="Application with a step that needs attention">
+      <li class="step is-complete"><span class="step-mark" aria-hidden="true">✓</span><span><span class="step-title">Your details</span><span class="step-status">Complete</span></span></li>
+      <li class="step is-error"><span class="step-mark" aria-hidden="true">!</span><span><span class="step-title">Loan amount</span><span class="step-status">Needs attention: amount is above your limit</span></span></li>
+      <li class="step"><span class="step-mark" aria-hidden="true">3</span><span><span class="step-title">Income</span><span class="step-status">Not started</span></span></li>
+      <li class="step"><span class="step-mark" aria-hidden="true">4</span><span><span class="step-title">Review</span><span class="step-status">Not started</span></span></li>
+      <li class="step"><span class="step-mark" aria-hidden="true">5</span><span><span class="step-title">Submit</span><span class="step-status">Not started</span></span></li>
+    </ol>
+  </div>
+  <p class="usage"><strong>Use when:</strong> a task has three to six ordered steps and members may pause and return, such as a loan application. Mark the current step with <code>aria-current="step"</code>. <strong>Avoid when:</strong> the steps are not in a fixed order, or there are only two (use a single page with a review section).</p>
+  <p class="tokens"><strong>Tokens:</strong> <code>--color-primary</code> <code>--color-on-primary</code> <code>--color-danger</code> <code>--color-sunken</code> <code>--color-border</code> <code>--color-divider</code> <code>--stroke-bar</code> <code>--radius-pill</code> <code>--text-sm</code> <code>--space-3</code></p>
+</section>
+
+<!-- USAGE -->
+<section class="block" id="usage" aria-labelledby="h-usage" style="border-bottom:0">
+  <h2 id="h-usage">Usage</h2>
+  <p class="lead">Short rules the in-house team can apply when building a new screen, especially around sensitive actions and error recovery.</p>
+  <div class="dd">
+    <div class="panel do"><h3>Do</h3>
+      <ul>
+        <li>Name the action and the amount on the button: “Send $250.00 to Maria Alvarez”.</li>
+        <li>Tell members what happened to their money when something fails, for example “Nothing was taken from your account”.</li>
+        <li>Pair every status color with a word and a symbol.</li>
+        <li>Keep one primary button per screen and at least <code>--space-4</code> between controls.</li>
+        <li>Ask for confirmation, with a plain summary, before any destructive or irreversible step.</li>
+      </ul></div>
+    <div class="panel dont"><h3>Don’t</h3>
+      <ul>
+        <li>Label buttons “Submit” or “OK”, or write errors like “Invalid input”.</li>
+        <li>Use coral for text on the sand background (it fails contrast) or for more than one attention item per view.</li>
+        <li>Remove or shrink the focus ring, or rely on hover to reveal essential information.</li>
+        <li>Use placeholder text instead of a label, or hide helper text once a field has a value.</li>
+        <li>Add new hex values to a component. Add a token first, check its contrast in light and dark, then use it.</li>
+      </ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Tidewell Community Credit Union · Member Banking Design System, version 1.0, December 2026. Maintained by the digital team for the online banking portal.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tb=document.querySelector('#tx tbody'),live=document.getElementById('sortlive');
+  document.querySelectorAll('#tx .sort').forEach(function(b){
+    b.addEventListener('click',function(){
+      var th=b.closest('th'),i=th.cellIndex,asc=th.getAttribute('aria-sort')!=='ascending';
+      Array.prototype.slice.call(tb.rows).sort(function(a,c){
+        var x=a.cells[i].dataset.sort,y=c.cells[i].dataset.sort,n=parseFloat(x),m=parseFloat(y);
+        return (isNaN(n)||isNaN(m)?x.localeCompare(y):n-m)*(asc?1:-1);
+      }).forEach(function(r){tb.appendChild(r)});
+      th.parentNode.querySelectorAll('th').forEach(function(h){h.removeAttribute('aria-sort')});
+      th.setAttribute('aria-sort',asc?'ascending':'descending');
+      live.textContent='Sorted by '+b.textContent+', '+(asc?'ascending':'descending');
+    });
+  });
+  document.addEventListener('click',function(e){
+    var d=e.target.closest('[data-dismiss]');
+    if(d){d.closest('.alert').hidden=true}
+  });
+  document.getElementById('restore').addEventListener('click',function(){
+    document.querySelectorAll('[data-alert]').forEach(function(a){a.hidden=false});
+  });
+})();
+</script>
+</body>
+</html>
