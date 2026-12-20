@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens &amp; Components: The Living Style Guide – Design System Builder</title>
+<meta name="description" content="A self-contained design system: design tokens as CSS custom properties and an accessible component library with every state.">
+<style>
+:root{
+  /* color – light */
+  --color-surface:#FAF8F4;
+  --color-surface-2:#EFEBE3;
+  --color-text:#1B2230;
+  --color-text-muted:#4A5365;
+  --color-accent:#1F4FD8;
+  --color-accent-hover:#1A43B8;
+  --color-accent-tint:#E3EAFB;
+  --color-on-accent:#FFFFFF;
+  --color-error:#B3261E;
+  --color-success:#1B6B3A;
+  --color-border:#858B97;
+  --color-disabled-bg:#E6E2DA;
+  --color-disabled-text:#6F7683;
+  --color-focus:var(--color-accent);
+  --color-shadow:rgb(27 34 48 / .18);
+  /* type */
+  --font-display:ui-serif,Georgia,"Times New Roman",serif;
+  --font-text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,Menlo,Consolas,monospace;
+  --text-sm:.8rem;
+  --text-md:1rem;
+  --text-lg:1.25rem;
+  --text-xl:clamp(1.25rem,1.12rem + .5vw,1.5625rem);
+  --text-2xl:clamp(1.5625rem,1.3rem + 1vw,1.953rem);
+  --text-3xl:clamp(1.953rem,1.5rem + 1.8vw,2.441rem);
+  --text-4xl:clamp(2.441rem,1.6rem + 3.4vw,3.815rem);
+  --leading-tight:1.15;
+  --leading-body:1.6;
+  /* spacing (4px base) */
+  --space-1:.25rem;
+  --space-2:.5rem;
+  --space-3:.75rem;
+  --space-4:1rem;
+  --space-5:1.5rem;
+  --space-6:2rem;
+  --space-7:3rem;
+  --space-8:4rem;
+  /* radius */
+  --radius-sm:.25rem;
+  --radius-md:.5rem;
+  --radius-lg:1rem;
+  --radius-full:999rem;
+  /* elevation */
+  --shadow-1:0 1px 2px var(--color-shadow);
+  --shadow-2:0 4px 12px var(--color-shadow);
+  --shadow-3:0 12px 32px var(--color-shadow);
+  /* misc */
+  --border-w:1px;
+  --focus-w:3px;
+  --focus-offset:2px;
+  --size-target:2.75rem;
+  --size-page:70rem;
+  --underline:.08em;
+  --underline-strong:.18em;
+  --duration:120ms;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --color-surface:#12161F;
+    --color-surface-2:#1C2230;
+    --color-text:#E8E6E1;
+    --color-text-muted:#A3ABBB;
+    --color-accent:#7C9CFF;
+    --color-accent-hover:#A5BBFF;
+    --color-accent-tint:#22305A;
+    --color-on-accent:#0B1020;
+    --color-error:#FF8A80;
+    --color-success:#6FD39A;
+    --color-border:#6B7385;
+    --color-disabled-bg:#232A38;
+    --color-disabled-text:#7C8396;
+    --color-shadow:rgb(0 0 0 / .5);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--color-surface);color:var(--color-text);font-family:var(--font-text);font-size:var(--text-md);line-height:var(--leading-body)}
+h1,h2,h3{font-family:var(--font-display);line-height:var(--leading-tight);margin:0 0 var(--space-3);color:var(--color-text)}
+h1{font-size:var(--text-4xl)}
+h2{font-size:var(--text-3xl);padding-top:var(--space-6)}
+h3{font-size:var(--text-xl);margin-top:var(--space-6)}
+p{margin:0 0 var(--space-3);max-width:68ch}
+code{font-family:var(--font-mono);font-size:var(--text-sm);background:var(--color-surface-2);color:var(--color-text);padding:0 var(--space-1);border-radius:var(--radius-sm)}
+a{color:var(--color-accent);text-decoration:underline;text-decoration-thickness:var(--underline);text-underline-offset:.2em}
+a:hover,a.is-hover{color:var(--color-accent-hover);text-decoration-thickness:var(--underline-strong)}
+a:focus-visible,a.is-focus{outline:var(--focus-w) solid var(--color-focus);outline-offset:var(--focus-offset);border-radius:var(--radius-sm)}
+a:active,a.is-active{color:var(--color-text);background:var(--color-accent-tint)}
+.skip{position:absolute;left:var(--space-2);top:-10rem;background:var(--color-accent);color:var(--color-on-accent);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md)}
+.skip:focus{top:var(--space-2)}
+.wrap{max-width:var(--size-page);margin-inline:auto;padding-inline:var(--space-4)}
+header.top{border-block-end:var(--border-w) solid var(--color-border);padding-block:var(--space-7) var(--space-6)}
+.eyebrow{font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin:0 0 var(--space-2)}
+.lede{font-size:var(--text-lg);color:var(--color-text-muted)}
+.chips{display:flex;gap:var(--space-2);margin:var(--space-5) 0 0;padding:0;list-style:none;flex-wrap:wrap}
+.chips li{background:var(--color-surface-2);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-size:var(--text-sm)}
+.strip{display:flex;margin-top:var(--space-5);border-radius:var(--radius-lg);overflow:hidden;border:var(--border-w) solid var(--color-border)}
+.strip span{flex:1;block-size:var(--space-6)}
+nav.main{border-block-end:var(--border-w) solid var(--color-border);background:var(--color-surface-2)}
+nav.main ul{display:flex;flex-wrap:wrap;gap:var(--space-1);list-style:none;margin:0;padding:var(--space-2) 0}
+nav.main a{display:inline-flex;align-items:center;min-height:var(--size-target);padding-inline:var(--space-3);border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font-weight:600}
+nav.main a:hover{background:var(--color-accent-tint);color:var(--color-accent);text-decoration:underline;text-decoration-thickness:var(--underline-strong)}
+section{padding-block-end:var(--space-6);border-block-end:var(--border-w) solid var(--color-border)}
+.meta{font-size:var(--text-sm);color:var(--color-text-muted)}
+.note{background:var(--color-surface-2);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);max-width:none}
+.scroll{overflow-x:auto;border:var(--border-w) solid var(--color-border);border-radius:var(--radius-md)}
+.scroll:focus-visible{outline:var(--focus-w) solid var(--color-focus);outline-offset:var(--focus-offset)}
+table{border-collapse:collapse;width:100%;font-size:var(--text-sm)}
+th,td{text-align:left;padding:var(--space-3);border-block-end:var(--border-w) solid var(--color-border);vertical-align:middle}
+thead th{background:var(--color-surface-2);font-weight:700}
+tbody tr:last-child>*{border-block-end:0}
+.sw{display:grid;place-items:center;inline-size:var(--space-8);block-size:var(--space-6);border:var(--border-w) solid var(--color-border);border-radius:var(--radius-sm);background:var(--sw);color:var(--sw-fg);font-weight:700}
+.bar{display:block;block-size:var(--space-3);inline-size:var(--w);background:var(--color-accent);border-radius:var(--radius-sm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--space-4)}
+.box{background:var(--color-surface);border:var(--border-w) solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4)}
+.rad{display:grid;place-items:center;block-size:var(--space-8);background:var(--color-accent-tint);color:var(--color-text);border:var(--border-w) solid var(--color-accent)}
+.elev{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5)}
+.type-row{display:grid;grid-template-columns:9rem 1fr;gap:var(--space-4);align-items:baseline;padding-block:var(--space-3);border-block-end:var(--border-w) solid var(--color-border)}
+.type-row .s{font-family:var(--font-display);line-height:var(--leading-tight)}
+.stage{background:var(--color-surface);border:var(--border-w) solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4)}
+.state{font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin:0 0 var(--space-2)}
+/* button */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--size-target);padding:var(--space-2) var(--space-4);font:inherit;font-weight:600;border:var(--border-w) solid transparent;border-radius:var(--radius-md);cursor:pointer;transition:transform var(--duration) ease}
+.btn-primary{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
+.btn-primary:hover,.btn-primary.is-hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover);box-shadow:var(--shadow-2)}
+.btn-secondary{background:var(--color-surface);color:var(--color-accent);border-color:var(--color-accent)}
+.btn-secondary:hover,.btn-secondary.is-hover{background:var(--color-accent-tint);box-shadow:var(--shadow-2)}
+.btn-danger{background:var(--color-error);color:var(--color-on-accent);border-color:var(--color-error)}
+.btn-danger:hover,.btn-danger.is-hover{box-shadow:inset 0 0 0 var(--focus-w) var(--color-on-accent),var(--shadow-2)}
+.btn:focus-visible,.btn.is-focus{outline:var(--focus-w) solid var(--color-focus);outline-offset:var(--focus-offset)}
+.btn:active,.btn.is-active{transform:translateY(var(--border-w));box-shadow:inset 0 var(--space-1) var(--space-2) var(--color-shadow)}
+.btn:disabled,.btn:disabled:hover,.btn:disabled:active{background:var(--color-disabled-bg);color:var(--color-disabled-text);border-color:var(--color-disabled-bg);box-shadow:none;transform:none;cursor:not-allowed}
+/* field */
+.field{display:grid;gap:var(--space-1)}
+.field label{font-weight:600}
+.input{width:100%;min-height:var(--size-target);padding:var(--space-2) var(--space-3);font:inherit;color:var(--color-text);background:var(--color-surface);border:var(--border-w) solid var(--color-border);border-radius:var(--radius-md)}
+.input::placeholder{color:var(--color-text-muted);opacity:1}
+.input:hover,.input.is-hover{border-color:var(--color-text)}
+.input:focus-visible,.input.is-focus{outline:var(--focus-w) solid var(--color-focus);outline-offset:var(--focus-offset);border-color:var(--color-accent)}
+.input[aria-invalid="true"]{border-color:var(--color-error);box-shadow:inset 0 0 0 var(--border-w) var(--color-error)}
+.input.is-valid{border-color:var(--color-success);box-shadow:inset 0 0 0 var(--border-w) var(--color-success)}
+.input:disabled{background:var(--color-disabled-bg);color:var(--color-disabled-text);border-color:var(--color-disabled-bg);cursor:not-allowed}
+.hint,.msg{font-size:var(--text-sm);margin:0}
+.hint{color:var(--color-text-muted)}
+.msg-error{color:var(--color-error);font-weight:600}
+.msg-success{color:var(--color-success);font-weight:600}
+/* choices */
+fieldset{border:var(--border-w) solid var(--color-border);border-radius:var(--radius-md);margin:0;padding:var(--space-3) var(--space-4) var(--space-4);min-inline-size:0}
+legend{font-weight:700;padding-inline:var(--space-2)}
+.choice{display:flex;align-items:center;gap:var(--space-3);min-height:var(--size-target);padding-inline:var(--space-2);border-radius:var(--radius-md);cursor:pointer}
+.choice input{inline-size:var(--space-5);block-size:var(--space-5);margin:0;accent-color:var(--color-accent)}
+.choice:hover,.choice.is-hover{background:var(--color-accent-tint)}
+.choice input:focus-visible,.choice input.is-focus{outline:var(--focus-w) solid var(--color-focus);outline-offset:var(--focus-offset)}
+.choice.is-disabled{color:var(--color-disabled-text);cursor:not-allowed}
+.choice.is-disabled:hover{background:transparent}
+fieldset.is-error{border-color:var(--color-error);box-shadow:inset 0 0 0 var(--border-w) var(--color-error)}
+/* table */
+.data tbody tr:hover{background:var(--color-accent-tint)}
+.tag{display:inline-block;padding:0 var(--space-2);border-radius:var(--radius-full);border:var(--border-w) solid currentColor;font-weight:700}
+.tag-ok{color:var(--color-success)}
+.tag-wip{color:var(--color-accent)}
+/* alert */
+.alert{background:var(--color-surface-2);color:var(--color-text);border-inline-start:var(--space-1) solid var(--c);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:0 0 var(--space-3);max-width:none}
+.alert strong{color:var(--c)}
+.a-info{--c:var(--color-accent)}
+.a-ok{--c:var(--color-success)}
+.a-err{--c:var(--color-error)}
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:var(--space-4)}
+.dd ul{margin:0;padding-inline-start:var(--space-5)}
+.dd li{margin-bottom:var(--space-2)}
+.do{border-block-start:var(--space-1) solid var(--color-success)}
+.dont{border-block-start:var(--space-1) solid var(--color-error)}
+.do h3 span{color:var(--color-success)}
+.dont h3 span{color:var(--color-error)}
+footer{padding-block:var(--space-6);color:var(--color-text-muted);font-size:var(--text-sm)}
+@media (max-width:40rem){.type-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Design System Builder · studio release</p>
+    <h1>Tokens &amp; Components: The Living Style Guide</h1>
+    <p class="lede">One self-contained page that defines the studio's design tokens as CSS custom properties and documents every component in every state, so product teams can build accessible interfaces without guessing.</p>
+    <ul class="chips" aria-label="At a glance">
+      <li>5 token families</li>
+      <li>6 base colors</li>
+      <li>WCAG AA in light and dark</li>
+      <li>Default · hover · focus · active · disabled · error</li>
+    </ul>
+    <div class="strip" aria-hidden="true">
+      <span style="background:var(--color-surface-2)"></span>
+      <span style="background:var(--color-text)"></span>
+      <span style="background:var(--color-accent)"></span>
+      <span style="background:var(--color-accent-tint)"></span>
+      <span style="background:var(--color-success)"></span>
+      <span style="background:var(--color-error)"></span>
+    </div>
+  </div>
+</header>
+
+<nav class="main" aria-label="Sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#fields">Text fields</a></li>
+      <li><a href="#choices">Choices</a></li>
+      <li><a href="#links">Links</a></li>
+      <li><a href="#table">Data table</a></li>
+      <li><a href="#alerts">Alerts</a></li>
+      <li><a href="#usage">Usage</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+<section id="tokens" aria-labelledby="h-tokens">
+  <h2 id="h-tokens">Tokens</h2>
+  <p>Every value in this page, including the documentation itself, comes from a custom property on <code>:root</code>. Names describe role, not value. Dark mode redefines only the color tokens, so components never change.</p>
+
+  <h3>Color and contrast</h3>
+  <p>Six base colors (paper, ink, accent, error, success, neutral border) plus tints. Ratios are computed for the text pairing named in each row, light / dark. Text needs 4.5:1, UI boundaries 3:1.</p>
+  <div class="scroll" role="region" aria-label="Color tokens table" tabindex="0">
+  <table>
+    <caption class="meta" style="text-align:left;padding:var(--space-3)">Color tokens with hex values and contrast ratios</caption>
+    <thead><tr><th scope="col">Swatch</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Pairing</th><th scope="col">Ratio L / D</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="--sw:var(--color-surface);--sw-fg:var(--color-text)">Aa</span></td><th scope="row"><code>--color-surface</code></th><td>#FAF8F4</td><td>#12161F</td><td>text on surface</td><td>15.0 / 14.5</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-surface-2);--sw-fg:var(--color-text)">Aa</span></td><th scope="row"><code>--color-surface-2</code></th><td>#EFEBE3</td><td>#1C2230</td><td>text on surface-2</td><td>13.4 / 12.7</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-text);--sw-fg:var(--color-surface)">Aa</span></td><th scope="row"><code>--color-text</code></th><td>#1B2230</td><td>#E8E6E1</td><td>on surface</td><td>15.0 / 14.5</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-text-muted);--sw-fg:var(--color-surface)">Aa</span></td><th scope="row"><code>--color-text-muted</code></th><td>#4A5365</td><td>#A3ABBB</td><td>on surface (hints, placeholders)</td><td>7.3 / 7.8</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-accent);--sw-fg:var(--color-on-accent)">Aa</span></td><th scope="row"><code>--color-accent</code></th><td>#1F4FD8</td><td>#7C9CFF</td><td>link on surface</td><td>6.2 / 6.9</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-accent-hover);--sw-fg:var(--color-on-accent)">Aa</span></td><th scope="row"><code>--color-accent-hover</code></th><td>#1A43B8</td><td>#A5BBFF</td><td>on-accent text on it</td><td>8.3 / 10.1</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-accent-tint);--sw-fg:var(--color-accent)">Aa</span></td><th scope="row"><code>--color-accent-tint</code></th><td>#E3EAFB</td><td>#22305A</td><td>accent text on tint</td><td>5.5 / 4.9</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-accent);--sw-fg:var(--color-on-accent)">Aa</span></td><th scope="row"><code>--color-on-accent</code></th><td>#FFFFFF</td><td>#0B1020</td><td>on accent</td><td>6.6 / 7.3</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-error);--sw-fg:var(--color-on-accent)">Aa</span></td><th scope="row"><code>--color-error</code></th><td>#B3261E</td><td>#FF8A80</td><td>text on surface</td><td>6.2 / 7.9</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-success);--sw-fg:var(--color-on-accent)">Aa</span></td><th scope="row"><code>--color-success</code></th><td>#1B6B3A</td><td>#6FD39A</td><td>text on surface</td><td>6.2 / 9.9</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-border);--sw-fg:var(--color-surface)">UI</span></td><th scope="row"><code>--color-border</code></th><td>#858B97</td><td>#6B7385</td><td>boundary vs surface (3:1)</td><td>3.2 / 3.8</td></tr>
+      <tr><td><span class="sw" style="--sw:var(--color-disabled-bg);--sw-fg:var(--color-disabled-text)">Aa</span></td><th scope="row"><code>--color-disabled-bg</code> + <code>-text</code></th><td>#E6E2DA / #6F7683</td><td>#232A38 / #7C8396</td><td>disabled (exempt, kept legible)</td><td>3.5 / 3.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta" style="margin-top:var(--space-2)">Also defined: <code>--color-focus</code> (alias of accent, 6.2 / 6.9 on surface) and <code>--color-shadow</code>.</p>
+
+  <h3>Type scale</h3>
+  <p>Modular scale, ratio 1.25, seven fluid steps with <code>clamp()</code>. Display face: serif stack for headings. Text face: system sans for everything else.</p>
+  <div>
+    <div class="type-row"><code>--text-4xl</code><span class="s" style="font-size:var(--text-4xl)">Precise systems</span></div>
+    <div class="type-row"><code>--text-3xl</code><span class="s" style="font-size:var(--text-3xl)">Clear by default</span></div>
+    <div class="type-row"><code>--text-2xl</code><span class="s" style="font-size:var(--text-2xl)">Tokens first, then components</span></div>
+    <div class="type-row"><code>--text-xl</code><span class="s" style="font-size:var(--text-xl)">Every state is documented</span></div>
+    <div class="type-row"><code>--text-lg</code><span style="font-size:var(--text-lg)">Text large: lead paragraphs and intros.</span></div>
+    <div class="type-row"><code>--text-md</code><span style="font-size:var(--text-md)">Text base: body copy, labels and inputs at 1 rem.</span></div>
+    <div class="type-row"><code>--text-sm</code><span style="font-size:var(--text-sm)">Text small: hints, captions and table data.</span></div>
+  </div>
+
+  <h3>Spacing</h3>
+  <p>One scale on a 4 px base, eight steps.</p>
+  <div class="scroll" role="region" aria-label="Spacing tokens table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Visual</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>--space-1</code></th><td>4 px</td><td><span class="bar" style="--w:var(--space-1)"></span></td></tr>
+      <tr><th scope="row"><code>--space-2</code></th><td>8 px</td><td><span class="bar" style="--w:var(--space-2)"></span></td></tr>
+      <tr><th scope="row"><code>--space-3</code></th><td>12 px</td><td><span class="bar" style="--w:var(--space-3)"></span></td></tr>
+      <tr><th scope="row"><code>--space-4</code></th><td>16 px</td><td><span class="bar" style="--w:var(--space-4)"></span></td></tr>
+      <tr><th scope="row"><code>--space-5</code></th><td>24 px</td><td><span class="bar" style="--w:var(--space-5)"></span></td></tr>
+      <tr><th scope="row"><code>--space-6</code></th><td>32 px</td><td><span class="bar" style="--w:var(--space-6)"></span></td></tr>
+      <tr><th scope="row"><code>--space-7</code></th><td>48 px</td><td><span class="bar" style="--w:var(--space-7)"></span></td></tr>
+      <tr><th scope="row"><code>--space-8</code></th><td>64 px</td><td><span class="bar" style="--w:var(--space-8)"></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Radius</h3>
+  <div class="grid">
+    <div class="box"><div class="rad" style="border-radius:var(--radius-sm)">sm · 4 px</div><p class="meta"><code>--radius-sm</code> chips, code</p></div>
+    <div class="box"><div class="rad" style="border-radius:var(--radius-md)">md · 8 px</div><p class="meta"><code>--radius-md</code> buttons, fields</p></div>
+    <div class="box"><div class="rad" style="border-radius:var(--radius-lg)">lg · 16 px</div><p class="meta"><code>--radius-lg</code> large surfaces</p></div>
+    <div class="box"><div class="rad" style="border-radius:var(--radius-full)">full</div><p class="meta"><code>--radius-full</code> tags, pills</p></div>
+  </div>
+
+  <h3>Elevation</h3>
+  <div class="grid">
+    <div class="elev" style="box-shadow:var(--shadow-1)"><strong>Level 1</strong><p class="meta"><code>--shadow-1</code> resting cards</p></div>
+    <div class="elev" style="box-shadow:var(--shadow-2)"><strong>Level 2</strong><p class="meta"><code>--shadow-2</code> hovered controls</p></div>
+    <div class="elev" style="box-shadow:var(--shadow-3)"><strong>Level 3</strong><p class="meta"><code>--shadow-3</code> overlays</p></div>
+  </div>
+</section>
+
+<section id="buttons" aria-labelledby="h-buttons">
+  <h2 id="h-buttons">Buttons</h2>
+  <p class="note"><strong>Use</strong> a <code>button</code> for actions that change something on this page. <strong>Don't use</strong> it for navigation; use a link. Keep one primary button per view.</p>
+  <p class="meta"><strong>Tokens:</strong> <code>--color-accent</code>, <code>--color-accent-hover</code>, <code>--color-accent-tint</code>, <code>--color-on-accent</code>, <code>--color-error</code>, <code>--color-disabled-*</code>, <code>--space-2/4</code>, <code>--radius-md</code>, <code>--shadow-2</code>, <code>--size-target</code>.</p>
+  <div class="scroll" role="region" aria-label="Button states table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Variant</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Active</th><th scope="col">Disabled</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Primary</th>
+        <td><button class="btn btn-primary" type="button">Publish</button></td>
+        <td><button class="btn btn-primary is-hover" type="button">Publish</button></td>
+        <td><button class="btn btn-primary is-focus" type="button">Publish</button></td>
+        <td><button class="btn btn-primary is-active" type="button">Publish</button></td>
+        <td><button class="btn btn-primary" type="button" disabled>Publish</button></td></tr>
+      <tr><th scope="row">Secondary</th>
+        <td><button class="btn btn-secondary" type="button">Save draft</button></td>
+        <td><button class="btn btn-secondary is-hover" type="button">Save draft</button></td>
+        <td><button class="btn btn-secondary is-focus" type="button">Save draft</button></td>
+        <td><button class="btn btn-secondary is-active" type="button">Save draft</button></td>
+        <td><button class="btn btn-secondary" type="button" disabled>Save draft</button></td></tr>
+      <tr><th scope="row">Danger</th>
+        <td><button class="btn btn-danger" type="button">Delete token</button></td>
+        <td><button class="btn btn-danger is-hover" type="button">Delete token</button></td>
+        <td><button class="btn btn-danger is-focus" type="button">Delete token</button></td>
+        <td><button class="btn btn-danger is-active" type="button">Delete token</button></td>
+        <td><button class="btn btn-danger" type="button" disabled>Delete token</button></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta" style="margin-top:var(--space-2)">Hover, focus and active are forced here with helper classes so they can be compared; on real buttons they trigger natively through <code>:hover</code>, <code>:focus-visible</code> and <code>:active</code> without JavaScript.</p>
+</section>
+
+<section id="fields" aria-labelledby="h-fields">
+  <h2 id="h-fields">Text fields</h2>
+  <p class="note"><strong>Use</strong> for short free text. <strong>Don't use</strong> placeholder text as the label; the visible <code>label</code> stays above the field. Errors say what is wrong and how to fix it, and never rely on color alone.</p>
+  <p class="meta"><strong>Tokens:</strong> <code>--color-border</code>, <code>--color-text</code>, <code>--color-text-muted</code> (placeholder), <code>--color-focus</code>, <code>--color-error</code>, <code>--color-success</code>, <code>--color-disabled-*</code>, <code>--space-1/2/3</code>, <code>--radius-md</code>.</p>
+  <div class="grid">
+    <div class="stage"><p class="state">Default</p>
+      <div class="field"><label for="f1">Work email</label><input class="input" id="f1" type="email" placeholder="name@studio.example" aria-describedby="f1h"><p class="hint" id="f1h">We send release notes here.</p></div></div>
+    <div class="stage"><p class="state">Hover</p>
+      <div class="field"><label for="f2">Work email</label><input class="input is-hover" id="f2" type="email" placeholder="name@studio.example"></div></div>
+    <div class="stage"><p class="state">Focus</p>
+      <div class="field"><label for="f3">Work email</label><input class="input is-focus" id="f3" type="email" value="mara@studio.example"></div></div>
+    <div class="stage"><p class="state">Disabled</p>
+      <div class="field"><label for="f4">Work email</label><input class="input" id="f4" type="email" value="locked@studio.example" disabled></div></div>
+    <div class="stage"><p class="state">Error</p>
+      <div class="field"><label for="f5">Work email</label><input class="input" id="f5" type="email" value="mara@studio" aria-invalid="true" aria-describedby="f5m"><p class="msg msg-error" id="f5m">⚠ Error: add a domain, like name@studio.example.</p></div></div>
+    <div class="stage"><p class="state">Success</p>
+      <div class="field"><label for="f6">Work email</label><input class="input is-valid" id="f6" type="email" value="mara@studio.example" aria-describedby="f6m"><p class="msg msg-success" id="f6m">✓ Address looks valid.</p></div></div>
+  </div>
+</section>
+
+<section id="choices" aria-labelledby="h-choices">
+  <h2 id="h-choices">Checkbox and radio groups</h2>
+  <p class="note"><strong>Use</strong> checkboxes when several options can apply and radios when exactly one must. <strong>Don't use</strong> a lone checkbox for an immediate action; use a button. Every group sits in a <code>fieldset</code> with a <code>legend</code>.</p>
+  <p class="meta"><strong>Tokens:</strong> <code>--color-accent</code>, <code>--color-accent-tint</code>, <code>--color-focus</code>, <code>--color-error</code>, <code>--color-disabled-text</code>, <code>--space-2/3/5</code>, <code>--size-target</code>.</p>
+  <div class="grid">
+    <fieldset>
+      <legend>Notify me about</legend>
+      <label class="choice"><input type="checkbox"> Default: weekly digest</label>
+      <label class="choice is-hover"><input type="checkbox"> Hover: new tokens</label>
+      <label class="choice"><input class="is-focus" type="checkbox"> Focus: breaking changes</label>
+      <label class="choice"><input type="checkbox" checked> Checked: accessibility fixes</label>
+      <label class="choice is-disabled"><input type="checkbox" disabled> Disabled: beta channel</label>
+    </fieldset>
+    <fieldset class="is-error" aria-describedby="r-err">
+      <legend>Release channel</legend>
+      <label class="choice"><input type="radio" name="ch"> Stable</label>
+      <label class="choice"><input type="radio" name="ch"> Preview</label>
+      <label class="choice is-disabled"><input type="radio" name="ch" disabled> Nightly (unavailable)</label>
+      <p class="msg msg-error" id="r-err">⚠ Error: choose a release channel to continue.</p>
+    </fieldset>
+  </div>
+</section>
+
+<section id="links" aria-labelledby="h-links">
+  <h2 id="h-links">Links</h2>
+  <p class="note"><strong>Use</strong> an <code>a</code> element to go somewhere. <strong>Don't use</strong> it to trigger an action. Links are always underlined, so color is never the only cue.</p>
+  <p class="meta"><strong>Tokens:</strong> <code>--color-accent</code> (6.2 / 6.9), <code>--color-accent-hover</code> (7.8 / 9.6), <code>--color-accent-tint</code>, <code>--underline</code>, <code>--underline-strong</code>, <code>--color-focus</code>.</p>
+  <div class="grid">
+    <div class="stage"><p class="state">Default</p><a href="#tokens">Read the token reference</a></div>
+    <div class="stage"><p class="state">Hover</p><a class="is-hover" href="#tokens">Read the token reference</a></div>
+    <div class="stage"><p class="state">Focus</p><a class="is-focus" href="#tokens">Read the token reference</a></div>
+    <div class="stage"><p class="state">Active</p><a class="is-active" href="#tokens">Read the token reference</a></div>
+  </div>
+</section>
+
+<section id="table" aria-labelledby="h-table">
+  <h2 id="h-table">Data table</h2>
+  <p class="note"><strong>Use</strong> for comparing values across rows and columns. <strong>Don't use</strong> a table for layout. Headers use <code>th</code> with <code>scope</code>; rows highlight on hover and the wrapper is keyboard-scrollable.</p>
+  <p class="meta"><strong>Tokens:</strong> <code>--color-surface-2</code> (header), <code>--color-border</code>, <code>--color-accent-tint</code> (row hover), <code>--color-success</code>, <code>--color-accent</code>, <code>--text-sm</code>, <code>--space-3</code>.</p>
+  <div class="scroll" role="region" aria-label="Component coverage table" tabindex="0">
+  <table class="data">
+    <caption class="meta" style="text-align:left;padding:var(--space-3)">Component coverage in this release</caption>
+    <thead><tr><th scope="col">Component</th><th scope="col">States documented</th><th scope="col">Lowest text contrast (light)</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Button</th><td>Default, hover, focus, active, disabled</td><td>5.5 : 1</td><td><span class="tag tag-ok">✓ Stable</span></td></tr>
+      <tr><th scope="row">Text field</th><td>Default, hover, focus, disabled, error, success</td><td>6.2 : 1</td><td><span class="tag tag-ok">✓ Stable</span></td></tr>
+      <tr><th scope="row">Checkbox and radio</th><td>Default, hover, focus, checked, disabled, error</td><td>6.2 : 1</td><td><span class="tag tag-ok">✓ Stable</span></td></tr>
+      <tr><th scope="row">Data table</th><td>Default, row hover, scroll focus</td><td>5.5 : 1</td><td><span class="tag tag-wip">● In review</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="alerts" aria-labelledby="h-alerts">
+  <h2 id="h-alerts">Alerts</h2>
+  <p class="note"><strong>Use</strong> for feedback about the page or a finished task. <strong>Don't use</strong> for field-level errors; attach those to the field. Each type carries an icon and a word, not only a color.</p>
+  <p class="meta"><strong>Tokens:</strong> <code>--color-surface-2</code>, <code>--color-text</code>, <code>--color-accent</code>, <code>--color-success</code>, <code>--color-error</code>, <code>--space-1/3/4</code>, <code>--radius-md</code>.</p>
+  <p class="alert a-info" role="status"><strong>ℹ Info:</strong> Dark mode redefines color tokens only.</p>
+  <p class="alert a-ok" role="status"><strong>✓ Success:</strong> All 12 color pairings pass WCAG AA in both modes.</p>
+  <p class="alert a-err" role="alert"><strong>⚠ Error:</strong> The token <code>--color-brand</code> is not defined. Use <code>--color-accent</code>.</p>
+</section>
+
+<section id="usage" aria-labelledby="h-usage">
+  <h2 id="h-usage">Usage</h2>
+
+  <h3>Accessibility notes</h3>
+  <ul>
+    <li><strong>Contrast:</strong> every text pairing is at least 4.5:1 in light and dark; field and control boundaries are at least 3:1.</li>
+    <li><strong>Focus:</strong> a 3 px outline with a 2 px offset in <code>--color-focus</code>, always visible, never removed.</li>
+    <li><strong>Targets:</strong> interactive controls are at least 44 px tall via <code>--size-target</code>.</li>
+    <li><strong>Not color alone:</strong> errors and success add an icon and a word; links stay underlined.</li>
+    <li><strong>Motion:</strong> only <code>transform</code> transitions under 200 ms, switched off with <code>prefers-reduced-motion</code>.</li>
+    <li><strong>Markup:</strong> real <code>button</code>, <code>a</code>, <code>label</code>, <code>fieldset</code> and <code>th scope</code>; no div buttons.</li>
+  </ul>
+
+  <h3>Do and don't</h3>
+  <div class="dd">
+    <div class="box do">
+      <h3 style="margin-top:0"><span aria-hidden="true">✓</span> Do</h3>
+      <ul>
+        <li>Reference tokens: <code>color: var(--color-text)</code>.</li>
+        <li>Show one primary button per view and pair it with a secondary action.</li>
+        <li>Put a visible label above every field and explain errors in plain words.</li>
+        <li>Test new colors against surface and surface-2 in both modes.</li>
+      </ul>
+    </div>
+    <div class="box dont">
+      <h3 style="margin-top:0"><span aria-hidden="true">✗</span> Don't</h3>
+      <ul>
+        <li>Hard-code hex values or pixel spacing in components.</li>
+        <li>Override dark mode inside a component; change the token instead.</li>
+        <li>Use placeholder text instead of a label.</li>
+        <li>Remove the focus outline or signal state with color alone.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Tokens &amp; Components: The Living Style Guide · Built with the studio's Design System Builder skill. This page uses its own tokens, with no external requests.</p>
+  </div>
+</footer>
+</body>
+</html>

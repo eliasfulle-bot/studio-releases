@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokens &amp; Components: The Living Style Guide</title>
+<meta name="description" content="A living design system: tokens as CSS custom properties and a component library documented in every state.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0A0E1F;--mist:#E6E9F2;--white:#fff;--signal:#FF4F1F;--volt:#7DF9C4}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--night);color:var(--white);overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;line-height:.95;letter-spacing:-.03em}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rc,var(--signal));outline-offset:3px}
+.light{--rc:var(--night)}
+.skip{position:absolute;left:8px;top:-60px;background:var(--signal);color:var(--night);padding:8px 16px;z-index:20;font-weight:600}
+.skip:focus{top:8px}
+header.top{position:sticky;top:0;z-index:10;background:var(--night);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid #2a3150}
+header.top .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-decoration:none;font-size:1.125rem;letter-spacing:-.02em}
+header.top nav{display:flex;gap:24px;flex-wrap:wrap}
+header.top nav a{font-size:.9375rem;text-decoration:none;position:relative;padding:4px 0}
+header.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+header.top nav a:hover::after{transform:scaleX(1)}
+section{scroll-margin-top:72px;position:relative;padding:128px 24px}
+.wrap{max-width:1200px;margin:0 auto;position:relative}
+.below{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.prose{max-width:65ch}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.875rem;font-weight:600;color:var(--signal);margin-bottom:16px}
+h2{font-size:clamp(2.5rem,6vw,5rem);margin-bottom:24px}
+h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px}
+p+p{margin-top:16px}
+/* hero */
+.hero{min-height:100vh;padding-top:96px;overflow:hidden;display:flex;align-items:center}
+.hero h1{font-size:clamp(3.5rem,10.5vw,9.5rem);line-height:.9;letter-spacing:-.04em;position:relative;z-index:2}
+.hero h1 em{font-style:normal;color:var(--signal);display:block;margin-left:clamp(0px,6vw,96px)}
+.hero .lede{font-size:1.375rem;max-width:34ch;margin:32px 0;position:relative;z-index:2}
+.hero .layer{position:absolute;pointer-events:none}
+.rings{right:-18vw;top:-8vh;width:min(900px,95vw);height:min(900px,95vw);z-index:1}
+.tile{left:52%;bottom:6vh;width:200px;height:200px;background:var(--volt);transform:rotate(14deg);z-index:1}
+.bar{left:-40px;bottom:12vh;width:340px;height:28px;background:var(--signal);z-index:1}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 28px;border:2px solid transparent;background:var(--signal);color:var(--night);font:600 1.0625rem "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn::after{content:"";position:absolute;inset:0;box-shadow:0 12px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;z-index:-1}
+.btn:hover,.btn.is-hover{transform:translateY(-4px)}
+.btn:hover::after,.btn.is-hover::after{opacity:1}
+.btn.is-focus{outline:3px solid var(--rc,var(--signal));outline-offset:3px}
+.btn.dark{background:var(--night);color:var(--white)}
+.btn.err{background:var(--white);color:var(--night);border-color:var(--signal)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn:disabled::after{opacity:0}
+.link2{font-weight:600;margin-left:24px;position:relative;z-index:2}
+/* stage */
+.tokens{padding:128px 24px 0}
+.stage{height:420vh;position:relative}
+.stage-in{position:sticky;top:0;height:100vh;overflow:hidden}
+.slabs{position:absolute;left:50%;top:44%;width:min(560px,86vw);height:300px;margin-left:calc(min(560px,86vw)/-2);margin-top:-150px}
+.slabs svg{position:absolute;inset:0;width:100%;height:100%}
+.slab{will-change:transform}
+.caps{position:absolute;left:24px;bottom:32px;width:min(460px,calc(100% - 48px));height:190px}
+.cap{position:absolute;inset:0;background:var(--white);color:var(--night);padding:20px 24px;font-size:1.125rem;line-height:1.45}
+.cap b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;letter-spacing:-.02em;margin-bottom:4px}
+.js .cap{opacity:0;transition:opacity .4s}
+.js .cap.on{opacity:1}
+.stage-h{position:absolute;left:24px;top:48px;max-width:560px;z-index:2}
+.stage-h h2{margin-bottom:0}
+pre{background:var(--white);color:var(--night);padding:24px;overflow-x:auto;font-size:.875rem;line-height:1.6;max-width:100%}
+.tokcode{padding:96px 24px 128px}
+.tiers{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+/* light sections */
+.light{background:var(--mist);color:var(--night)}
+.white{background:var(--white);color:var(--night);--rc:var(--night)}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:48px -24px 48px 0}
+.sw div{min-height:300px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.9375rem;font-weight:600}
+.sw .s1{background:var(--night);color:var(--white);grid-column:span 2}
+.sw .s2{background:var(--mist);border:2px solid var(--night)}
+.sw .s3{background:var(--white);border:2px solid var(--night)}
+.sw .s4{background:var(--signal);color:var(--night)}
+.sw .s5{background:var(--volt);color:var(--night);display:none}
+.sw code{display:block;font-weight:400}
+table{border-collapse:collapse;width:100%;max-width:880px}
+caption{text-align:left;font-weight:600;padding-bottom:8px}
+th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:2px solid var(--night);font-size:1rem}
+.pass{font-weight:600}
+.ft{background:var(--white);color:var(--night);padding:2px 8px;font-weight:600}
+/* type */
+.scale{margin-top:48px;border-top:2px solid var(--night)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--night);overflow:hidden}
+.row span{white-space:nowrap}
+.row p{margin:0;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.d1{font-size:clamp(2.75rem,10vw,9.5rem)}
+.d2{font-size:clamp(2.25rem,7vw,6.5rem)}
+/* components */
+.comp{display:grid;grid-template-columns:4fr 8fr;gap:32px;padding:40px 0;border-top:2px solid var(--night)}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+.st>.mono{display:block;margin-bottom:12px;font-weight:600}
+.fld label{display:block;font-weight:600;margin-bottom:4px}
+.fld input[type=text]{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--night);background:var(--white);color:var(--night);font:inherit;position:relative;transition:transform .2s}
+.fld{position:relative}
+.fld:hover:not(.dis) input,.fld.is-hover input{transform:translateY(-4px)}
+.fld.is-focus input{outline:3px solid var(--night);outline-offset:3px}
+.fld.dis{opacity:.55}
+.fld.bad input{border-color:var(--signal);box-shadow:inset 6px 0 0 var(--signal)}
+.msg{font-size:.875rem;margin-top:8px;font-weight:600}
+.chk{display:flex;gap:12px;align-items:center;font-weight:600;min-height:48px;transition:transform .2s}
+.chk:hover:not(.dis),.chk.is-hover{transform:translateY(-4px)}
+.chk input{appearance:none;width:28px;height:28px;border:2px solid var(--night);background:var(--white);display:grid;place-content:center;margin:0;flex:none}
+.chk input::before{content:"";width:14px;height:14px;background:var(--night);transform:scale(0);transition:transform .15s}
+.chk input:checked::before{transform:scale(1)}
+.chk.is-focus input{outline:3px solid var(--night);outline-offset:3px}
+.chk.dis{opacity:.55}
+.chk.bad input{border-color:var(--signal);box-shadow:0 0 0 3px var(--signal)}
+/* a11y */
+.night{background:var(--night)}
+.notes{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.notes ol{padding:0;list-style:none;counter-reset:n}
+.notes li{counter-increment:n;padding:0 0 24px 64px;position:relative;max-width:60ch}
+.notes li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:-4px;font:800 2rem "Bricolage Grotesque",sans-serif;color:var(--signal)}
+.notes li b{display:block;font-size:1.125rem}
+/* usage */
+.use{background:var(--signal);color:var(--night);--rc:var(--night)}
+.dd{display:grid;grid-template-columns:8fr 4fr;gap:48px;margin:40px 0}
+.dd ul{padding-left:24px}
+.dd li{margin-bottom:8px}
+.do{border-left:8px solid var(--night);padding-left:24px}
+.dont{background:var(--night);color:var(--white);padding:24px}
+.dont ul{padding-left:20px}
+.bigcta{font-size:1.25rem;min-height:64px;padding:16px 40px}
+footer{background:var(--night);padding:48px 24px;font-size:.9375rem}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@supports (animation-timeline:scroll()){
+ .hero .layer{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+ .rings{--d:-120px}.tile{--d:-260px}.bar{--d:90px}
+ @keyframes drift{to{transform:translateY(var(--d)) rotate(var(--r,0deg))}}
+ .tile{--r:14deg}
+}
+@media(max-width:800px){
+ header.top nav{display:none}
+ .tiers,.comp,.notes,.dd{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr;gap:4px}
+ .sw{grid-template-columns:1fr 1fr;margin-right:0}.sw .s1{grid-column:span 2}.sw div{min-height:160px}
+ .tile{width:120px;height:120px}
+ section{padding:96px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero .layer{animation:none!important}
+ .js .reveal{opacity:1;transform:none;transition:none}
+ .stage{height:auto}.stage-in{position:static;height:auto;padding:200px 0 24px}
+ .stage-h{position:static;padding:0 24px}
+ .slabs{position:relative;left:auto;top:auto;margin:48px auto}
+ .caps{position:static;height:auto;display:grid;gap:16px;margin:0 24px;width:auto}
+ .cap{position:static}.js .cap{opacity:1}
+ .slab{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="logo" href="#hero">Living Style Guide</a>
+<nav aria-label="Sections">
+<a href="#tokens">Tokens</a><a href="#color">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#a11y">Accessibility</a><a href="#usage">Usage</a>
+</nav>
+</header>
+<main id="main">
+
+<section class="hero" id="hero">
+<svg class="layer rings" data-s="x" viewBox="0 0 900 900" fill="none" stroke="#FF4F1F" stroke-width="2" aria-hidden="true">
+<circle cx="450" cy="450" r="440"/><circle cx="450" cy="450" r="350"/><circle cx="450" cy="450" r="260"/><circle cx="450" cy="450" r="170"/><circle cx="450" cy="450" r="80" fill="#FF4F1F"/>
+<path d="M450 0V900M0 450H900" stroke="#2a3150"/>
+</svg>
+<div class="layer tile" aria-hidden="true"></div>
+<div class="layer bar" aria-hidden="true"></div>
+<div class="wrap">
+<h1>Every pixel,<em>a promise.</em></h1>
+<p class="lede">One set of tokens and components, documented in every state, so your team ships interfaces that stay consistent and accessible.</p>
+<a class="btn" href="#tokens">Explore the tokens</a><a class="link2" href="#components">Jump to components</a>
+</div>
+</section>
+
+<section class="tokens" id="tokens" aria-labelledby="tk-h" style="padding-bottom:0">
+<div class="stage" id="stage">
+<div class="stage-in">
+<div class="stage-h"><p class="eyebrow">Token overview</p><h2 id="tk-h">Three layers, one source of truth.</h2></div>
+<div class="slabs" aria-hidden="true">
+<svg class="slab" data-i="2" viewBox="0 0 400 300"><polygon points="200,150 380,240 200,330 20,240" fill="#E6E9F2" transform="translate(0,-30)"/><polygon points="20,240 200,330 200,350 20,260" fill="#7a8199" transform="translate(0,-30)"/><polygon points="380,240 200,330 200,350 380,260" fill="#4a5170" transform="translate(0,-30)"/><g fill="#0A0E1F" transform="translate(0,-30)"><polygon points="170,240 200,225 230,240 200,255"/><polygon points="230,265 260,250 290,265 260,280"/></g></svg>
+<svg class="slab" data-i="1" viewBox="0 0 400 300"><polygon points="200,100 380,190 200,280 20,190" fill="#fff" transform="translate(0,-30)"/><polygon points="20,190 200,280 200,300 20,210" fill="#9aa1b8" transform="translate(0,-30)"/><polygon points="380,190 200,280 200,300 380,210" fill="#5c6483" transform="translate(0,-30)"/><path d="M120 190L200 150L280 190" stroke="#0A0E1F" stroke-width="3" fill="none" transform="translate(0,-30)"/></svg>
+<svg class="slab" data-i="0" viewBox="0 0 400 300"><polygon points="200,50 380,140 200,230 20,140" fill="#FF4F1F" transform="translate(0,-30)"/><polygon points="20,140 200,230 200,250 20,160" fill="#b53210" transform="translate(0,-30)"/><polygon points="380,140 200,230 200,250 380,160" fill="#8a2208" transform="translate(0,-30)"/><circle cx="200" cy="140" r="26" fill="#0A0E1F" transform="translate(0,-30)"/></svg>
+</div>
+<div class="caps" role="group" aria-label="Token layers">
+<div class="cap on"><b>1. Primitives</b>Raw values: five colours, one type ratio, an 8px spacing step. Nothing else.</div>
+<div class="cap"><b>2. Semantic tokens</b>Names with intent, like surface, ink and accent. Themes swap here.</div>
+<div class="cap"><b>3. Components</b>Buttons, fields and checks consume semantic tokens only, never raw values.</div>
+</div>
+</div>
+</div>
+<div class="tokcode night" style="margin:0 -24px;padding:96px 24px 128px">
+<div class="wrap tiers">
+<div class="reveal">
+<h3>The tokens, as shipped</h3>
+<pre><code>:root {
+  --night:  #0A0E1F; /* dominant surface / ink */
+  --mist:   #E6E9F2; /* secondary surface */
+  --white:  #FFFFFF; /* raised surface, text on night */
+  --signal: #FF4F1F; /* accent: actions, errors */
+  --volt:   #7DF9C4; /* highlight: decoration only */
+}
+/* spacing: 8 · 16 · 24 · 32 · 48 · 64 · 128 */
+/* type:    14 · 16 · 20 · 25 · 31 · 39 · 49 · 61 */
+/* motion:  transform + opacity, 200–600ms */</code></pre>
+</div>
+<div class="prose reveal">
+<p>Colour lives in five custom properties split roughly 60/30/10: dark, light, and a sharp accent. Everything else, from spacing to type, is a step on a scale rather than a one-off number.</p>
+<p>Change a token once and every component that reads it follows. That is the whole point of the system.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="light below" id="color" aria-labelledby="c-h">
+<div class="wrap">
+<p class="eyebrow" style="color:var(--night)">Colour and contrast</p>
+<h2 id="c-h">Hard contrast. No wash.</h2>
+<p class="prose">Every text pairing below was measured against WCAG 2.2 AA. Signal orange is bright, so we use it as a fill with night text, not as small text on light surfaces.</p>
+<div class="sw" role="list">
+<div class="s1" role="listitem">Night<code>--night #0A0E1F</code>60% · dominant</div>
+<div class="s2" role="listitem">Mist<code>--mist #E6E9F2</code>30% · second</div>
+<div class="s3" role="listitem">White<code>--white #FFFFFF</code>raised</div>
+<div class="s4" role="listitem">Signal<code>--signal #FF4F1F</code>10% · accent</div>
+</div>
+<table>
+<caption>Measured contrast ratios</caption>
+<thead><tr><th scope="col">Text on surface</th><th scope="col">Ratio</th><th scope="col">Use for</th></tr></thead>
+<tbody>
+<tr><td>White on Night</td><td class="pass">19.4 : 1 · AAA</td><td>Body text, headings</td></tr>
+<tr><td>Night on Mist</td><td class="pass">15.9 : 1 · AAA</td><td>Body text on light</td></tr>
+<tr><td>Night on Signal</td><td class="pass">5.9 : 1 · AA</td><td>Buttons, banners</td></tr>
+<tr><td>Signal on Night</td><td class="pass">5.9 : 1 · AA</td><td>Links, labels on dark</td></tr>
+<tr><td>Signal on Mist</td><td>2.7 : 1 · fails</td><td>Decoration only, with a second cue</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="white below" id="type" aria-labelledby="t-h">
+<div class="wrap">
+<p class="prose"><span class="mono" style="font-weight:600">Typography scale · ratio 1.25</span></p>
+<h2 id="t-h" class="d2" style="margin:16px 0 0">Bricolage speaks. Plex explains.</h2>
+<div class="scale" role="list">
+<div class="row" role="listitem"><span class="mono">--step-7 · 61px+</span><p class="disp d1">Aa Tokens</p></div>
+<div class="row" role="listitem"><span class="mono">--step-6 · 61px</span><p class="disp" style="font-size:3.8rem">Intent over value</p></div>
+<div class="row" role="listitem"><span class="mono">--step-5 · 49px</span><p class="disp" style="font-size:3.06rem">Name it once, use it everywhere</p></div>
+<div class="row" role="listitem"><span class="mono">--step-4 · 39px</span><p class="disp" style="font-size:2.44rem">Scales are shared agreements</p></div>
+<div class="row" role="listitem"><span class="mono">--step-3 · 31px</span><p class="disp" style="font-size:1.95rem">Headings keep a strict order</p></div>
+<div class="row" role="listitem"><span class="mono">--step-2 · 25px</span><p style="font-size:1.56rem;letter-spacing:-.01em">Lead text frames what follows.</p></div>
+<div class="row" role="listitem"><span class="mono">--step-1 · 20px</span><p style="font-size:1.25rem">Large body copy for introductions and captions.</p></div>
+<div class="row" role="listitem"><span class="mono">--step-0 · 16px</span><p style="font-size:1rem;white-space:normal;line-height:1.6;letter-spacing:0">Body text runs at 16px with a 1.6 line height, capped near 65 characters per line.</p></div>
+<div class="row" role="listitem"><span class="mono">--step--1 · 14px</span><p style="font-size:.875rem;letter-spacing:0">Minimum size: labels, captions and legal text. Nothing goes smaller.</p></div>
+</div>
+</div>
+</section>
+
+<section class="light below" id="components" aria-labelledby="k-h">
+<div class="wrap">
+<p class="eyebrow" style="color:var(--night)">Components with states</p>
+<h2 id="k-h">Five states. Zero surprises.</h2>
+<p class="prose" style="margin-bottom:48px">Each component is shown as default, hover, focus, disabled and error. The default column is live, so hover it or press Tab to try it. Hover lifts by 4px, and focus is a 3px ring.</p>
+
+<div class="comp">
+<div><h3>Button</h3><p>Primary action. Error uses an outline and an icon, never colour alone.</p></div>
+<div class="states">
+<div class="st"><span class="mono">Default</span><button class="btn dark" type="button">Save changes</button></div>
+<div class="st"><span class="mono">Hover</span><button class="btn dark is-hover" type="button" tabindex="-1">Save changes</button></div>
+<div class="st"><span class="mono">Focus</span><button class="btn dark is-focus" type="button" tabindex="-1">Save changes</button></div>
+<div class="st"><span class="mono">Disabled</span><button class="btn dark" type="button" disabled>Save changes</button></div>
+<div class="st"><span class="mono">Error</span><button class="btn err" type="button"><span aria-hidden="true">⚠</span> Retry save</button></div>
+</div>
+</div>
+
+<div class="comp">
+<div><h3>Text field</h3><p>Visible label, 2px border and a message that explains how to fix the problem.</p></div>
+<div class="states">
+<div class="st fld"><span class="mono">Default</span><label for="f1">Email</label><input id="f1" type="text" placeholder="name@studio.com"></div>
+<div class="st fld is-hover"><span class="mono">Hover</span><label for="f2">Email</label><input id="f2" type="text" placeholder="name@studio.com" tabindex="-1"></div>
+<div class="st fld is-focus"><span class="mono">Focus</span><label for="f3">Email</label><input id="f3" type="text" placeholder="name@studio.com" tabindex="-1"></div>
+<div class="st fld dis"><span class="mono">Disabled</span><label for="f4">Email</label><input id="f4" type="text" value="locked@studio.com" disabled></div>
+<div class="st fld bad"><span class="mono">Error</span><label for="f5">Email</label><input id="f5" type="text" value="name@" aria-invalid="true" aria-describedby="m5"><p class="msg" id="m5"><span aria-hidden="true">⚠</span> Add a domain, like name@studio.com.</p></div>
+</div>
+</div>
+
+<div class="comp">
+<div><h3>Checkbox</h3><p>A 28px target with a filled square that scales in, so state shows as shape and not only as colour.</p></div>
+<div class="states">
+<div class="st"><span class="mono">Default</span><label class="chk"><input type="checkbox"> Send updates</label></div>
+<div class="st"><span class="mono">Hover</span><label class="chk is-hover"><input type="checkbox" tabindex="-1" checked> Send updates</label></div>
+<div class="st"><span class="mono">Focus</span><label class="chk is-focus"><input type="checkbox" tabindex="-1"> Send updates</label></div>
+<div class="st"><span class="mono">Disabled</span><label class="chk dis"><input type="checkbox" disabled> Send updates</label></div>
+<div class="st"><span class="mono">Error</span><label class="chk bad"><input type="checkbox" aria-invalid="true" aria-describedby="m6"> Accept terms</label><p class="msg" id="m6"><span aria-hidden="true">⚠</span> Required to continue.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="night below" id="a11y" aria-labelledby="a-h">
+<div class="wrap notes">
+<div class="reveal">
+<p class="eyebrow">Accessibility notes</p>
+<h2 id="a-h" style="font-size:clamp(2.25rem,4.5vw,3.75rem)">Quiet by design.</h2>
+<p>Accessibility is built into the tokens, so you don't have to remember it component by component.</p>
+</div>
+<ol>
+<li class="reveal"><b>Contrast is part of the token.</b>Pairings are fixed at AA or better. Text never sits on an untested surface.</li>
+<li class="reveal"><b>Focus is always visible.</b>A 3px ring with a 3px offset, in whichever colour passes on that surface.</li>
+<li class="reveal"><b>State never relies on colour alone.</b>Errors add an icon, a message and a heavier border.</li>
+<li class="reveal"><b>Targets start at 48px.</b>Buttons and fields are at least 48px tall. Checkboxes are 28px inside a 48px row.</li>
+<li class="reveal"><b>Motion respects people.</b>With reduced motion on, parallax stops and every caption stays readable.</li>
+</ol>
+</div>
+</section>
+
+<section class="use below" id="usage" aria-labelledby="u-h">
+<div class="wrap">
+<p class="eyebrow" style="color:var(--night)">Usage guidelines</p>
+<h2 id="u-h" style="font-size:clamp(2.5rem,7vw,6rem)">Use the system. Don't fork it.</h2>
+<div class="dd">
+<div class="do"><h3>Do</h3>
+<ul>
+<li>Reference semantic tokens in components, never hex values.</li>
+<li>Keep one primary action per view, in Signal.</li>
+<li>Show hover, focus, disabled and error states before you ship.</li>
+<li>Animate transform and opacity only.</li>
+</ul></div>
+<div class="dont"><h3>Don't</h3>
+<ul>
+<li>Add a sixth colour to fix one screen.</li>
+<li>Use Signal text on Mist.</li>
+<li>Remove focus outlines.</li>
+<li>Go below 14px.</li>
+</ul></div>
+</div>
+<button class="btn dark bigcta" type="button" id="copy">Copy the starter tokens</button>
+<span class="mono" id="copied" role="status" style="margin-left:16px;font-weight:600"></span>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p>Tokens &amp; Components: The Living Style Guide. Built as one file with no libraries.</p></div></footer>
+
+<script>
+(function(){
+var d=document,root=d.documentElement;root.classList.add('js');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reveal */
+var rv=d.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+ rv.forEach(function(r){io.observe(r)});
+}else rv.forEach(function(r){r.classList.add('in')});
+/* stage */
+var stage=d.getElementById('stage'),slabs=[].slice.call(d.querySelectorAll('.slab')),caps=[].slice.call(d.querySelectorAll('.cap')),cur=0,ticking=false;
+function frame(){
+ ticking=false;
+ if(rm)return;
+ var r=stage.getBoundingClientRect(),vh=innerHeight;
+ var p=Math.max(0,Math.min(1,-r.top/(r.height-vh)));
+ var k=Math.min(1,p*1.6);
+ slabs.forEach(function(s,i){s.style.transform='translate3d(0,'+((i-1)*-70*k).toFixed(1)+'px,0)'});
+ var n=Math.min(2,Math.floor(p*3));
+ if(n!==cur){caps[cur].classList.remove('on');caps[n].classList.add('on');cur=n}
+}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+/* copy */
+var b=d.getElementById('copy');
+b.addEventListener('click',function(){
+ var t=':root{--night:#0A0E1F;--mist:#E6E9F2;--white:#FFFFFF;--signal:#FF4F1F;--volt:#7DF9C4}';
+ var m=d.getElementById('copied');
+ function ok(){m.textContent='Copied to clipboard'}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){m.textContent='Copy blocked: select the code in Token overview'});
+ else m.textContent='Select the code in Token overview to copy';
+});
+})();
+</script>
+</body>
+</html>
