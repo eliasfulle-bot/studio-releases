@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Depth of Field – Design System Builder</title>
+<style>
+:root{
+  /* color: light */
+  --color-surface:#F4F1EC;
+  --color-surface-raised:#FFFFFF;
+  --color-text:#1B2330;
+  --color-text-muted:#4A5565;
+  --color-accent:#1F5C7A;
+  --color-on-accent:#FFFFFF;
+  --color-accent-hover:#174A63;
+  --color-accent-tint:#DCEAF1;
+  --color-success:#1E6B45;
+  --color-error:#A3302A;
+  --color-disabled-bg:#E4E0D8;
+  --color-disabled-text:#5F6B7A;
+  --color-line:#D3CEC4;
+  --color-focus:#1F5C7A;
+  --color-shadow:rgba(27,35,48,.16);
+
+  /* type */
+  --font-display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --font-text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --text-xs:clamp(.8rem,.78rem + .1vw,.84rem);
+  --text-base:clamp(1rem,.96rem + .2vw,1.06rem);
+  --text-lg:clamp(1.25rem,1.18rem + .35vw,1.33rem);
+  --text-xl:clamp(1.4rem,1.25rem + .7vw,1.563rem);
+  --text-2xl:clamp(1.56rem,1.3rem + 1.2vw,1.953rem);
+  --text-3xl:clamp(1.95rem,1.5rem + 2vw,2.441rem);
+  --text-4xl:clamp(2.44rem,1.9rem + 2.4vw,3.052rem);
+
+  /* space */
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+  --space-5:1.5rem;--space-6:2rem;--space-7:3rem;--space-8:4rem;
+
+  /* radius, stroke, elevation, motion */
+  --radius-sm:.25rem;--radius-md:.5rem;--radius-lg:1rem;--radius-pill:999px;
+  --stroke-1:1px;--stroke-2:2px;
+  --focus-width:3px;--focus-offset:2px;
+  --shadow-1:0 1px 2px var(--color-shadow);
+  --shadow-2:0 4px 12px var(--color-shadow);
+  --shadow-3:0 12px 32px var(--color-shadow);
+  --shadow-inset:inset 0 2px 4px var(--color-shadow);
+  --duration:120ms;
+  --ease:cubic-bezier(.2,.6,.2,1);
+
+  /* layout and depth */
+  --container:72rem;
+  --measure:42rem;
+  --measure-sm:24rem;
+  --stage-height:22rem;
+  --stage-height-sm:15rem;
+  --drift-back:var(--space-3);
+  --drift-mid:var(--space-5);
+  --drift-fore:var(--space-7);
+  --opacity-mid:.22;
+  --opacity-fore:.5;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --color-surface:#0F1620;
+    --color-surface-raised:#18222F;
+    --color-text:#E8E4DC;
+    --color-text-muted:#A9B3C0;
+    --color-accent:#7DB8D6;
+    --color-on-accent:#0F1620;
+    --color-accent-hover:#A6D0E6;
+    --color-accent-tint:#1D3344;
+    --color-success:#6FCB97;
+    --color-error:#FF9B90;
+    --color-disabled-bg:#222C3A;
+    --color-disabled-text:#8A95A3;
+    --color-line:#2B3747;
+    --color-focus:#7DB8D6;
+    --color-shadow:rgba(0,0,0,.5);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-surface);color:var(--color-text);font-family:var(--font-text);font-size:var(--text-base);line-height:1.6}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.2;margin:0 0 var(--space-3);font-weight:700}
+h1{font-size:var(--text-4xl)}
+h2{font-size:var(--text-3xl)}
+h3{font-size:var(--text-xl);margin-block-start:var(--space-6)}
+h4{font-size:var(--text-lg)}
+p{margin:0 0 var(--space-4);max-inline-size:var(--measure)}
+code{font-family:var(--font-text);font-size:var(--text-xs);font-weight:600;background:var(--color-accent-tint);color:var(--color-text);padding:0 var(--space-2);border-radius:var(--radius-sm);white-space:nowrap}
+a{color:var(--color-accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:var(--stroke-1)}
+a:hover,a.is-hover{color:var(--color-accent-hover);text-decoration-thickness:var(--stroke-2)}
+a:active,a.is-active{color:var(--color-text)}
+:focus-visible,.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+.wrap{max-inline-size:var(--container);margin-inline:auto;padding-inline:var(--space-4)}
+.skip{position:absolute;inset-inline-start:var(--space-4);inset-block-start:calc(var(--space-8) * -2);background:var(--color-accent);color:var(--color-on-accent);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);z-index:20}
+.skip:focus{inset-block-start:var(--space-2)}
+
+header.hero{padding-block:var(--space-7) var(--space-6)}
+.eyebrow{font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);margin-block-end:var(--space-2)}
+.lede{font-size:var(--text-lg);color:var(--color-text);max-inline-size:var(--measure)}
+nav.main-nav{position:sticky;inset-block-start:0;z-index:10;background:var(--color-surface);border-block:var(--stroke-1) solid var(--color-line)}
+nav ul{list-style:none;margin:0;padding:var(--space-2) 0;display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3)}
+nav a{display:inline-block;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);text-decoration:none;color:var(--color-text);font-weight:600;font-size:var(--text-xs)}
+nav a:hover{background:var(--color-accent-tint);color:var(--color-text)}
+main section{padding-block:var(--space-7);border-block-start:var(--stroke-1) solid var(--color-line);scroll-margin-block-start:var(--space-8)}
+main section:first-child{border-block-start:0}
+.note,.tokens{font-size:var(--text-xs);color:var(--color-text-muted);max-inline-size:var(--measure);margin-block-end:var(--space-2)}
+.note strong{color:var(--color-text)}
+
+.card{background:var(--color-surface-raised);border:var(--stroke-1) solid var(--color-line);border-radius:var(--radius-md);padding:var(--space-5);box-shadow:var(--shadow-1)}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:var(--space-4);margin-block:var(--space-4)}
+.states--wide{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.state{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);background:var(--color-surface-raised);border:var(--stroke-1) solid var(--color-line);border-radius:var(--radius-md);padding:var(--space-4)}
+.state-name{font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.state .field{inline-size:100%}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:var(--stroke-1) solid var(--color-line);border-radius:var(--radius-md);background:var(--color-surface-raised)}
+table{border-collapse:collapse;inline-size:100%;font-size:var(--text-xs)}
+caption{text-align:start;padding:var(--space-3) var(--space-4);font-weight:700;color:var(--color-text-muted)}
+th,td{padding:var(--space-3) var(--space-4);text-align:start;vertical-align:middle;border-block-start:var(--stroke-1) solid var(--color-line)}
+thead th{background:var(--color-accent-tint);color:var(--color-text)}
+tbody tr:hover,tbody tr:focus-within{background:var(--color-accent-tint)}
+.sw{display:block;inline-size:var(--space-7);block-size:var(--space-6);border-radius:var(--radius-sm);border:var(--stroke-1) solid var(--color-text-muted)}
+
+/* type + space + radius + elevation docs */
+.scale{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.scale li{display:grid;grid-template-columns:9rem 1fr;gap:var(--space-4);align-items:baseline;border-block-end:var(--stroke-1) solid var(--color-line);padding-block-end:var(--space-3)}
+.scale .d{font-family:var(--font-display)}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}
+.bars li{display:grid;grid-template-columns:9rem 1fr 5rem;gap:var(--space-4);align-items:center;font-size:var(--text-xs)}
+.bar{display:block;block-size:var(--space-3);background:var(--color-accent);border-radius:var(--radius-sm)}
+.demo-row{display:flex;flex-wrap:wrap;gap:var(--space-5);margin-block:var(--space-4)}
+.demo{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);font-size:var(--text-xs)}
+.demo span.box{display:block;inline-size:var(--space-8);block-size:var(--space-8);background:var(--color-accent-tint);border:var(--stroke-2) solid var(--color-accent)}
+.demo span.lift{display:block;inline-size:var(--space-8);block-size:var(--space-8);background:var(--color-surface-raised);border-radius:var(--radius-md)}
+
+/* buttons */
+.btn{font:inherit;font-weight:600;min-block-size:var(--space-7);padding-inline:var(--space-5);border:var(--stroke-2) solid var(--color-accent);border-radius:var(--radius-md);background:var(--color-accent);color:var(--color-on-accent);cursor:pointer;transition:transform var(--duration) var(--ease)}
+.btn:hover,.btn.is-hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover);transform:translateY(calc(var(--space-1) * -.5));box-shadow:var(--shadow-2)}
+.btn:active,.btn.is-active{background:var(--color-accent-hover);border-color:var(--color-accent-hover);transform:scale(.97);box-shadow:var(--shadow-inset)}
+.btn--secondary{background:transparent;color:var(--color-accent)}
+.btn--secondary:hover,.btn--secondary.is-hover{background:var(--color-accent-tint);color:var(--color-accent);border-color:var(--color-accent-hover)}
+.btn--secondary:active,.btn--secondary.is-active{background:var(--color-accent-tint);color:var(--color-accent-hover);border-color:var(--color-accent-hover)}
+.btn:disabled,.btn--secondary:disabled{background:var(--color-disabled-bg);border-color:var(--color-disabled-bg);color:var(--color-disabled-text);cursor:not-allowed;transform:none;box-shadow:none}
+
+/* fields */
+.field{display:grid;gap:var(--space-2)}
+label,legend{font-weight:600}
+.hint{font-size:var(--text-xs);color:var(--color-text-muted)}
+.input{font:inherit;color:var(--color-text);background:var(--color-surface-raised);border:var(--stroke-2) solid var(--color-text-muted);border-radius:var(--radius-sm);padding:var(--space-2) var(--space-3);min-block-size:var(--space-7);inline-size:100%}
+.input::placeholder{color:var(--color-text-muted);opacity:1}
+.input:hover,.input.is-hover{border-color:var(--color-accent)}
+.input:focus-visible,.input.is-focus{border-color:var(--color-accent)}
+.input.is-success{border-color:var(--color-success)}
+.input[aria-invalid="true"]{border-color:var(--color-error)}
+.input:disabled{background:var(--color-disabled-bg);color:var(--color-disabled-text);border-color:var(--color-line);cursor:not-allowed}
+.input:disabled::placeholder{color:var(--color-disabled-text)}
+.msg{font-size:var(--text-xs);font-weight:600;margin:0}
+.msg--error{color:var(--color-error)}
+.msg--success{color:var(--color-success)}
+fieldset{border:var(--stroke-1) solid var(--color-line);border-radius:var(--radius-md);padding:var(--space-4);margin:0;display:grid;gap:var(--space-2)}
+.opt{display:flex;align-items:center;gap:var(--space-2);font-weight:400}
+.opt input{inline-size:var(--space-5);block-size:var(--space-5);accent-color:var(--color-accent);margin:0}
+.opt input:disabled+span{color:var(--color-disabled-text)}
+.form{display:grid;gap:var(--space-4);max-inline-size:var(--measure)}
+
+/* alerts */
+.alert{background:var(--color-surface-raised);border:var(--stroke-1) solid var(--color-line);border-inline-start:var(--space-2) solid var(--color-accent);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:var(--text-xs);inline-size:100%}
+.alert p{margin:0}
+.alert b{display:block}
+.alert--success{border-inline-start-color:var(--color-success)}
+.alert--success b{color:var(--color-success)}
+.alert--error{border-inline-start-color:var(--color-error)}
+.alert--error b{color:var(--color-error)}
+.alert--info b{color:var(--color-accent)}
+
+/* depth stage */
+.stage{position:relative;overflow:hidden;isolation:isolate;min-block-size:var(--stage-height-sm);inline-size:100%;padding:var(--space-4);background:var(--color-surface-raised);border:var(--stroke-1) solid var(--color-line);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);view-timeline:--stage block}
+.stage--hero{min-block-size:var(--stage-height)}
+.cap{position:relative;z-index:1;max-inline-size:var(--measure-sm);background:var(--color-surface-raised);color:var(--color-text);border:var(--stroke-1) solid var(--color-line);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);box-shadow:var(--shadow-1);font-size:var(--text-xs);margin:0}
+.cap strong{display:block;font-size:var(--text-base)}
+.layer{position:absolute;pointer-events:none;--drift:0rem}
+.l-back{inline-size:38%;aspect-ratio:1;border-radius:50%;inset-block-start:6%;inset-inline-end:8%;background:var(--color-accent-tint);--drift:var(--drift-back)}
+.l-mid{inset-inline:-10%;inset-block-end:-30%;block-size:55%;border-radius:50%;background:var(--color-accent);opacity:var(--opacity-mid);--drift:var(--drift-mid)}
+.l-fore{inset-inline:28% -15%;inset-block-end:-45%;block-size:60%;border-radius:50%;background:var(--color-accent);opacity:var(--opacity-fore);--drift:var(--drift-fore)}
+@keyframes drift{from{transform:translateY(var(--drift))}to{transform:translateY(calc(var(--drift) * -1))}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .layer{animation:drift linear both;animation-timeline:--stage;animation-range:cover}
+    .stage--hero .layer{animation-timeline:scroll(root);animation-range:0 100vh}
+    .stage.is-static .layer{animation:none}
+  }
+}
+.steps{list-style:none;margin:var(--space-4) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--space-4)}
+.steps li{margin:0}
+.steps .num{font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent)}
+.steps p{font-size:var(--text-xs);margin:0}
+
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:var(--space-4)}
+.dd ul{margin:0;padding-inline-start:var(--space-5);display:grid;gap:var(--space-2);font-size:var(--text-xs)}
+.dd h3{margin-block-start:0}
+.dd .do h3{color:var(--color-success)}
+.dd .dont h3{color:var(--color-error)}
+footer{border-block-start:var(--stroke-1) solid var(--color-line);padding-block:var(--space-6);font-size:var(--text-xs);color:var(--color-text-muted)}
+footer p{margin-block-end:var(--space-1)}
+
+@media (max-width:40em){
+  .scale li,.bars li{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tokens">Skip to tokens</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Parallax Web Design department · Release December 2026</p>
+    <h1>Depth of Field</h1>
+    <p class="lede">The studio's Design System Builder: calm, cinematic tokens and components for story pages where foreground, midground and background drift at different speeds while every caption stays readable.</p>
+    <div class="stage stage--hero">
+      <span class="layer l-back" aria-hidden="true"></span>
+      <span class="layer l-mid" aria-hidden="true"></span>
+      <span class="layer l-fore" aria-hidden="true"></span>
+      <p class="cap"><strong>Three layers, three speeds</strong>Scroll the page. The background drifts least, the foreground most. This caption sits on its own opaque surface and never moves.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#buttons">Buttons &amp; links</a></li>
+      <li><a href="#contact">Contact form</a></li>
+      <li><a href="#depth">Depth stage</a></li>
+      <li><a href="#status">Status messages</a></li>
+      <li><a href="#performance">Performance &amp; accessibility</a></li>
+      <li><a href="#usage">Usage</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+<section id="tokens" aria-labelledby="h-tokens">
+  <h2 id="h-tokens">Tokens</h2>
+  <p>Every value in every component below comes from a custom property on <code>:root</code>. Dark mode redefines only the color tokens, so components never change.</p>
+
+  <h3>Color</h3>
+  <p class="note">Five base colors (surface, text, accent, success, error) plus tints. Ratios are WCAG contrast for the stated text pairing, light / dark.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Color tokens table, scrollable">
+  <table>
+    <caption>Color tokens, hex values and text contrast</caption>
+    <thead><tr><th scope="col">Swatch</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Text pairing · contrast light / dark</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:var(--color-surface)"></span></td><th scope="row"><code>--color-surface</code></th><td>#F4F1EC</td><td>#0F1620</td><td>Text on surface · 14.0:1 / 14.3:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-surface-raised)"></span></td><th scope="row"><code>--color-surface-raised</code></th><td>#FFFFFF</td><td>#18222F</td><td>Text on raised · 15.8:1 / 12.7:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-text)"></span></td><th scope="row"><code>--color-text</code></th><td>#1B2330</td><td>#E8E4DC</td><td>Body text, see the two rows above</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-text-muted)"></span></td><th scope="row"><code>--color-text-muted</code></th><td>#4A5565</td><td>#A9B3C0</td><td>On surface 6.7:1 / 8.6:1 · on raised 7.6:1 / 7.6:1 (also placeholder)</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-accent)"></span></td><th scope="row"><code>--color-accent</code></th><td>#1F5C7A</td><td>#7DB8D6</td><td>Links on surface 6.5:1 / 8.4:1 · on raised 7.3:1 / 7.4:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-on-accent)"></span></td><th scope="row"><code>--color-on-accent</code></th><td>#FFFFFF</td><td>#0F1620</td><td>On accent · 7.3:1 / 8.4:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-accent-hover)"></span></td><th scope="row"><code>--color-accent-hover</code></th><td>#174A63</td><td>#A6D0E6</td><td>On-accent text on hover · 9.6:1 / 11.1:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-accent-tint)"></span></td><th scope="row"><code>--color-accent-tint</code></th><td>#DCEAF1</td><td>#1D3344</td><td>Text on tint 12.8:1 / 10.3:1 · accent on tint 6.0:1 / 6.0:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-success)"></span></td><th scope="row"><code>--color-success</code></th><td>#1E6B45</td><td>#6FCB97</td><td>On surface 5.7:1 / 9.2:1 · on raised 6.5:1 / 8.2:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-error)"></span></td><th scope="row"><code>--color-error</code></th><td>#A3302A</td><td>#FF9B90</td><td>On surface 6.2:1 / 8.9:1 · on raised 7.0:1 / 7.9:1</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-disabled-bg)"></span></td><th scope="row"><code>--color-disabled-bg</code></th><td>#E4E0D8</td><td>#222C3A</td><td>Disabled text on it · 4.1:1 / 4.6:1 (exempt, kept above 3:1)</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-disabled-text)"></span></td><th scope="row"><code>--color-disabled-text</code></th><td>#5F6B7A</td><td>#8A95A3</td><td>Paired with disabled-bg, see above</td></tr>
+      <tr><td><span class="sw" style="background:var(--color-line)"></span></td><th scope="row"><code>--color-line</code></th><td>#D3CEC4</td><td>#2B3747</td><td>Decorative dividers only, never carries text</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-block-start:var(--space-3)"><code>--color-focus</code> equals the accent: 6.5:1 on surface and 7.3:1 on raised in light mode, 8.4:1 and 7.4:1 in dark mode. Input borders use <code>--color-text-muted</code>, well above the 3:1 needed for UI boundaries.</p>
+
+  <h3>Type</h3>
+  <p class="note">Modular scale 1.25, fluid with <code>clamp()</code>. Display face is a serif for headings, text face is the system sans.</p>
+  <ul class="scale">
+    <li><code>--text-4xl</code><span class="d" style="font-size:var(--text-4xl)">Depth of Field</span></li>
+    <li><code>--text-3xl</code><span class="d" style="font-size:var(--text-3xl)">Calm and cinematic</span></li>
+    <li><code>--text-2xl</code><span class="d" style="font-size:var(--text-2xl)">One capability per scroll stop</span></li>
+    <li><code>--text-xl</code><span class="d" style="font-size:var(--text-xl)">Captions stay readable throughout</span></li>
+    <li><code>--text-lg</code><span style="font-size:var(--text-lg)">Foreground, midground and background drift apart.</span></li>
+    <li><code>--text-base</code><span style="font-size:var(--text-base)">Body copy at 1 rem, line height 1.6, measure about 68 characters.</span></li>
+    <li><code>--text-xs</code><span style="font-size:var(--text-xs)">Notes, labels and token names at 0.8 rem.</span></li>
+  </ul>
+
+  <h3>Spacing</h3>
+  <p class="note">One scale built on 4 px multiples, eight steps.</p>
+  <ul class="bars">
+    <li><code>--space-1</code><span class="bar" style="inline-size:var(--space-1)"></span>4 px</li>
+    <li><code>--space-2</code><span class="bar" style="inline-size:var(--space-2)"></span>8 px</li>
+    <li><code>--space-3</code><span class="bar" style="inline-size:var(--space-3)"></span>12 px</li>
+    <li><code>--space-4</code><span class="bar" style="inline-size:var(--space-4)"></span>16 px</li>
+    <li><code>--space-5</code><span class="bar" style="inline-size:var(--space-5)"></span>24 px</li>
+    <li><code>--space-6</code><span class="bar" style="inline-size:var(--space-6)"></span>32 px</li>
+    <li><code>--space-7</code><span class="bar" style="inline-size:var(--space-7)"></span>48 px</li>
+    <li><code>--space-8</code><span class="bar" style="inline-size:var(--space-8)"></span>64 px</li>
+  </ul>
+
+  <h3>Radius</h3>
+  <div class="demo-row">
+    <div class="demo"><span class="box" style="border-radius:var(--radius-sm)"></span><code>--radius-sm</code>4 px</div>
+    <div class="demo"><span class="box" style="border-radius:var(--radius-md)"></span><code>--radius-md</code>8 px</div>
+    <div class="demo"><span class="box" style="border-radius:var(--radius-lg)"></span><code>--radius-lg</code>16 px</div>
+    <div class="demo"><span class="box" style="border-radius:var(--radius-pill)"></span><code>--radius-pill</code>full</div>
+  </div>
+
+  <h3>Elevation</h3>
+  <div class="demo-row">
+    <div class="demo"><span class="lift" style="box-shadow:var(--shadow-1)"></span><code>--shadow-1</code>Cards</div>
+    <div class="demo"><span class="lift" style="box-shadow:var(--shadow-2)"></span><code>--shadow-2</code>Hover, stage</div>
+    <div class="demo"><span class="lift" style="box-shadow:var(--shadow-3)"></span><code>--shadow-3</code>Overlays</div>
+  </div>
+
+  <h3>Motion and depth</h3>
+  <p class="note"><code>--duration</code> 120 ms and <code>--ease</code> apply to <code>transform</code> and <code>opacity</code> only. Layer drift is <code>--drift-back</code> 12 px, <code>--drift-mid</code> 24 px and <code>--drift-fore</code> 48 px. Everything is switched off under <code>prefers-reduced-motion: reduce</code>.</p>
+</section>
+
+<section id="buttons" aria-labelledby="h-buttons">
+  <h2 id="h-buttons">Buttons &amp; links</h2>
+  <p>Buttons trigger actions such as sending a brief. Links navigate. The forced hover, active and focus states below mirror the real pseudo-classes, which work without JavaScript.</p>
+  <h3>Primary button</h3>
+  <div class="states">
+    <div class="state"><span class="state-name">Default</span><button class="btn" type="button">Book a review</button></div>
+    <div class="state"><span class="state-name">Hover</span><button class="btn is-hover" type="button">Book a review</button></div>
+    <div class="state"><span class="state-name">Focus-visible</span><button class="btn is-focus" type="button">Book a review</button></div>
+    <div class="state"><span class="state-name">Active</span><button class="btn is-active" type="button">Book a review</button></div>
+    <div class="state"><span class="state-name">Disabled</span><button class="btn" type="button" disabled>Book a review</button></div>
+  </div>
+  <h3>Secondary button</h3>
+  <div class="states">
+    <div class="state"><span class="state-name">Default</span><button class="btn btn--secondary" type="button">See the layers</button></div>
+    <div class="state"><span class="state-name">Hover</span><button class="btn btn--secondary is-hover" type="button">See the layers</button></div>
+    <div class="state"><span class="state-name">Focus-visible</span><button class="btn btn--secondary is-focus" type="button">See the layers</button></div>
+    <div class="state"><span class="state-name">Active</span><button class="btn btn--secondary is-active" type="button">See the layers</button></div>
+    <div class="state"><span class="state-name">Disabled</span><button class="btn btn--secondary" type="button" disabled>See the layers</button></div>
+  </div>
+  <h3>Link</h3>
+  <div class="states">
+    <div class="state"><span class="state-name">Default</span><a href="#depth">Read the layer spec</a></div>
+    <div class="state"><span class="state-name">Hover</span><a class="is-hover" href="#depth">Read the layer spec</a></div>
+    <div class="state"><span class="state-name">Focus-visible</span><a class="is-focus" href="#depth">Read the layer spec</a></div>
+    <div class="state"><span class="state-name">Active</span><a class="is-active" href="#depth">Read the layer spec</a></div>
+  </div>
+  <p class="note"><strong>Use</strong> a primary button once per view for the main action; secondary for supporting actions. <strong>Avoid</strong> buttons for navigation and never style a div as a button. Links stay underlined.</p>
+  <p class="tokens">Tokens: <code>--color-accent</code> <code>--color-accent-hover</code> <code>--color-accent-tint</code> <code>--color-on-accent</code> <code>--color-disabled-bg</code> <code>--color-disabled-text</code> <code>--radius-md</code> <code>--space-5</code> <code>--stroke-2</code> <code>--shadow-2</code> <code>--duration</code></p>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact form</h2>
+  <p>The form for brand teams who want to talk about a parallax story. Every input has a visible label, errors name the problem in text, and groups use <code>fieldset</code> with <code>legend</code>.</p>
+  <h3>Text field states</h3>
+  <div class="states states--wide">
+    <div class="state"><span class="state-name">Default</span><div class="field"><label for="f1">Work email</label><input class="input" id="f1" type="email" placeholder="name@brand.com"></div></div>
+    <div class="state"><span class="state-name">Hover</span><div class="field"><label for="f2">Work email</label><input class="input is-hover" id="f2" type="email" placeholder="name@brand.com"></div></div>
+    <div class="state"><span class="state-name">Focus-visible</span><div class="field"><label for="f3">Work email</label><input class="input is-focus" id="f3" type="email" placeholder="name@brand.com"></div></div>
+    <div class="state"><span class="state-name">Error</span><div class="field"><label for="f4">Work email</label><input class="input" id="f4" type="email" value="ana@brand" aria-invalid="true" aria-describedby="f4m"><p class="msg msg--error" id="f4m">Error: use a full address such as name@brand.com.</p></div></div>
+    <div class="state"><span class="state-name">Success</span><div class="field"><label for="f5">Work email</label><input class="input is-success" id="f5" type="email" value="ana@brand.com" aria-describedby="f5m"><p class="msg msg--success" id="f5m">Success: address looks valid.</p></div></div>
+    <div class="state"><span class="state-name">Disabled</span><div class="field"><label for="f6">Work email</label><input class="input" id="f6" type="email" placeholder="name@brand.com" disabled></div></div>
+  </div>
+  <h3>Composed form</h3>
+  <form class="form card" action="#" onsubmit="event.preventDefault()">
+    <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" type="text" autocomplete="name"></div>
+    <div class="field"><label for="c-mail">Work email</label><input class="input" id="c-mail" name="email" type="email" autocomplete="email" aria-describedby="c-mail-h"><span class="hint" id="c-mail-h">We reply within two working days.</span></div>
+    <fieldset>
+      <legend>Project type</legend>
+      <label class="opt"><input type="radio" name="type" value="hero" checked><span>Hero film with layered scene</span></label>
+      <label class="opt"><input type="radio" name="type" value="story"><span>Product story page</span></label>
+      <label class="opt"><input type="radio" name="type" value="event" disabled><span>Event microsite (unavailable this month)</span></label>
+    </fieldset>
+    <div class="field"><label for="c-brief">Project brief</label><textarea class="input" id="c-brief" name="brief" rows="4" placeholder="Mood, audience and the one thing each scroll stop should show"></textarea></div>
+    <div><button class="btn" type="submit">Send brief</button></div>
+  </form>
+  <p class="note" style="margin-block-start:var(--space-3)"><strong>Use</strong> for short, human enquiries. <strong>Avoid</strong> placeholder-only labels and color-only error cues.</p>
+  <p class="tokens">Tokens: <code>--color-surface-raised</code> <code>--color-text-muted</code> <code>--color-accent</code> <code>--color-error</code> <code>--color-success</code> <code>--color-disabled-bg</code> <code>--color-line</code> <code>--radius-sm</code> <code>--space-3</code> <code>--stroke-2</code> <code>--focus-width</code></p>
+</section>
+
+<section id="depth" aria-labelledby="h-depth">
+  <h2 id="h-depth">Depth stage</h2>
+  <p>The layered scene: three decorative layers move behind one opaque caption. Each scroll stop reveals one capability, and the caption never drifts.</p>
+  <div class="states states--wide">
+    <div class="state"><span class="state-name">Drifting (scroll to see)</span>
+      <div class="stage"><span class="layer l-back" aria-hidden="true"></span><span class="layer l-mid" aria-hidden="true"></span><span class="layer l-fore" aria-hidden="true"></span><p class="cap"><strong>Scroll stop 01</strong>Layers move, captions hold.</p></div>
+    </div>
+    <div class="state"><span class="state-name">Reduced motion (static)</span>
+      <div class="stage is-static"><span class="layer l-back" aria-hidden="true"></span><span class="layer l-mid" aria-hidden="true"></span><span class="layer l-fore" aria-hidden="true"></span><p class="cap"><strong>Scroll stop 01</strong>Same scene, no movement.</p></div>
+    </div>
+  </div>
+  <h3>Layer speeds</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Layer speed table, scrollable">
+  <table>
+    <caption>Drift per layer across one viewport of scrolling</caption>
+    <thead><tr><th scope="col">Layer</th><th scope="col">Role</th><th scope="col">Token</th><th scope="col">Travel</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Background</th><td>Sets the mood, slowest</td><td><code>--drift-back</code></td><td>±12 px</td></tr>
+      <tr><th scope="row">Midground</th><td>Gives the horizon</td><td><code>--drift-mid</code></td><td>±24 px</td></tr>
+      <tr><th scope="row">Foreground</th><td>Frames the caption, fastest</td><td><code>--drift-fore</code></td><td>±48 px</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>How a scroll stop works</h3>
+  <ol class="steps">
+    <li class="card"><span class="num">Step 1</span><h4>Define the tokens</h4><p>Palette, type scale and spacing are fixed first, so every layer and caption inherits the same calm mood.</p></li>
+    <li class="card"><span class="num">Step 2</span><h4>Compose the layers</h4><p>Three CSS shapes, no images. Drift is driven by the scroll timeline with transform only.</p></li>
+    <li class="card"><span class="num">Step 3</span><h4>Place the caption</h4><p>One capability per stop, on an opaque raised surface that keeps at least 4.5:1 contrast.</p></li>
+  </ol>
+  <p class="note" style="margin-block-start:var(--space-4)"><strong>Use</strong> for story pages with a handful of scroll stops. <strong>Avoid</strong> on dense, task-driven screens, and never put text directly on a moving layer.</p>
+  <p class="tokens">Tokens: <code>--drift-back</code> <code>--drift-mid</code> <code>--drift-fore</code> <code>--opacity-mid</code> <code>--opacity-fore</code> <code>--stage-height</code> <code>--color-accent-tint</code> <code>--radius-lg</code> <code>--shadow-2</code></p>
+</section>
+
+<section id="status" aria-labelledby="h-status">
+  <h2 id="h-status">Status messages</h2>
+  <p>Short messages that confirm or flag something. A bold label carries the meaning, so color is only a reinforcement.</p>
+  <div class="states states--wide">
+    <div class="state"><span class="state-name">Info</span><div class="alert alert--info"><b>Note</b><p>Parallax is a progressive enhancement here.</p></div></div>
+    <div class="state"><span class="state-name">Success</span><div class="alert alert--success"><b>Success</b><p>Captions measure 4.5:1 or better.</p></div></div>
+    <div class="state"><span class="state-name">Error</span><div class="alert alert--error"><b>Error</b><p>Text sits on a moving layer. Move it to a caption.</p></div></div>
+  </div>
+  <p class="note"><strong>Use</strong> inline, next to the thing they describe. <strong>Avoid</strong> stacking more than one per view.</p>
+  <p class="tokens">Tokens: <code>--color-accent</code> <code>--color-success</code> <code>--color-error</code> <code>--color-surface-raised</code> <code>--color-line</code> <code>--radius-md</code> <code>--space-2</code> <code>--space-4</code></p>
+</section>
+
+<section id="performance" aria-labelledby="h-performance">
+  <h2 id="h-performance">Performance &amp; accessibility</h2>
+  <p>The limits the studio holds every parallax page to. Rows highlight on hover and keyboard focus.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Budget table, scrollable">
+  <table>
+    <caption>Budgets and how this page applies them</caption>
+    <thead><tr><th scope="col">Rule</th><th scope="col">Limit</th><th scope="col">Applied here by</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Page weight</th><td>Under 50 KB HTML</td><td>One file, inline CSS, no libraries or requests</td></tr>
+      <tr><th scope="row">DOM size</th><td>About 600 elements</td><td>Swatches, bars and layers are CSS shapes</td></tr>
+      <tr><th scope="row">Motion</th><td>Transform and opacity, under 200 ms</td><td>Scroll timeline drift, 120 ms hover lift</td></tr>
+      <tr><th scope="row">Reduced motion</th><td>Fully static</td><td><code>prefers-reduced-motion: reduce</code> removes all animation</td></tr>
+      <tr><th scope="row">Contrast</th><td>4.5:1 text, 3:1 large text and UI</td><td>Ratios printed in the color table, both modes</td></tr>
+      <tr><th scope="row">Focus</th><td>At least 2 px, 3:1</td><td>3 px accent outline with 2 px offset, never removed</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-block-start:var(--space-3)"><strong>Use</strong> tables for comparable data with <code>th scope</code>. <strong>Avoid</strong> them for layout.</p>
+  <p class="tokens">Tokens: <code>--color-accent-tint</code> <code>--color-line</code> <code>--color-surface-raised</code> <code>--space-3</code> <code>--space-4</code> <code>--text-xs</code> <code>--radius-md</code></p>
+</section>
+
+<section id="usage" aria-labelledby="h-usage">
+  <h2 id="h-usage">Usage</h2>
+  <div class="dd">
+    <div class="card do">
+      <h3>Do</h3>
+      <ul>
+        <li>Keep every caption on an opaque raised surface.</li>
+        <li>Give the foreground the largest drift and the background the smallest.</li>
+        <li>Limit a scene to three layers and one capability per scroll stop.</li>
+        <li>Animate only transform and opacity, and offer a static version.</li>
+        <li>Reference tokens, so dark mode works without component changes.</li>
+      </ul>
+    </div>
+    <div class="card dont">
+      <h3>Don't</h3>
+      <ul>
+        <li>Place text directly on a moving layer.</li>
+        <li>Exceed 48 px of travel or let layers hide content.</li>
+        <li>Animate color, size or position properties.</li>
+        <li>Remove focus outlines or rely on color alone for state.</li>
+        <li>Hard-code hex values or pixel spacing inside components.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Depth of Field</strong> · Design System Builder · Parallax Web Design department</p>
+    <p>Release December 2026. This page is built entirely from the tokens it documents.</p>
+  </div>
+</footer>
+</body>
+</html>
