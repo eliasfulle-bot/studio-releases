@@ -6,20 +6,26 @@
 <title>Artwork Online Studios – Websites, die man nicht überliest</title>
 <meta name="description" content="Artwork Online Studios ist ein KI-Studio für außergewöhnliche Websites: mutig gestaltet, schnell geladen, ehrlich gebaut.">
 <meta name="color-scheme" content="dark">
-<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-75-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(assets/fonts/bricolage-grotesque.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-stretch:75%;font-display:swap;src:url(assets/fonts/bricolage-grotesque-75-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/inter-tight.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* stand-ins with the same widths, so nothing jumps when the real fonts arrive */
+@font-face{font-family:display-standin;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:57%}
+@font-face{font-family:text-standin;src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular");size-adjust:95.6%}
 </style>
-<link rel="stylesheet" href="assets/tokens.css">
+<style>:root{--color-surface:#0B0B0F;--color-raised:#17171D;--color-line:#3A3A44;--color-text:#F2F0E8;--color-muted:#A8A69E;--color-disabled:#8A8880;--color-accent:#FF3B1F;--color-on-accent:#0B0B0F;--color-accent-text:#FF3B1F;--color-focus:#FF3B1F;--color-ultra:#2B2BFF;--color-on-ultra:#F2F0E8;--color-info:#8C8CFF;--color-success:#4ADE80;--color-danger:#FF7A63;--font-display:"Bricolage Grotesque","Arial Narrow","Liberation Sans Narrow","Archivo Narrow",Impact,sans-serif;--font-text:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--text-display:clamp(4.5rem,17vw,17rem);--text-h2:clamp(2.25rem,5vw,4.5rem);--text-h3:1.5rem;--text-lead:clamp(1.1875rem,1.8vw,1.5rem);--text-body:1.0625rem;--text-meta:.875rem;--space-1:.25rem;--space-2:.5rem;--space-3:1rem;--space-4:1.5rem;--space-5:2rem;--space-6:3rem;--space-7:4rem;--space-8:6rem;--gutter:1.25rem;--tap:2.75rem;--radius-sm:.125rem;--radius-md:.375rem;--radius-pill:62rem;--radius-round:50%;--bw-1:1px;--bw-2:2px;--focus-w:3px;--focus-gap:3px;--elev-0:none;--elev-1:0 .25rem 0 var(--color-line);--elev-2:.375rem .375rem 0 var(--color-ultra);--elev-3:.375rem .375rem 0 var(--color-ultra),.75rem .75rem 0 var(--color-accent);--dur-1:120ms;--dur-2:180ms;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (min-width:900px){:root{--gutter:clamp(2rem,5vw,6rem)}}
+@media (max-width:699px){:root{--text-display:clamp(4.5rem,21vw,6rem)}}</style>
 <script>document.documentElement.className='js'</script>
 <style>
-:root{--ground:#0B0B0F;--ink:#F2F0E8;--accent:#FF3B1F;--ultra:#2B2BFF;--color-ultra:#2B2BFF;--color-accent:#FF3B1F;--color-line:#34343d;--fc:#F2F0E8;--P:calc(var(--tap) + var(--space-5))}
+:root{--font-display:"Bricolage Grotesque",display-standin,"Arial Narrow",sans-serif;--font-text:"Inter Tight",text-standin,system-ui,sans-serif;--ground:#0B0B0F;--ink:#F2F0E8;--accent:#FF3B1F;--ultra:#2B2BFF;--color-ultra:#2B2BFF;--color-accent:#FF3B1F;--color-line:#34343d;--fc:#F2F0E8;--P:calc(var(--tap) + var(--space-5))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--text-body)/1.5 var(--font-text);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
+picture{display:contents}picture>source{display:none}
 a{color:inherit}
 p{margin:0;max-width:65ch}
 :focus-visible{outline:var(--focus-w) solid var(--fc);outline-offset:var(--focus-gap)}
@@ -77,25 +83,35 @@ section[id]{scroll-margin-top:var(--space-6)}
 .lede{grid-column:1/7;grid-row:3;align-self:end;margin-top:var(--space-5)}
 }
 /* scene */
-.scene{position:relative;z-index:2;height:300vh;margin-top:var(--space-6)}
+.scene{position:relative;z-index:2;height:380vh;margin-top:var(--space-6)}
 @media(min-width:900px){.scene{margin-top:max(12vh,calc(min(46vw,68svh)*1.775 - 100svh + 6rem))}}
 .stage{position:sticky;top:0;height:100svh;min-height:34rem;overflow:hidden;background:var(--ground)}
 .l{position:absolute;will-change:transform}
-.bg{inset:-6% 0;display:block}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:22%;z-index:1;background:linear-gradient(var(--ground),transparent);pointer-events:none}
+.gws{display:none}
+.gw{z-index:1;left:0;top:47%;font:800 min(38vw,66svh)/.8 var(--font-display);font-stretch:75%;letter-spacing:-.022em;white-space:nowrap;text-transform:uppercase;color:var(--ink);text-shadow:.022em .022em 0 var(--ultra);transform-origin:50% 60%}
+.g1{left:calc(var(--gutter) - .03em)}
+.g2{left:10vw;transform:translate3d(0,100vh,0);color:var(--ground);text-shadow:none;-webkit-text-stroke:.018em var(--ink);paint-order:stroke fill}
+.g3{color:var(--accent);text-shadow:.022em .022em 0 var(--ground);transform:translate3d(110vw,0,0)}
+@media(prefers-reduced-motion:no-preference){.js .gws{display:block}}
+.act{position:absolute;inset:auto 0 0;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:1}
+.stage picture.bg{inset:-6% 0;display:block}
 .bg img{width:100%;height:100%;object-fit:cover}
 .ring{right:7vw;top:40%;width:clamp(200px,30vw,440px);z-index:3}
 .stapel{left:54%;bottom:-14%;width:clamp(120px,14vw,230px);z-index:2}
 .tropfen{left:-10vw;bottom:-6vh;width:72vw;z-index:4;pointer-events:none}
 .sc-txt{position:absolute;z-index:5;left:var(--gutter);top:var(--space-6);right:var(--gutter);display:grid;gap:var(--space-4);justify-items:start}
 .sc-txt h2{max-width:14ch}
-.caps{display:grid;width:min(34rem,100%)}
-.cap{grid-area:1/1;background:var(--ink);color:var(--ground);padding:var(--space-4);font-size:1.25rem;line-height:1.35;font-weight:500}
+.caps{position:relative;display:grid;width:min(34rem,100%);background:var(--ink);color:var(--ground);padding:var(--space-4)}
+.cap{grid-area:1/1;font-size:1.25rem;line-height:1.35;font-weight:500}
 .js .cap:not(:first-child){opacity:0}
 @media(max-width:699px){
 .ring{right:-8vw;top:50%;width:64vw}
 .stapel{left:6%;bottom:-8%;width:30vw}
 .tropfen{left:-20vw;width:130vw;bottom:-3vh}
 .sc-txt{top:var(--space-5)}
+.gw{top:50%;font-size:min(58vw,40svh)}
+.g2{left:var(--gutter);font-size:min(49vw,40svh)}
 }
 /* works */
 .works{padding:clamp(5rem,14vh,9rem) var(--gutter) var(--space-7);content-visibility:auto;contain-intrinsic-size:auto 2600px}
@@ -103,6 +119,9 @@ section[id]{scroll-margin-top:var(--space-6)}
 .w-head h2{max-width:12ch;font-size:clamp(2.75rem,8vw,7rem);line-height:.9}
 .work{margin-top:var(--space-8)}
 .work img{width:100%}
+.shot{background:#17171D;aspect-ratio:1440/900}
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
+.clip.on{opacity:1}
 .shot{margin-inline:calc(var(--gutter)*-1)}
 .phone{display:none}
 .txt{display:grid;gap:var(--space-3);justify-items:start;padding-top:var(--space-4)}
@@ -165,13 +184,71 @@ section[id]{scroll-margin-top:var(--space-6)}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 var(--space-3)}
 .foot a{min-height:var(--tap);display:inline-flex;align-items:center}
 /* reveal */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
+.js .reveal:not(.work){opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .reveal.in:not(.work){opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+.js .work .shot{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.15,1),transform var(--dur-2) var(--ease)}
+.js .b .shot{clip-path:inset(0 0 0 100%)}
+.js .c .shot{clip-path:inset(100% 0 0 0)}
+.js .work .phone,.js .work .txt{opacity:0;transform:translateY(3rem);transition:opacity .5s .45s linear,transform .8s .45s var(--ease)}
+.js .work .txt{transition-delay:.6s}
+.js .work.in .shot{clip-path:inset(-1rem)}
+.js .work.in .phone,.js .work.in .txt{opacity:1;transform:none}
+.hero-art{animation:rise 1.1s var(--ease)}
+.w2 span{display:inline-block;animation:slide .9s var(--ease)}
+@supports(animation-timeline:view()){
+.phone,.pimg{animation:drift linear both;animation-timeline:view()}
+.pimg{--d:14%}
+.w-head h2,.prog h2,.contact h2{animation:push linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+}
+}
+@keyframes rise{from{transform:translateY(9%) rotate(-5deg)}}
+@keyframes slide{from{transform:translateX(18%)}}
+@keyframes drift{from{translate:0 var(--d,16%)}to{translate:0 calc(var(--d,16%)*-1)}}
+@keyframes push{from{transform:translateX(-7vw)}}
+/* the giant pointer taps its ball */
+.tap{position:absolute;right:-3vw;bottom:0;width:clamp(260px,34vw,520px)}
+.tap .zeiger{position:static;width:100%;margin:0}
+.rip{position:absolute;left:27%;top:83%;width:42%;aspect-ratio:1;margin:-21% 0 0 -21%;border:3px solid var(--accent);border-radius:50%;opacity:0;pointer-events:none}
+.rip+.rip{border-color:var(--ultra);animation-delay:.16s!important}
+@media(max-width:899px){.tap{position:relative;right:auto;width:min(16rem,62%);justify-self:end;margin-right:calc(var(--gutter)*-.5)}}
+@media(prefers-reduced-motion:no-preference){
+.tap.in .zeiger{animation:tap 1s var(--ease)}
+.tap.in .rip,.contact:has(.btn:hover) .rip,.contact:has(.btn:focus-visible) .rip{animation:rip .9s .5s ease-out}
+.contact:has(.btn:hover) .rip,.contact:has(.btn:focus-visible) .rip{animation-name:rip2;animation-delay:0s}
+}
+@keyframes tap{0%{transform:translate(16%,-16%)}55%{transform:translate(-1.5%,1.5%)}100%{transform:none}}
+@keyframes rip{from{transform:scale(.95);opacity:1}to{transform:scale(2.1);opacity:0}}
+@keyframes rip2{from{transform:scale(.95);opacity:1}to{transform:scale(2.1);opacity:0}}
+/* header comes back when scrolling up */
+.top.pin{position:fixed;background:var(--ground);border-bottom:1px solid var(--color-line);transform:translateY(-101%);visibility:hidden}
+.top.pin.anim{transition:transform .28s var(--ease),visibility .28s}
+.top.pin.show{transform:none;visibility:visible}
+/* page change: the new page is printed over the old one */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:print .5s cubic-bezier(.7,0,.15,1)}
+@keyframes print{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
+/* data pages (their header, footer and this style sheet come from here) */
+.dp h1[data-t]{position:relative;width:fit-content;max-width:100%}
+@media(prefers-reduced-motion:no-preference){
+.dp h1[data-t]::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;color:var(--accent);clip-path:circle(.42em at -.5em 50%);animation:lens 3.2s .5s cubic-bezier(.5,0,.3,1) both}
+.dp-img{animation:rise 1.1s var(--ease)}
+@supports(animation-timeline:view()){
+.case-desktop,.case-clip{animation:wipe linear both;animation-timeline:view();animation-range:entry 5% entry 75%}
+.case-phone{animation:drift linear both;animation-timeline:view()}
+.case:first-of-type .case-desktop,.case:first-of-type .case-clip{animation:none}
+}
+}
+@keyframes lens{from{clip-path:circle(.42em at -.5em 50%)}to{clip-path:circle(.42em at calc(100% + .5em) 50%)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 .js .reveal{opacity:1;transform:none;transition:none}
 .js .bar{transform:scaleX(var(--v));transition:none}
 .scene{height:auto}
+.act{display:none}
 .stage{position:relative;height:auto;min-height:60rem}
 .caps{display:flex;flex-direction:column;gap:var(--space-2)}
 .cap{grid-area:auto}
@@ -196,9 +273,9 @@ html{scroll-behavior:auto}
 
 <main id="inhalt">
 <section class="hero" aria-label="Einstieg">
-<h1><span class="w1" id="w1">Artwork<span class="lens" aria-hidden="true"><span class="lens-in">Artwork</span></span></span><span class="w2">Online</span><span class="sr"> Studios</span></h1>
+<h1><span class="w1" id="w1">Artwork<span class="lens" aria-hidden="true"><span class="lens-in">Artwork</span></span></span><span class="w2"><span>Online</span></span><span class="sr"> Studios</span></h1>
 <div class="hero-art">
-<img src="assets/img/linse-560.webp" srcset="assets/img/linse-560.webp 560w, assets/img/linse.webp 1000w" sizes="(min-width:900px) 46vw, 68vw" width="1000" height="1775" alt="Chromskulptur, die sich durch eine große Glaslinse windet und darin rot aufleuchtet" fetchpriority="high" decoding="async">
+<picture><source type="image/avif" srcset="assets/img/linse-560.avif 560w, assets/img/linse-760.avif 760w, assets/img/linse.avif 1000w" sizes="(min-width:900px) min(46vw,68vh), 54vw"><img src="assets/img/linse-560.webp" srcset="assets/img/linse-560.webp 560w, assets/img/linse.webp 1000w" sizes="(min-width:900px) min(46vw,68vh), 54vw" width="1000" height="1775" alt="Chromskulptur, die sich durch eine große Glaslinse windet und darin rot aufleuchtet" fetchpriority="high" decoding="async"></picture>
 </div>
 <div class="lede">
 <p>Ihre Website soll auffallen? Ein KI-Studio entwirft und baut sie: mutig, schnell geladen und ehrlich gemacht.</p>
@@ -211,16 +288,18 @@ html{scroll-behavior:auto}
 
 <section class="scene" id="signatur" aria-labelledby="h-scene">
 <div class="stage">
-<picture class="l bg"><source media="(max-width:699px)" srcset="assets/img/chromwellen-hoch-820.webp"><img src="assets/img/chromwellen-960.webp" srcset="assets/img/chromwellen-960.webp 960w, assets/img/chromwellen.webp 1920w" sizes="100vw" width="1920" height="1086" alt="" loading="lazy" decoding="async"></picture>
-<img class="l stapel" src="assets/img/stapel-460.webp" srcset="assets/img/stapel-460.webp 460w, assets/img/stapel.webp 800w" sizes="230px" width="800" height="1777" alt="Schräger Turm aus Blöcken von Chrom und Glas" loading="lazy" decoding="async">
-<img class="l ring" src="assets/img/ring-480.webp" srcset="assets/img/ring-480.webp 480w, assets/img/ring.webp 900w" sizes="(min-width:700px) 30vw, 64vw" width="900" height="969" alt="Glasring, durch den ein Ring aus Chrom greift" loading="lazy" decoding="async">
-<img class="l tropfen" src="assets/img/tropfen-700.webp" srcset="assets/img/tropfen-700.webp 700w, assets/img/tropfen.webp 1400w" sizes="72vw" width="1400" height="656" alt="" loading="lazy" decoding="async">
+<picture class="l bg"><source media="(max-width:699px)" type="image/avif" srcset="assets/img/chromwellen-hoch-820.avif"><source type="image/avif" srcset="assets/img/chromwellen-960.avif 960w, assets/img/chromwellen.avif 1920w" sizes="100vw"><source media="(max-width:699px)" srcset="assets/img/chromwellen-hoch-820.webp"><img src="assets/img/chromwellen-960.webp" srcset="assets/img/chromwellen-960.webp 960w, assets/img/chromwellen.webp 1920w" sizes="100vw" width="1920" height="1086" alt="" loading="lazy" decoding="async"></picture>
+<div class="gws" aria-hidden="true"><span class="l gw g1">Idee</span><span class="l gw g2">Tiefe</span><span class="l gw g3">Bewegung</span></div>
+<picture><source type="image/avif" srcset="assets/img/stapel-460.avif 460w, assets/img/stapel.avif 800w" sizes="230px"><img class="l stapel" src="assets/img/stapel-460.webp" srcset="assets/img/stapel-460.webp 460w, assets/img/stapel.webp 800w" sizes="230px" width="800" height="1777" alt="Schräger Turm aus Blöcken von Chrom und Glas" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" srcset="assets/img/ring-480.avif 480w, assets/img/ring.avif 900w" sizes="(min-width:700px) 30vw, 61vw"><img class="l ring" src="assets/img/ring-480.webp" srcset="assets/img/ring-480.webp 480w, assets/img/ring.webp 900w" sizes="(min-width:700px) 30vw, 61vw" width="900" height="969" alt="Glasring, durch den ein Ring aus Chrom greift" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" srcset="assets/img/tropfen-700.avif 700w, assets/img/tropfen.avif 1400w" sizes="72vw"><img class="l tropfen" src="assets/img/tropfen-700.webp" srcset="assets/img/tropfen-700.webp 700w, assets/img/tropfen.webp 1400w" sizes="72vw" width="1400" height="656" alt="" loading="lazy" decoding="async"></picture>
 <div class="sc-txt">
 <h2 id="h-scene">So entsteht eine Seite, die auffällt</h2>
 <div class="caps" aria-live="off">
 <p class="cap">Erst die Idee: ein Wort, so groß, dass es niemand überliest.</p>
 <p class="cap">Dann Tiefe: Glas, Chrom und Licht, in denen sich Ihre Marke spiegelt.</p>
 <p class="cap">Zuletzt Bewegung, die führt statt zu stören. Schnell geladen, auch auf dem Handy.</p>
+<i class="act" aria-hidden="true"></i>
 </div>
 </div>
 </div>
@@ -233,8 +312,8 @@ html{scroll-behavior:auto}
 </div>
 
 <article class="work a reveal">
-<a class="shot lift" href="arbeiten.html#projekt-looganize"><img src="assets/img/looganize-desktop-800.webp" srcset="assets/img/looganize-desktop-800.webp 800w, assets/img/looganize-desktop.webp 1440w" sizes="(min-width:900px) 75vw, 100vw" width="1440" height="900" alt="Startseite von Looganize am Computer" loading="lazy" decoding="async"></a>
-<img class="phone" src="assets/img/looganize-handy.webp" width="480" height="1039" alt="Startseite von Looganize auf dem Handy" loading="lazy" decoding="async">
+<a class="shot lift" href="arbeiten.html#projekt-looganize"><picture><source type="image/avif" srcset="assets/img/looganize-desktop-800.avif 800w, assets/img/looganize-desktop.avif 1440w" sizes="(min-width:900px) 75vw, 100vw"><img src="assets/img/looganize-desktop-800.webp" srcset="assets/img/looganize-desktop-800.webp 800w, assets/img/looganize-desktop.webp 1440w" sizes="(min-width:900px) 75vw, 100vw" width="1440" height="900" alt="Startseite von Looganize am Computer" loading="lazy" decoding="async"></picture><video class="clip" data-src="assets/video/looganize.webm" muted playsinline preload="none" width="960" height="600" aria-hidden="true" tabindex="-1"></video></a>
+<picture><source type="image/avif" srcset="assets/img/looganize-handy.avif 480w"><img class="phone" src="assets/img/looganize-handy.webp" width="480" height="1039" alt="Startseite von Looganize auf dem Handy" loading="lazy" decoding="async"></picture>
 <div class="txt">
 <h3>Looganize</h3>
 <p>Ein Shop für Ordnungshelfer. Beim Scrollen sortieren sich Pinsel, Lippenstift und Flakon von selbst ins Schminkkarussell.</p>
@@ -244,8 +323,8 @@ html{scroll-behavior:auto}
 </article>
 
 <article class="work b reveal">
-<a class="shot lift" href="arbeiten.html#projekt-woolforyou"><img src="assets/img/woolforyou-desktop-800.webp" srcset="assets/img/woolforyou-desktop-800.webp 800w, assets/img/woolforyou-desktop.webp 1440w" sizes="(min-width:900px) 70vw, 100vw" width="1440" height="900" alt="Startseite von woolForYou am Computer" loading="lazy" decoding="async"></a>
-<img class="phone" src="assets/img/woolforyou-handy.webp" width="480" height="1039" alt="Startseite von woolForYou auf dem Handy" loading="lazy" decoding="async">
+<a class="shot lift" href="arbeiten.html#projekt-woolforyou"><picture><source type="image/avif" srcset="assets/img/woolforyou-desktop-800.avif 800w, assets/img/woolforyou-desktop.avif 1440w" sizes="(min-width:900px) 70vw, 100vw"><img src="assets/img/woolforyou-desktop-800.webp" srcset="assets/img/woolforyou-desktop-800.webp 800w, assets/img/woolforyou-desktop.webp 1440w" sizes="(min-width:900px) 70vw, 100vw" width="1440" height="900" alt="Startseite von woolForYou am Computer" loading="lazy" decoding="async"></picture><video class="clip" data-src="assets/video/woolforyou.webm" muted playsinline preload="none" width="960" height="600" aria-hidden="true" tabindex="-1"></video></a>
+<picture><source type="image/avif" srcset="assets/img/woolforyou-handy.avif 480w"><img class="phone" src="assets/img/woolforyou-handy.webp" width="480" height="1039" alt="Startseite von woolForYou auf dem Handy" loading="lazy" decoding="async"></picture>
 <div class="txt">
 <h3>woolForYou</h3>
 <p>Ein Shop für Strick aus Merinowolle. Warmes Dunkel, große Schrift und ein Pullover, dem man jede Masche ansieht.</p>
@@ -255,8 +334,8 @@ html{scroll-behavior:auto}
 </article>
 
 <article class="work c reveal">
-<a class="shot lift" href="arbeiten.html#projekt-wrapfolie"><img src="assets/img/wrapfolie-desktop-800.webp" srcset="assets/img/wrapfolie-desktop-800.webp 800w, assets/img/wrapfolie-desktop.webp 1440w" sizes="100vw" width="1440" height="900" alt="Startseite von Wrap-Folien-Shop am Computer" loading="lazy" decoding="async"></a>
-<img class="phone" src="assets/img/wrapfolie-handy.webp" width="480" height="1039" alt="Startseite von Wrap-Folien-Shop auf dem Handy" loading="lazy" decoding="async">
+<a class="shot lift" href="arbeiten.html#projekt-wrapfolie"><picture><source type="image/avif" srcset="assets/img/wrapfolie-desktop-800.avif 800w, assets/img/wrapfolie-desktop.avif 1440w" sizes="100vw"><img src="assets/img/wrapfolie-desktop-800.webp" srcset="assets/img/wrapfolie-desktop-800.webp 800w, assets/img/wrapfolie-desktop.webp 1440w" sizes="100vw" width="1440" height="900" alt="Startseite von Wrap-Folien-Shop am Computer" loading="lazy" decoding="async"></picture><video class="clip" data-src="assets/video/wrapfolie.webm" muted playsinline preload="none" width="960" height="600" aria-hidden="true" tabindex="-1"></video></a>
+<picture><source type="image/avif" srcset="assets/img/wrapfolie-handy.avif 480w"><img class="phone" src="assets/img/wrapfolie-handy.webp" width="480" height="1039" alt="Startseite von Wrap-Folien-Shop auf dem Handy" loading="lazy" decoding="async"></picture>
 <div class="txt">
 <h3>Wrap-Folien-Shop</h3>
 <p>Ein Versandhandel für Autofolie. Ein Auto, eine tiefblaue Halle, ein Lichtbalken: mehr braucht die neue Farbe nicht.</p>
@@ -292,14 +371,14 @@ html{scroll-behavior:auto}
 <a class="lnk" href="fortschritt.html">Alle Lernschritte lesen</a>
 </div>
 </div>
-<img class="pimg" src="assets/img/stapel-460.webp" srcset="assets/img/stapel-460.webp 460w, assets/img/stapel.webp 800w" sizes="(min-width:900px) 30vw, 14rem" width="800" height="1777" alt="Schräger Turm aus Blöcken von Chrom und Glas" loading="lazy" decoding="async">
+<picture><source type="image/avif" srcset="assets/img/stapel-460.avif 460w, assets/img/stapel.avif 800w" sizes="(min-width:900px) 30vw, 14rem"><img class="pimg" src="assets/img/stapel-460.webp" srcset="assets/img/stapel-460.webp 460w, assets/img/stapel.webp 800w" sizes="(min-width:900px) 30vw, 14rem" width="800" height="1777" alt="Schräger Turm aus Blöcken von Chrom und Glas" loading="lazy" decoding="async"></picture>
 </section>
 
 <section class="contact" id="kontakt" aria-labelledby="h-kontakt">
 <h2 id="h-kontakt">Mut zum Statement?</h2>
 <p>Schreiben Sie uns in zwei Sätzen, was Sie brauchen. Wir melden uns mit einem Vorschlag, wie es losgeht.</p>
 <a class="btn" href="kontakt.html">Gespräch beginnen</a>
-<img class="zeiger" src="assets/img/zeiger-480.webp" srcset="assets/img/zeiger-480.webp 480w, assets/img/zeiger.webp 900w" sizes="(min-width:900px) 34vw, 16rem" width="900" height="1085" alt="Riesiger Mauszeiger aus Chrom, der eine rote Kugel antippt" loading="lazy" decoding="async">
+<div class="tap reveal2"><picture><source type="image/avif" srcset="assets/img/zeiger-480.avif 480w, assets/img/zeiger.avif 900w" sizes="(min-width:900px) 34vw, 16rem"><img class="zeiger" src="assets/img/zeiger-480.webp" srcset="assets/img/zeiger-480.webp 480w, assets/img/zeiger.webp 900w" sizes="(min-width:900px) 34vw, 16rem" width="900" height="1085" alt="Riesiger Mauszeiger aus Chrom, der eine rote Kugel antippt" loading="lazy" decoding="async"></picture><i class="rip"></i><i class="rip"></i></div>
 </section>
 </main>
 
@@ -325,7 +404,7 @@ const mb=d.querySelector('.menu-btn'),nav=d.getElementById('nav');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 d.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()}});
 /* reveal */
-const rv=d.querySelectorAll('.reveal');
+const rv=d.querySelectorAll('.reveal,.reveal2');
 if(!rm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});rv.forEach(el=>io.observe(el))}
 else rv.forEach(el=>el.classList.add('in'));
 /* lens */
@@ -353,22 +432,51 @@ tx=e.clientX-r.left;ty=e.clientY-r.top;
 if(!raf)raf=requestAnimationFrame(tick)});
 if(!rm)w.addEventListener('click',()=>{if(!sweeping){lens.classList.add('on');sweep()}});
 if(!rm)hero.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')lens.classList.remove('on')});
-/* scroll: scene + hero word */
+/* works: the real page scrolls inside its frame, once per visit (under 5 s), again on hover */
+const net=navigator.connection||{};
+if(!rm&&'IntersectionObserver' in window&&!net.saveData&&!/2g|3g/.test(net.effectiveType||'')){
+const play=v=>{if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('on'))}
+if(v.paused){if(v.ended)v.currentTime=0;v.play().catch(()=>{})}};
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+if(e.isIntersecting){if(!v.ended)v._t=setTimeout(play,700,v)}else{clearTimeout(v._t);v.pause()}}),{threshold:.6});
+d.querySelectorAll('.clip').forEach(v=>{vo.observe(v);v.parentNode.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play(v)})})}
+/* scroll: hero, scene, header. One loop that follows the scroll softly and stops when it has arrived */
 if(!rm){
-const sc=d.getElementById('signatur'),bg=sc.querySelector('.bg'),ring=sc.querySelector('.ring'),st=sc.querySelector('.stapel'),tr=sc.querySelector('.tropfen'),caps=[...sc.querySelectorAll('.cap')],w2=d.querySelector('.w2'),C=[.1,.5,.9];
-let tk=0;
-const upd=()=>{tk=0;const y=scrollY,vh=innerHeight,r=sc.getBoundingClientRect();
-if(y<vh*1.5)w2.style.transform=innerWidth<900?`rotate(180deg) translate3d(0,${-y*.12}px,0)`:`translate3d(${y*.18}px,0,0)`;
-if(r.bottom>0&&r.top<vh){const p=clamp(-r.top/(r.height-vh),0,1);
-bg.style.transform=`translate3d(0,${-p*50}px,0)`;
-ring.style.transform=`translate3d(0,${-p*160}px,0) rotate(${p*40}deg)`;
-st.style.transform=`translate3d(0,${-p*220}px,0)`;
-tr.style.transform=`translate3d(${p*-40}px,${-p*70}px,0)`;
-caps.forEach((c,i)=>{c.style.opacity=clamp((.22-Math.abs(p-C[i]))/.08,0,1)})}};
-const on=()=>{if(!tk){tk=1;requestAnimationFrame(upd)}};
-addEventListener('scroll',on,{passive:true});addEventListener('resize',on,{passive:true});upd();
+const sc=d.getElementById('signatur'),q=x=>sc.querySelector(x),bg=q('.bg'),ring=q('.ring'),st=q('.stapel'),dr=q('.tropfen'),[g1,g2,g3]=sc.querySelectorAll('.gw'),caps=[...sc.querySelectorAll('.cap')],act=q('.act'),w2=d.querySelector('.w2'),art=d.querySelector('.hero-art'),top=d.querySelector('.top');
+const seg=(p,a,b)=>{const t=clamp((p-a)/(b-a),0,1);return t*t*(3-2*t)};
+let vw=0,vh=0,sT=0,sH=1,g3w=0,g2r=0,cur=scrollY,last=scrollY,run=0,mx=0,my=0,ax=0,ay=0;
+const size=()=>{vw=innerWidth;vh=innerHeight;const r=sc.getBoundingClientRect();sT=r.top+scrollY;sH=r.height-vh;g3w=g3.offsetWidth;g2r=g2.offsetLeft+g2.offsetWidth+vw*.03;kick()};
+const paint=y=>{
+if(y<vh*1.6){const k=vw<900;
+w2.style.transform=k?`rotate(180deg) translate3d(0,${-y*.12}px,0)`:`translate3d(${y*.2}px,0,0)`;
+w.style.transform=k?'':`translate3d(${-y*.1}px,0,0)`;
+art.style.transform=`translate3d(${ax*-18}px,${y*(k?.05:.16)+ay*-14}px,0) rotate(${y*.008+ax*1.6}deg)`}
+if(y>sT-vh&&y<sT+sH+vh){const p=clamp((y-sT)/sH,0,1),pre=clamp((y-sT+vh)/vh,0,1);
+const o1=seg(p,.18,.36),i2=seg(p,.22,.4),bx=vw*1.02+clamp((p-.58)/.42,0,1)*(vw*-.05-g3w),q3=seg(p,.6,1),
+r=seg(p,.28,.5),s2=seg(p,.34,.56),t=seg(p,.6,.82);
+bg.style.transform=`translate3d(0,${-p*5}%,0) scale(${1.1-p*.1})`;
+g1.style.transform=`translate3d(${(1-pre)*24-p*12-o1*105}vw,0,0)`;
+g2.style.transform=`translate3d(${Math.min(0,bx-g2r)}px,${(1-i2)*62}vh,0)`;
+g3.style.transform=`translate3d(${bx}px,0,0)`;
+ring.style.transform=`translate3d(${(1-r)*46}vw,${(1-r)*50-q3*14}vh,0) rotate(${r*70-70+q3*150}deg) scale(${1.5-r*.5})`;
+st.style.transform=`translate3d(0,${(1-s2)*95-q3*22}vh,0) rotate(${(1-s2)*16-q3*7}deg)`;
+dr.style.transform=`translate3d(${(1-t)*-115+q3*8}vw,${(1-t)*18-q3*7}vh,0)`;
+caps[0].style.opacity=1-seg(p,.26,.29);caps[1].style.opacity=seg(p,.27,.3)*(1-seg(p,.6,.63));caps[2].style.opacity=seg(p,.61,.64);
+act.style.transform=`scaleX(${p})`}};
+const loop=()=>{const g=scrollY-cur;cur=Math.abs(g)>vh*2?scrollY:cur+g*.2;ax+=(mx-ax)*.08;ay+=(my-ay)*.08;
+const go=Math.abs(scrollY-cur)>.4||Math.abs(mx-ax)+Math.abs(my-ay)>.004;if(!go)cur=scrollY;paint(cur);run=go?requestAnimationFrame(loop):0};
+const kick=()=>{if(!run)run=requestAnimationFrame(loop)};
+addEventListener('scroll',()=>{kick();const y=scrollY,dy=y-last;if(Math.abs(dy)<6)return;last=y;
+if(y>vh){if(!top.classList.contains('pin')){top.classList.add('pin');requestAnimationFrame(()=>top.classList.add('anim'))}
+const inScene=y>sT-80&&y<sT+sH+80;top.classList.toggle('show',dy<0&&!inScene);if(dy>0&&nav.classList.contains('open'))mb.click()}
+else if(y<vh*.4)top.classList.remove('pin','anim','show')},{passive:true});
+addEventListener('resize',size,{passive:true});addEventListener('load',size);
+if(d.fonts)d.fonts.ready.then(size);
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/vw*2-1;my=e.clientY/vh*2-1;kick()}},{passive:true});
+size();paint(cur);
 }
 })();
 </script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href*='.html']"},"eagerness":"moderate"}]}</script>
 </body>
 </html>
